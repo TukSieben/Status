@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /overlay/
+Disallow: /bot/
+
+Sitemap: https://badgestatus.net/sitemap.xml

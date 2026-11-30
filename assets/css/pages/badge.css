@@ -200,3 +200,10 @@
   background: var(--panel-2); border: 1px solid var(--line); transition: color .14s, border-color .14s, background .14s;
 }
 .bd-cal-btn:hover { color: var(--text); border-color: var(--line-2); background: var(--panel-hover); }
+
+/* static text on /badge/<id>/ for search engines, replaced by the live view once the script runs */
+.bd-seo { display: flex; flex-direction: column; gap: 10px; padding: 24px; margin-top: 8px; }
+.bd-seo img { width: 72px; height: 72px; object-fit: contain; }
+.bd-seo h1 { font-size: 28px; letter-spacing: -0.02em; }
+.bd-seo h2 { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); margin-top: 6px; }
+.bd-seo p { color: var(--text-2); line-height: 1.55; }

@@ -532,12 +532,14 @@ for (const btn of document.querySelectorAll(".bd-theme button")) {
 }
 
 async function init() {
-  const id = new URLSearchParams(location.search).get("id") || "";
+  // /badge/?id=gallica or the static page /badge/gallica/
+  const id = new URLSearchParams(location.search).get("id") || decodeURIComponent(location.pathname.match(/^\/badge\/([^/]+)\/?$/)?.[1] || "");
   const data = await loadBadges();
   all = data.badges;
   if (data.syncedAt) $("footerSync").textContent = `Updated ${localDate(data.syncedAt)}`;
 
   $("bdLoading").classList.add("hidden");
+  document.getElementById("bdSeo")?.remove(); // the static text for search engines, replaced by the live view
   // Prefer the newest version of a set
   badge = all.filter((b) => b.setID === id).sort((a, b) => Number(b.version) - Number(a.version))[0] || null;
 

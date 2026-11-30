@@ -52,7 +52,8 @@ export function badgeImg(badge, className = "", size = 4) {
 }
 
 export function badgeHref(badge) {
-  return `/badge/?id=${encodeURIComponent(badge.setID)}`;
+  // static page per badge (written by scripts/sync_badges.py), good for search engines
+  return /^[a-z0-9][a-z0-9_-]{0,80}$/.test(badge.setID) ? `/badge/${badge.setID}/` : `/badge/?id=${encodeURIComponent(badge.setID)}`;
 }
 
 export function extractUuid(url) {

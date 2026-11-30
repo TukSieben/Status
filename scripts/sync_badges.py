@@ -744,6 +744,8 @@ def main() -> None:
             fh.write("\n")
 
     write_collection_pages(next_badges)
+    write_badge_pages(next_badges)
+    write_sitemap(next_badges)
 
     print(
         f"Synced {len(next_badges)} badges ({unique_sets} sets). "
@@ -804,6 +806,123 @@ def write_collection_pages(badges: list[dict[str, Any]]) -> None:
                 f.unlink()
             old.rmdir()
     print(f"Collection pages: {', '.join(sorted(wanted)) or 'none'}")
+
+
+BADGE_TEMPLATE = Path(__file__).resolve().parent.parent / "badge" / "index.html"
+BADGE_PAGES_DIR = BADGE_TEMPLATE.parent
+SITE = "https://badgestatus.net"
+SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,80}$")
+
+
+def newest_per_set(badges: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    newest: dict[str, dict[str, Any]] = {}
+    for b in badges:
+        prev = newest.get(b["setID"])
+        try:
+            if prev is None or int(b.get("version") or 0) > int(prev.get("version") or 0):
+                newest[b["setID"]] = b
+        except ValueError:
+            newest.setdefault(b["setID"], b)
+    return newest
+
+
+def rough_count(n: Any) -> str | None:
+    """2 significant digits, so the page does not change with every new owner: 1234 -> "1,200" """
+    if not isinstance(n, (int, float)) or n <= 0:
+        return None
+    n = int(n)
+    if n < 100:
+        return str(n)
+    digits = len(str(n)) - 2
+    return f"{round(n, -digits):,}"
+
+
+def day_text(value: str | None) -> str | None:
+    dt = parse_dt(value)
+    return dt.strftime("%b %-d, %Y") if dt else None
+
+
+def write_badge_pages(badges: list[dict[str, Any]]) -> None:
+    """A static page per badge at /badge/<setID>/ so search engines can find it (title, text, image).
+    It is the normal badge page with the facts already in the HTML; the script then shows the live view."""
+    if not BADGE_TEMPLATE.exists():
+        return
+    template = BADGE_TEMPLATE.read_text(encoding="utf-8")
+    sets = {sid: b for sid, b in newest_per_set(badges).items() if SAFE_ID.match(sid)}
+    written = 0
+    for sid, b in sets.items():
+        title = b.get("title") or sid
+        desc = (b.get("description") or "").strip()
+        how = (b.get("objective") or "").strip()
+        start, end = day_text(b.get("startAt")), day_text(b.get("endAt"))
+        if b.get("alwaysAvailable"):
+            when = "Always available."
+        elif start and end:
+            when = f"Available from {start} to {end} (UTC)."
+        elif end:
+            when = f"Available until {end} (UTC)."
+        elif start:
+            when = f"Available from {start} (UTC)."
+        else:
+            when = "Dates not announced."
+        owners = rough_count(b.get("userCount"))
+        meta = f"{title} is a Twitch badge. " + (how + ". " if how else "") + when
+        if desc and len(meta) < 120:
+            meta += " " + desc
+        meta = meta[:300]
+        img = b.get("image4x") or b.get("image2x") or b.get("image1x") or ""
+        url = f"{SITE}/badge/{sid}/"
+        head = (
+            f"<title>{html_escape(title)} Twitch Badge: How to Get It | BadgeStatus</title>\n"
+            f'  <meta name="description" content="{html_escape(meta)}">\n'
+            f'  <link rel="canonical" href="{url}">\n'
+            f'  <meta property="og:title" content="{html_escape(title)} Twitch Badge">\n'
+            f'  <meta property="og:description" content="{html_escape(meta)}">\n'
+            f'  <meta property="og:type" content="article">\n'
+            f'  <meta property="og:url" content="{url}">\n'
+            + (f'  <meta property="og:image" content="{html_escape(img)}">\n' if img else "")
+            + '  <meta name="twitter:card" content="summary">'
+        )
+        parts = [f'<section class="panel bd-seo" id="bdSeo">']
+        if img:
+            parts.append(f'<img src="{html_escape(img)}" alt="{html_escape(title)} Twitch badge" width="72" height="72">')
+        parts.append(f"<h1>{html_escape(title)}</h1>")
+        if desc:
+            parts.append(f"<p>{html_escape(desc)}</p>")
+        parts.append(f"<h2>How to get it</h2><p>{html_escape(how) if how else 'Not announced yet.'}</p>")
+        parts.append(f"<h2>When</h2><p>{html_escape(when)}</p>")
+        if owners:
+            parts.append(f"<p>Owned by about {owners} Twitch users.</p>")
+        parts.append('<p><a href="/badges/">All Twitch badges</a></p></section>')
+        seo = "\n      ".join(parts)
+        page = template
+        page = re.sub(r"<title>.*?</title>\n\s*<meta name=\"description\" content=\"[^\"]*\">", head, page, count=1, flags=re.S)
+        page = page.replace('<div class="bd-loading" id="bdLoading">', seo + '\n    <div class="bd-loading" id="bdLoading">', 1)
+        target = BADGE_PAGES_DIR / sid / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not target.exists() or target.read_text(encoding="utf-8") != page:
+            target.write_text(page, encoding="utf-8", newline="\n")
+            written += 1
+    for old in BADGE_PAGES_DIR.iterdir():
+        if old.is_dir() and old.name not in sets and (old / "index.html").exists():
+            for f in old.iterdir():
+                f.unlink()
+            old.rmdir()
+    print(f"Badge pages: {len(sets)} ({written} changed)")
+
+
+def write_sitemap(badges: list[dict[str, Any]]) -> None:
+    root = BADGE_TEMPLATE.parent.parent
+    urls = ["/", "/badges/", "/archive/", "/compare/", "/showcase/"]
+    if COLLECTIONS_DIR.exists():
+        urls += [f"/c/{d.name}/" for d in sorted(COLLECTIONS_DIR.iterdir()) if d.is_dir()]
+    urls += [f"/badge/{sid}/" for sid in sorted(newest_per_set(badges)) if SAFE_ID.match(sid)]
+    body = "\n".join(f"  <url><loc>{SITE}{u}</loc></url>" for u in urls)
+    xml = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
+    target = root / "sitemap.xml"
+    if not target.exists() or target.read_text(encoding="utf-8") != xml:
+        target.write_text(xml, encoding="utf-8", newline="\n")
+    print(f"Sitemap: {len(urls)} pages")
 
 
 def html_escape(text: str) -> str:
