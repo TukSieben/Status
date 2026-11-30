@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2026-11-30T20:31:19Z",
+  "updatedAt": "2026-11-30T23:02:05Z",
   "events": [
+    {
+      "type": "added",
+      "timestamp": "2026-11-30T23:02:05Z",
+      "setID": "support-a-streamer-2027",
+      "version": "1",
+      "title": "Support a Streamer 2027",
+      "description": "This badge was earned by subscribing or gifting a sub to a streamer in the World of Tanks category during Holiday Ops 2027",
+      "category": "Paid / Sub",
+      "cost": "paid",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/c36a1cee-b233-4e3a-8850-de5c5b87fd6b/2"
+    },
     {
       "type": "added",
       "timestamp": "2026-11-30T20:31:19Z",
