@@ -35,14 +35,20 @@ export async function fetchChannel() {
   }
 }
 
-/** True if the badge objective can be completed by watching the channel in its current category. */
+/** True if the badge can be earned on the channel right now: watching it in the badge's category,
+    or subscribing / gifting a sub there (sub badges like "Subscribe (Tier 1) or Gift 1 Tier 1 Sub in <game>"). */
 export function earnableOnStream(badge, channel) {
   if (!channel?.live || !channel.game) return false;
   if (Array.isArray(badge.channels) && badge.channels.length && !badge.channels.some((c) => c.login === CHANNEL)) return false;
   if (/eligible\s+channels?/i.test(badge.objective || "")) return false;
+  const game = channel.game.toLowerCase();
   const text = `${badge.objective || ""}`.toLowerCase();
-  if (!text.includes("watch")) return false;
-  return text.includes(channel.game.toLowerCase());
+  if (text.includes("watch")) return text.includes(game);
+  // sub badges: the objective names the game, or (no objective yet) the campaign is "<game> (Subscribe)"
+  const campaign = `${badge.game || ""} ${badge.eventName || ""}`.toLowerCase().replace(/\((subscribe|sub)\)/g, " ");
+  if (/subscri|gift/.test(text)) return text.includes(game);
+  if (!text && badge.cost === "paid" && /\((subscribe|sub)\)/i.test(`${badge.game} ${badge.eventName}`)) return campaign.includes(game);
+  return false;
 }
 
 
