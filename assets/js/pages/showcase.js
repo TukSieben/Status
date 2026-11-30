@@ -10,6 +10,8 @@ let last = null; // { user, list }
 let blobUrl = "";
 
 const W = 1600, PAD = 72, TILE = 88, GAP = 14, ICON = 72;
+// badges that only belong to one channel (roles, subs, cheers there) — not part of a collection
+const CHANNEL_ONLY = new Set(["broadcaster", "moderator", "lead_moderator", "vip", "artist-badge", "bot-badge", "subscriber", "founder", "bits", "bits-leader", "sub-gifter", "sub-gift-leader", "clips-leader", "no_audio", "no_video"]);
 const FONT = "Inter, system-ui, sans-serif";
 
 async function fetchUser(login) {
@@ -25,7 +27,7 @@ async function fetchUser(login) {
   const list = [];
   for (const b of data.channelViewer?.earnedBadges || []) {
     const u = extractUuid(b.imageURL);
-    if (!u || seen.has(u)) continue;
+    if (!u || seen.has(u) || CHANNEL_ONLY.has(b.setID)) continue;
     seen.add(u);
     const known = byUuid.get(u);
     list.push({
