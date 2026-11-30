@@ -206,3 +206,5 @@
 .dm-stage.has-meme .px-alien.is-left .px-bubble { transform: translateY(6px); }
 .dm-stage.has-meme .px-alien.is-left.is-talking .px-bubble { transform: none; }
 .dm-stage.has-meme .px-alien.is-left .px-bubble::before { display: block; }
+
+.dm-rare[hidden] { display: none !important; }

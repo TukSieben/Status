@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Fallout 76 badges — BadgeStatus</title>
+  <!--
+    Full-screen stream view for one game's badges in a retro CRT terminal look (1920 × 1080).
+    Default game: Fallout 76. Options: ?game=<category> · ?paid=0 (hide sub badges) · ?motion=0
+    Meme: MEME_FO76=<file> in the server's .env — the clip gets the big slot, the badge moves into the sidebar.
+  -->
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css?v=24">
+  <link rel="stylesheet" href="/assets/css/pages/fallout.css?v=1">
+</head>
+<body class="fo-body">
+  <div class="fo-stage" id="stage">
+    <div class="fo-sky" aria-hidden="true">
+      <div class="fo-glow"></div>
+      <svg class="fo-ruins" viewBox="0 0 1920 300" preserveAspectRatio="none">
+        <path d="M0 300V196c60-10 110-34 170-62 50-24 96-30 150-8 40 16 70 40 120 34 60-8 96-56 160-70 50-11 92 6 136 30 36 20 66 36 110 30 58-8 92-48 150-60 60-12 110 12 160 40 40 22 80 30 126 22 52-9 88-40 140-54 56-15 104 2 150 28 40 22 74 30 120 24 52-7 84-34 128-44V300Z"/>
+        <path class="fo-tower" d="M1530 300l34-210h8l34 210h-14l-6-38h-36l-6 38zm26-56h28l-5-34h-18zm8-52h12l-4-28h-4zM1566 84h12v-22h-12z"/>
+      </svg>
+      <div class="fo-embers" id="foEmbers"></div>
+    </div>
+
+    <header class="fo-top">
+      <div>
+        <div class="fo-kicker">Twitch badge</div>
+        <h1 class="fo-title" id="foTitle">Fallout 76</h1>
+      </div>
+      <div class="fo-clock">
+        <div class="fo-clock-label" id="foClockLabel">Ends in</div>
+        <div class="fo-clock-time" id="foClock">--</div>
+        <div class="fo-clock-date" id="foDate"></div>
+      </div>
+    </header>
+
+    <main class="fo-main" id="foMain">
+      <div class="fo-meme" id="foMeme" hidden></div>
+      <section class="fo-panel fo-hero" id="foHero"></section>
+      <div class="fo-side">
+        <section class="fo-panel" id="foStepsPanel">
+          <h2 class="fo-h2">How to get it</h2>
+          <ol class="fo-steps" id="foSteps"></ol>
+        </section>
+        <section class="fo-panel fo-rare" id="foRare"></section>
+      </div>
+    </main>
+
+    <footer class="fo-foot">
+      <div id="foCmd"></div>
+      <div class="fo-hunters" id="foHunters"></div>
+      <div class="fo-goal" id="foGoal"></div>
+      <div class="fo-brand"><img src="/assets/img/logo.png" alt="" width="34" height="34"><span>badgestatus.net</span></div>
+    </footer>
+  </div>
+  <script type="module" src="/assets/js/pages/fallout.js?v=1"></script>
+</body>
+</html>
