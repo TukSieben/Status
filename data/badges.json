@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-11-30T06:16:21Z",
+  "syncedAt": "2026-11-30T07:16:19Z",
   "totalBadges": 578,
   "uniqueSets": 458,
   "trackedOwners": 401,
-  "activeNow": 26,
+  "activeNow": 25,
   "upcoming": 0,
   "badges": [
     {
@@ -9952,7 +9952,7 @@
       "alwaysAvailable": true,
       "year": null,
       "userCount": 21232772,
-      "percentage": 13.3801,
+      "percentage": 13.38,
       "startAt": null,
       "endAt": null,
       "eventName": null,
