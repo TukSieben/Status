@@ -11,7 +11,7 @@ let blobUrl = "";
 
 const W = 1600, PAD = 72, TILE = 88, GAP = 14, ICON = 72;
 // badges that only belong to one channel (roles, subs, cheers there) or come with a paid service (Turbo, Prime) — not part of a collection
-const CHANNEL_ONLY = new Set(["broadcaster", "moderator", "lead_moderator", "vip", "artist-badge", "bot-badge", "subscriber", "founder", "bits", "bits-leader", "sub-gifter", "sub-gift-leader", "clips-leader", "no_audio", "no_video", "turbo", "premium", "predictions", "hype-train", "moments"]);
+const CHANNEL_ONLY = new Set(["broadcaster", "moderator", "lead_moderator", "vip", "artist-badge", "bot-badge", "subscriber", "founder", "bits", "bits-leader", "sub-gifter", "sub-gift-leader", "clips-leader", "no_audio", "no_video", "turbo", "premium", "predictions", "hype-train", "moments", "social-sharing"]);
 const FONT = "Inter, system-ui, sans-serif";
 
 async function fetchUser(login) {
