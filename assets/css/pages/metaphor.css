@@ -1,0 +1,246 @@
+/* Metaphor: ReFantazio badge view — ink night, royal gold and parchment, a city of spires. Fixed 1920×1080 stage. */
+.mp-body { margin: 0; overflow: hidden; min-height: 100vh; background: #07050c; }
+.mp-stage {
+  --ember: #e9b44c; --ember-2: #ffe3a3; --blood: #7a1c2e; --bone: #f6ecd9; --iron: rgba(12, 9, 18, .86); --edge: rgba(233, 180, 76, .24);
+  position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden;
+  display: grid; grid-template-rows: 170px minmax(0, 1fr) 86px; padding: 0 64px; box-sizing: border-box;
+  color: var(--bone); font-family: var(--sans);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 112%, rgba(214, 140, 40, .55), rgba(80, 40, 90, .35) 45%, transparent 75%),
+    linear-gradient(180deg, #08060e 0%, #0e0a18 45%, #1a1026 80%, #2a1630 100%);
+}
+.mp-stage.has-livemark { grid-template-rows: 170px minmax(0, 1fr) 86px 52px; }
+
+/* background: iron grain, burning glow, ruined spires, embers */
+.mp-sky { position: absolute; inset: 0; pointer-events: none; }
+.mp-sky::before {
+  content: ""; position: absolute; inset: 0; opacity: .5;
+  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .018) 0 2px, transparent 2px 9px), repeating-linear-gradient(25deg, rgba(0, 0, 0, .25) 0 1px, transparent 1px 7px);
+}
+.mp-glow { position: absolute; left: 50%; bottom: -260px; width: 1500px; height: 520px; margin-left: -750px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(240, 190, 90, .55), rgba(160, 90, 30, .25) 55%, transparent); }
+.mp-ruins { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 300px; fill: #050309; opacity: .92; }
+.mp-embers { position: absolute; inset: 0; }
+.mp-embers i { position: absolute; bottom: 70px; width: var(--s); height: var(--s); border-radius: 50%; opacity: 0;
+  background: #ffe3a3; box-shadow: 0 0 8px 2px rgba(233, 180, 76, .8); }
+.mp-motion .mp-embers.is-burst i { animation: mp-ember 3s cubic-bezier(.3, .6, .4, 1) calc(var(--d) * .5) both; }
+@keyframes mp-ember { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), -520px); } }
+
+.mp-top, .mp-main, .mp-foot { position: relative; z-index: 1; }
+
+/* beveled iron plates */
+.mp-panel, .mp-clock, .mp-foot {
+  background: linear-gradient(180deg, rgba(26, 20, 34, .9), var(--iron) 40%);
+  border: 1px solid var(--edge);
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+}
+
+/* header */
+.mp-top { display: flex; align-items: center; justify-content: space-between; }
+.mp-kicker { display: flex; align-items: center; gap: 14px; font-size: 19px; font-weight: 800; letter-spacing: .34em; text-transform: uppercase; color: var(--ember); }
+.mp-kicker::before { content: ""; width: 40px; height: 3px; background: linear-gradient(90deg, transparent, var(--ember)); }
+.mp-title {
+  margin: 4px 0 0; font-family: "Cinzel", Georgia, serif; font-weight: 900; font-size: 96px; line-height: .95; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap;
+  background:
+    linear-gradient(100deg, transparent 0%, transparent 42%, #fffaf0 50%, transparent 58%, transparent 100%) 120% 0 / 250% 100% no-repeat,
+    linear-gradient(180deg, #fbf2de 0%, #f5d68c 52%, #e9b44c 78%, #a8741f 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .7)) drop-shadow(0 0 26px rgba(214, 140, 40, .28));
+}
+.mp-title.is-shine { animation: mp-shine 1.7s ease-in-out; }
+@keyframes mp-shine { from { background-position: 120% 0, 0 0; } to { background-position: -20% 0, 0 0; } }
+.mp-clock { text-align: right; padding: 16px 28px; white-space: nowrap; }
+.mp-clock-label { font-size: 15px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: var(--ember); }
+.mp-clock-time { font-family: "Cinzel", Georgia, serif; font-weight: 900; font-size: 62px; line-height: 1.02; font-variant-numeric: tabular-nums; color: #fbf2de; }
+.mp-clock-date { font-size: 15px; color: #b3a78f; }
+.mp-clock-time.is-tick { animation: mp-tick .45s cubic-bezier(.2, .7, .2, 1); }
+@keyframes mp-tick { from { transform: translateY(-8px); opacity: .3; } }
+
+/* layout */
+.mp-main { display: grid; grid-template-columns: minmax(0, 1fr) 600px; gap: 32px; padding: 10px 0 24px; min-height: 0; }
+.mp-side { display: flex; flex-direction: column; gap: 24px; min-height: 0; }
+.mp-panel { padding: 26px 30px; }
+.mp-h2 { margin: 0 0 18px; font-family: "Cinzel", Georgia, serif; font-weight: 900; font-size: 38px; letter-spacing: .06em; text-transform: uppercase; line-height: 1; color: #fbf2de; }
+
+/* hero: one badge, big */
+.mp-hero { display: flex; align-items: center; gap: 60px; padding: 40px 56px; }
+.mp-sigil { position: relative; flex-shrink: 0; width: 330px; height: 330px; display: grid; place-items: center; }
+.mp-sigil::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(233, 180, 76, .42), rgba(122, 28, 46, .16) 62%, transparent 72%); }
+.mp-sigil-ring { position: absolute; inset: 22px; border-radius: 50%; border: 2px solid rgba(233, 180, 76, .55);
+  box-shadow: inset 0 0 0 10px rgba(6, 4, 10, .6), inset 0 0 0 12px rgba(233, 180, 76, .25), 0 0 40px rgba(214, 140, 40, .25); }
+.mp-sigil-ring::before, .mp-sigil-ring::after { content: ""; position: absolute; left: 50%; width: 14px; height: 14px; margin-left: -7px; background: var(--ember); transform: rotate(45deg); }
+.mp-sigil-ring::before { top: -8px; }
+.mp-sigil-ring::after { bottom: -8px; }
+.mp-hero-img { position: relative; width: 200px; height: 200px; object-fit: contain; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .65)); }
+.mp-sigil.is-pulse .mp-hero-img { animation: mp-pulse 1.4s cubic-bezier(.2, .7, .2, 1); }
+.mp-sigil.is-pulse::before { animation: mp-flare 1.4s ease-out; }
+@keyframes mp-pulse { 30% { transform: scale(1.07); } }
+@keyframes mp-flare { 30% { opacity: 1; transform: scale(1.1); } from, to { opacity: .8; } }
+.mp-hero-info { min-width: 0; }
+.mp-tags { display: flex; gap: 10px; margin-bottom: 18px; }
+.mp-tag { padding: 7px 16px; font-size: 16px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #e6dac3; border: 1px solid rgba(233, 180, 76, .4);
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); padding-inline: 20px; }
+.mp-tag.is-sub, .mp-tag.is-free { color: #1a1206; background: linear-gradient(90deg, var(--ember-2), var(--ember)); border-color: transparent; }
+.mp-hero-name { margin: 0; font-family: "Cinzel", Georgia, serif; font-weight: 900; font-size: 84px; line-height: .95; text-transform: uppercase; letter-spacing: .01em; color: #fbf2de; }
+.mp-hero-how { margin: 22px 0 0; font-size: 26px; line-height: 1.4; color: #d8ccb6; max-width: 680px; }
+.mp-hero-how b { color: #fff; }
+.mp-hero-line { display: none; }
+
+/* several badges: grid */
+.mp-hero.is-grid { display: block; padding: 28px 32px; }
+.mp-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.mp-card { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px; text-align: center; background: rgba(233, 180, 76, .07); border: 1px solid rgba(233, 180, 76, .2); }
+.mp-card img { width: 104px; height: 104px; object-fit: contain; }
+.mp-card-name { font-size: 24px; font-weight: 800; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; }
+.mp-card-how { font-size: 16px; color: #d8ccb6; }
+.mp-empty { font-size: 30px; color: #b3a78f; }
+
+/* steps */
+.mp-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; counter-reset: step; }
+.mp-steps li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; font-size: 21px; line-height: 1.35; color: #e6dac3; counter-increment: step; }
+.mp-steps li::before { content: counter(step); display: grid; place-items: center; width: 40px; height: 40px; font-family: "Cinzel", Georgia, serif; font-weight: 900; font-size: 24px; color: #1a1206;
+  background: linear-gradient(135deg, var(--ember-2), var(--ember)); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.mp-steps b { color: #fff; }
+
+/* rarity */
+.mp-rare { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.mp-rare .mp-h2 { position: absolute; top: 26px; left: 30px; }
+.mp-rare .mp-h2 { margin-bottom: 6px; }
+.mp-rare-tier { position: absolute; top: 28px; right: 30px; font-size: 15px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #fbe7c0;
+  padding: 6px 14px; background: rgba(122, 28, 46, .55); border: 1px solid rgba(233, 180, 76, .5); }
+.mp-rare-num { font-family: "Cinzel", Georgia, serif; font-weight: 900; font-size: 92px; line-height: 1; color: var(--ember-2); font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 30px rgba(214, 140, 40, .35); }
+.mp-rare-label { font-size: 20px; color: #b3a78f; }
+
+/* footer */
+.mp-foot { display: flex; align-items: center; justify-content: space-between; align-self: center; height: 60px; padding: 0 26px; font-size: 22px; color: #e6dac3; }
+.mp-foot b { color: var(--ember-2); font-weight: 800; }
+.mp-hunters { margin-left: auto; --hunt-accent: #e9b44c; --hunt-muted: #b3a78f; }
+.mp-goal { margin-left: 36px; margin-right: 36px; --goal-accent: #e9b44c; --goal-muted: #b3a78f; }
+.mp-goal .goal { min-width: 300px; gap: 6px; }
+.mp-goal .goal-num { font-size: 20px; }
+.mp-goal .goal-label { font-size: 13px; }
+.mp-goal .goal-bar { height: 6px; }
+.mp-brand { display: flex; align-items: center; gap: 12px; font-weight: 700; color: #fff; }
+.mp-brand img { border-radius: 8px; }
+
+/* entrance */
+.mp-motion .mp-top, .mp-motion .mp-panel, .mp-motion .mp-foot { animation: mp-up .8s cubic-bezier(.2, .7, .2, 1) both; }
+.mp-motion .mp-side .mp-panel:nth-child(1) { animation-delay: .15s; }
+.mp-motion .mp-side .mp-panel:nth-child(2) { animation-delay: .27s; }
+.mp-motion .mp-foot { animation-delay: .4s; }
+@keyframes mp-up { from { transform: translateY(18px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mp-motion * { animation: none !important; transition: none !important; } }
+
+/* =========================================================================================
+   Meme mode — clip 1536 × 864 at stage x 40, y 116 (stream.js MEME_SLOT), drawn by ffmpeg.
+   Everything else lives in the 280 px sidebar on the right.
+   ========================================================================================= */
+.mp-main { position: relative; }
+.mp-meme { display: none; }
+.mp-meme[hidden] { display: none !important; }
+.mp-meme video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mp-stage.has-meme { padding: 0 40px; grid-template-rows: 116px minmax(0, 1fr) 52px; }
+.mp-stage.has-meme.has-livemark { grid-template-rows: 116px minmax(0, 1fr) 52px 44px; }
+.mp-stage.has-meme .mp-kicker { font-size: 13px; letter-spacing: .4em; }
+.mp-stage.has-meme .mp-kicker::before { width: 28px; height: 2px; }
+.mp-stage.has-meme .mp-title { font-size: 70px; }
+.mp-stage.has-meme .mp-clock { position: absolute; left: 1560px; top: 116px; width: 280px; box-sizing: border-box; text-align: left; padding: 12px 16px; }
+.mp-stage.has-meme .mp-clock-label { font-size: 11px; }
+.mp-stage.has-meme .mp-clock-time { font-size: 44px; }
+.mp-stage.has-meme .mp-clock-date { font-size: 12px; }
+.mp-stage.has-meme .mp-main { grid-template-columns: 1536px minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr); gap: 12px 24px; padding: 0 0 8px; }
+.mp-stage.has-meme .mp-meme { display: block; position: absolute; left: 0; top: 0; width: 1536px; height: 864px; background: #000;
+  box-shadow: 0 0 0 2px #e9b44c, 0 0 0 6px #07050c, 0 0 0 7px rgba(233, 180, 76, .4), 0 0 50px 8px rgba(214, 140, 40, .35); }
+.mp-stage.has-meme .mp-side { display: contents; }
+.mp-stage.has-meme .mp-panel { padding: 12px 14px; clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); }
+.mp-stage.has-meme .mp-h2 { font-size: 20px; margin-bottom: 8px; }
+/* hero → compact badge card */
+.mp-stage.has-meme .mp-hero { grid-column: 2; grid-row: 1; margin-top: 112px; gap: 12px; padding: 12px 14px; align-items: center; }
+.mp-stage.has-meme .mp-sigil { width: 76px; height: 76px; }
+.mp-stage.has-meme .mp-sigil-ring { inset: 4px; box-shadow: none; }
+.mp-stage.has-meme .mp-sigil-ring::before, .mp-stage.has-meme .mp-sigil-ring::after { width: 7px; height: 7px; margin-left: -3.5px; }
+.mp-stage.has-meme .mp-sigil-ring::before { top: -4px; }
+.mp-stage.has-meme .mp-sigil-ring::after { bottom: -4px; }
+.mp-stage.has-meme .mp-hero-img { width: 52px; height: 52px; }
+.mp-stage.has-meme .mp-tags { margin-bottom: 6px; gap: 6px; }
+.mp-stage.has-meme .mp-tag { font-size: 10px; padding: 3px 10px; letter-spacing: .1em; }
+.mp-stage.has-meme .mp-tag:not(.is-sub):not(.is-free) { display: none; }
+.mp-stage.has-meme .mp-hero-name { font-size: 26px; line-height: 1; }
+.mp-stage.has-meme .mp-hero-how { display: none; }
+.mp-stage.has-meme .mp-hero-line { display: block; margin-top: 5px; font-size: 13px; color: #d8ccb6; }
+.mp-stage.has-meme .mp-hero.is-grid { padding: 12px 14px; }
+.mp-stage.has-meme .mp-cards { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.mp-stage.has-meme .mp-card { padding: 6px 2px; gap: 3px; }
+.mp-stage.has-meme .mp-card img { width: 40px; height: 40px; }
+.mp-stage.has-meme .mp-card-name { display: none; }
+.mp-stage.has-meme .mp-card-how { font-size: 10px; }
+/* steps: first two lines */
+.mp-stage.has-meme #mpStepsPanel { grid-column: 2; grid-row: 2; }
+.mp-stage.has-meme .mp-steps { gap: 8px; }
+.mp-stage.has-meme .mp-steps li { grid-template-columns: 22px 1fr; gap: 9px; font-size: 13px; }
+.mp-stage.has-meme .mp-steps li::before { width: 20px; height: 20px; font-size: 13px; }
+.mp-stage.has-meme .mp-steps li:nth-child(3) { display: none; }
+/* rarity: one line */
+.mp-stage.has-meme .mp-rare { grid-column: 2; grid-row: 3; align-self: start; display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; }
+.mp-stage.has-meme .mp-rare .mp-h2 { grid-column: 1 / -1; }
+.mp-stage.has-meme .mp-rare-num { font-size: 40px; }
+.mp-stage.has-meme .mp-rare-label { font-size: 12px; line-height: 1.25; }
+.mp-stage.has-meme .mp-rare-tier { top: 11px; right: 12px; font-size: 9px; padding: 3px 8px; letter-spacing: .1em; }
+/* footer + alien + chat bubbles */
+.mp-stage.has-meme .mp-foot { height: 46px; font-size: 17px; clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); }
+.mp-stage.has-meme .px-alien { left: 1764px !important; top: 888px !important; }
+.mp-stage.has-meme .px-alien .px-bubble { top: auto !important; bottom: calc(100% + 14px); left: auto !important; right: -14px !important; max-width: 266px !important; }
+.mp-stage.has-meme .px-alien .px-bubble::before { top: auto; bottom: -17px; left: auto !important; right: 40px; border-bottom-color: transparent; border-top: 9px solid var(--px-accent, #e9b44c); }
+.mp-stage.has-meme .echo-stack { right: 40px !important; left: auto !important; bottom: 298px !important; width: 280px; align-items: stretch; }
+.mp-stage.has-meme .echo-bubble { font-size: 16px; gap: 9px; padding: 7px 14px 7px 7px; overflow: hidden; }
+.mp-stage.has-meme .echo-bubble:not(:last-child) { display: none; }
+.mp-stage.has-meme .echo-av { width: 30px; height: 30px; font-size: 14px; }
+.mp-stage.has-meme .echo-name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.mp-stage.has-meme .mp-ruins { opacity: .55; }
+.mp-stage.has-meme .mp-rare { flex: none; }
+.mp-stage.has-meme .mp-rare .mp-h2 { position: static; }
+.mp-stage.has-meme .mp-clock-time { font-size: 38px; }
+.mp-stage.has-meme .px-alien.is-left::after { display: none; }
+.mp-stage.has-meme .px-alien.is-left .px-bubble { transform: translateY(6px); }
+.mp-stage.has-meme .px-alien.is-left.is-talking .px-bubble { transform: none; }
+.mp-stage.has-meme .px-alien.is-left .px-bubble::before { display: block; }
+
+.mp-rare[hidden] { display: none !important; }
+
+/* =========================================================================================
+   Metaphor look on top of the shared layout: ink night, gold filigree lines, golden motes
+   ========================================================================================= */
+.mp-stage {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 112%, rgba(214, 140, 40, .32), rgba(80, 40, 90, .35) 45%, transparent 75%),
+    radial-gradient(ellipse 50% 40% at 80% 0%, rgba(122, 28, 46, .35), transparent 70%),
+    linear-gradient(180deg, #07050c 0%, #0e0a18 45%, #1a1026 80%, #2a1630 100%);
+}
+.mp-sky::before { opacity: .55; background:
+  radial-gradient(circle at 20% 30%, rgba(255, 227, 163, .06) 0 1px, transparent 2px) 0 0 / 46px 46px,
+  radial-gradient(circle at 70% 60%, rgba(255, 227, 163, .05) 0 1px, transparent 2px) 0 0 / 61px 61px; }
+.mp-ruins { fill: #050309; }
+.mp-embers i { background: #ffe3a3; box-shadow: 0 0 10px 3px rgba(233, 180, 76, .7); }
+.mp-title {
+  font-size: 84px; letter-spacing: .04em; line-height: 1;
+  background:
+    linear-gradient(100deg, transparent 0%, transparent 42%, #fffaf0 50%, transparent 58%, transparent 100%) 120% 0 / 250% 100% no-repeat,
+    linear-gradient(180deg, #fffaf0 0%, #f5d68c 50%, #c99231 80%, #8a5a14 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .75)) drop-shadow(0 0 22px rgba(233, 180, 76, .25));
+}
+.mp-kicker { font-family: "Cinzel", Georgia, serif; font-weight: 700; letter-spacing: .4em; }
+.mp-kicker::before { background: linear-gradient(90deg, transparent, #e9b44c); }
+/* gold double frame on the plates */
+.mp-panel, .mp-clock, .mp-foot { box-shadow: inset 0 0 0 1px rgba(233, 180, 76, .18), inset 0 0 0 5px rgba(6, 4, 10, .55), inset 0 0 0 6px rgba(233, 180, 76, .12); }
+.mp-hero-name { font-size: 76px; letter-spacing: .02em; }
+.mp-h2 { font-size: 32px; letter-spacing: .1em; }
+.mp-clock-time { font-family: "Cinzel", Georgia, serif; font-size: 54px; }
+.mp-rare-num { font-family: "Cinzel", Georgia, serif; }
+.mp-stage.has-meme .mp-title { font-size: 58px; }
+.mp-stage.has-meme .mp-hero-name { font-size: 22px; }
+.mp-stage.has-meme .mp-clock-time { font-size: 34px; }
+.mp-stage.has-meme .mp-meme { box-shadow: 0 0 0 2px #e9b44c, 0 0 0 6px #07050c, 0 0 0 7px rgba(233, 180, 76, .4), 0 0 50px 8px rgba(214, 140, 40, .28); }
+.mp-rare[hidden] { display: none !important; }
