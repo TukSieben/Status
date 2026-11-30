@@ -11,7 +11,7 @@ let blobUrl = "";
 
 const W = 1600, PAD = 72, TILE = 88, GAP = 14, ICON = 72;
 // badges that only belong to one channel (roles, subs, cheers there) or come with a paid service (Turbo, Prime) — not part of a collection
-const CHANNEL_ONLY = new Set(["broadcaster", "moderator", "lead_moderator", "vip", "artist-badge", "bot-badge", "subscriber", "founder", "bits", "bits-leader", "sub-gifter", "sub-gift-leader", "clips-leader", "no_audio", "no_video", "turbo", "premium", "predictions", "hype-train", "moments", "clip-the-halls"]);
+const CHANNEL_ONLY = new Set(["broadcaster", "moderator", "lead_moderator", "vip", "artist-badge", "bot-badge", "subscriber", "founder", "bits", "bits-leader", "sub-gifter", "sub-gift-leader", "clips-leader", "no_audio", "no_video", "turbo", "premium", "predictions", "hype-train", "moments"]);
 const FONT = "Inter, system-ui, sans-serif";
 
 async function fetchUser(login) {
@@ -31,6 +31,7 @@ async function fetchUser(login) {
     seen.add(u);
     const known = byUuid.get(u);
     if (!known) continue; // not a global Twitch badge (a channel's own badge image)
+    if (CHANNEL_ONLY.has(known.setID)) continue; // also when Twitch names the set differently than our list
     list.push({
       title: known?.title || b.setID.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
       owners: typeof known?.userCount === "number" ? known.userCount : null,
