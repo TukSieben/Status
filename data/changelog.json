@@ -1,6 +1,39 @@
 {
-  "updatedAt": "2026-11-23T18:43:57Z",
+  "updatedAt": "2026-11-30T19:16:20Z",
   "events": [
+    {
+      "type": "added",
+      "timestamp": "2026-11-30T19:16:20Z",
+      "setID": "giving",
+      "version": "1",
+      "title": "Giving",
+      "description": "This badge was earned by donating $5 or more during Twitch Together for Good 2026!",
+      "category": "Event",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/9c93e189-9078-42a4-8b76-a36fb964faa2/2"
+    },
+    {
+      "type": "added",
+      "timestamp": "2026-11-30T19:16:20Z",
+      "setID": "givinger",
+      "version": "1",
+      "title": "Giving-er",
+      "description": "This badge was earned by donating $50 or more during Twitch Together for Good 2026!",
+      "category": "Event",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/c7be81e7-dea7-4bb1-ab75-1a12e3fd2c7e/2"
+    },
+    {
+      "type": "added",
+      "timestamp": "2026-11-30T19:16:20Z",
+      "setID": "givingest",
+      "version": "1",
+      "title": "Giving-est",
+      "description": "This badge was earned by donating $100 or more during Twitch Together for Good 2026!",
+      "category": "Event",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/2707c6a5-51a4-4a9d-a726-8f53c964e76a/2"
+    },
     {
       "type": "updated",
       "timestamp": "2026-11-23T18:43:57Z",
