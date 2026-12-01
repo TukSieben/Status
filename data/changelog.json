@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2026-12-01T11:10:23Z",
+  "updatedAt": "2026-12-01T11:43:44Z",
   "events": [
+    {
+      "type": "added",
+      "timestamp": "2026-12-01T11:43:44Z",
+      "setID": "dragonwilds-prayer-icon",
+      "version": "1",
+      "title": "Dragonwilds Prayer Icon",
+      "description": "This badge was awarded to viewers who tuned in to an eligible RuneScape: Dragonwilds stream celebrating the launch of Luminance, including the Prayer Skill.",
+      "category": "Free / Watch",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/ab888886-d15d-47d5-925a-69255dbc9fb4/2"
+    },
     {
       "type": "added",
       "timestamp": "2026-12-01T11:10:23Z",
