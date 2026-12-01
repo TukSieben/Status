@@ -1,6 +1,28 @@
 {
-  "updatedAt": "2026-12-01T10:28:45Z",
+  "updatedAt": "2026-12-01T11:10:23Z",
   "events": [
+    {
+      "type": "added",
+      "timestamp": "2026-12-01T11:10:23Z",
+      "setID": "witcher-holidays-ciri",
+      "version": "1",
+      "title": "Witcher Holidays Ciri",
+      "description": "This badge was earned by subscribing or gifting a sub to a streamer in The Witcher 3: Wild Hunt Remastered category",
+      "category": "Paid / Sub",
+      "cost": "paid",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/6384f1b7-ba6d-4caf-8b00-330182524219/2"
+    },
+    {
+      "type": "added",
+      "timestamp": "2026-12-01T11:10:23Z",
+      "setID": "witcher-holidays-geralt",
+      "version": "1",
+      "title": "Witcher Holidays Geralt",
+      "description": "This badge was earned by watching a streamer in The Witcher 3: Wild Hunt Remastered category for 30 minutes",
+      "category": "Free / Watch",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/36680bf1-6216-4261-ae66-9b4d1d2a0d4d/2"
+    },
     {
       "type": "added",
       "timestamp": "2026-12-01T10:28:45Z",
