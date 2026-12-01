@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-01T11:13:46Z",
+  "syncedAt": "2026-12-01T11:28:44Z",
   "totalBadges": 587,
   "uniqueSets": 467,
   "trackedOwners": 402,
-  "activeNow": 12,
+  "activeNow": 14,
   "upcoming": 4,
   "badges": [
     {
@@ -15488,11 +15488,11 @@
       "year": null,
       "userCount": null,
       "percentage": null,
-      "startAt": null,
-      "endAt": null,
-      "eventName": null,
-      "game": null,
-      "objective": null,
+      "startAt": "2026-12-01T11:04:00Z",
+      "endAt": "2026-12-14T10:59:00Z",
+      "eventName": "The Witcher 3: Wild Hunt – Remastered",
+      "game": "The Witcher 3: Wild Hunt Remastered",
+      "objective": "Subscribe (Tier 1) or Gift 1 Tier 1 Sub in The Witcher 3: Wild Hunt Remastered",
       "channels": [],
       "image1x": "https://static-cdn.jtvnw.net/badges/v1/6384f1b7-ba6d-4caf-8b00-330182524219/1",
       "image2x": "https://static-cdn.jtvnw.net/badges/v1/6384f1b7-ba6d-4caf-8b00-330182524219/2",
@@ -15502,7 +15502,7 @@
       "firstSeen": "2026-12-01T11:10:34.717Z",
       "lastUpdated": "2026-12-01T11:10:23Z",
       "isInitialSeed": false,
-      "color": null
+      "color": "#9f978e"
     },
     {
       "setID": "witcher-holidays-geralt",
@@ -15515,11 +15515,11 @@
       "year": null,
       "userCount": null,
       "percentage": null,
-      "startAt": null,
-      "endAt": null,
-      "eventName": null,
-      "game": null,
-      "objective": null,
+      "startAt": "2026-12-01T11:04:00Z",
+      "endAt": "2026-12-14T10:59:00Z",
+      "eventName": "The Witcher 3: Wild Hunt – Remastered",
+      "game": "The Witcher 3: Wild Hunt Remastered",
+      "objective": "Watch 30m in The Witcher 3: Wild Hunt Remastered",
       "channels": [],
       "image1x": "https://static-cdn.jtvnw.net/badges/v1/36680bf1-6216-4261-ae66-9b4d1d2a0d4d/1",
       "image2x": "https://static-cdn.jtvnw.net/badges/v1/36680bf1-6216-4261-ae66-9b4d1d2a0d4d/2",
@@ -15529,7 +15529,7 @@
       "firstSeen": "2026-12-01T11:10:34.717Z",
       "lastUpdated": "2026-12-01T11:10:23Z",
       "isInitialSeed": false,
-      "color": null
+      "color": "#706058"
     },
     {
       "setID": "witchspire-logo",
