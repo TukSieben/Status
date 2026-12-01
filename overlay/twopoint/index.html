@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Two Point Museum badges — BadgeStatus</title>
+  <!--
+    Full-screen stream view for one game's badges in a bright museum look (1920 × 1080).
+    Default game: Two Point Museum. Options: ?game=<category> · ?paid=0 (hide sub badges) · ?motion=0
+    Meme: MEME_TPM=<file> in the server's .env — the clip gets the big slot, the badge moves into the sidebar.
+  -->
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css?v=24">
+  <link rel="stylesheet" href="/assets/css/pages/twopoint.css?v=1">
+</head>
+<body class="tp-body">
+  <div class="tp-stage" id="stage">
+    <div class="tp-sky" aria-hidden="true">
+      <div class="tp-glow"></div>
+      <svg class="tp-ruins" viewBox="0 0 1920 300" preserveAspectRatio="none">
+        <path d="M30 92h560l-280-70z"/><rect x="30" y="86" width="560" height="14"/><rect x="60" y="110" width="44" height="190" rx="4"/><rect x="52" y="98" width="60" height="16" rx="3"/><rect x="52" y="284" width="60" height="16" rx="3"/><rect x="150" y="110" width="44" height="190" rx="4"/><rect x="142" y="98" width="60" height="16" rx="3"/><rect x="142" y="284" width="60" height="16" rx="3"/><rect x="240" y="110" width="44" height="190" rx="4"/><rect x="232" y="98" width="60" height="16" rx="3"/><rect x="232" y="284" width="60" height="16" rx="3"/><rect x="330" y="110" width="44" height="190" rx="4"/><rect x="322" y="98" width="60" height="16" rx="3"/><rect x="322" y="284" width="60" height="16" rx="3"/><rect x="420" y="110" width="44" height="190" rx="4"/><rect x="412" y="98" width="60" height="16" rx="3"/><rect x="412" y="284" width="60" height="16" rx="3"/><rect x="510" y="110" width="44" height="190" rx="4"/><rect x="502" y="98" width="60" height="16" rx="3"/><rect x="502" y="284" width="60" height="16" rx="3"/><rect x="1420" y="150" width="40" height="150" rx="4"/><rect x="1413" y="140" width="54" height="14" rx="3"/><rect x="1540" y="150" width="40" height="150" rx="4"/><rect x="1533" y="140" width="54" height="14" rx="3"/><rect x="1660" y="150" width="40" height="150" rx="4"/><rect x="1653" y="140" width="54" height="14" rx="3"/><rect x="1780" y="150" width="40" height="150" rx="4"/><rect x="1773" y="140" width="54" height="14" rx="3"/><rect x="1400" y="128" width="480" height="14"/><path d="M820 300v-58c-30-6-70-4-120 10-40 11-74 10-96 2 34 2 70-10 108-24 50-18 90-28 128-30 20-40 40-92 52-140 6-26 24-40 46-36 18 3 26 16 22 30-4 12-18 14-28 12-12 50-26 104-38 140 30 4 54 18 72 38 14 16 18 34 16 56v0h-22v-42c-10-10-22-16-36-18v60h-24v-60c-22 2-42 4-62 6v54z"/>
+      </svg>
+      <div class="tp-embers" id="tpEmbers"></div>
+    </div>
+
+    <header class="tp-top">
+      <div>
+        <div class="tp-kicker">Twitch badge</div>
+        <h1 class="tp-title" id="tpTitle">Two Point Museum</h1>
+      </div>
+      <div class="tp-clock">
+        <div class="tp-clock-label" id="tpClockLabel">Ends in</div>
+        <div class="tp-clock-time" id="tpClock">--</div>
+        <div class="tp-clock-date" id="tpDate"></div>
+      </div>
+    </header>
+
+    <main class="tp-main" id="tpMain">
+      <div class="tp-meme" id="tpMeme" hidden></div>
+      <section class="tp-panel tp-hero" id="tpHero"></section>
+      <div class="tp-side">
+        <section class="tp-panel" id="tpStepsPanel">
+          <h2 class="tp-h2">How to get it</h2>
+          <ol class="tp-steps" id="tpSteps"></ol>
+        </section>
+        <section class="tp-panel tp-rare" id="tpRare"></section>
+      </div>
+    </main>
+
+    <footer class="tp-foot">
+      <div id="tpCmd"></div>
+      <div class="tp-hunters" id="tpHunters"></div>
+      <div class="tp-goal" id="tpGoal"></div>
+      <div class="tp-brand"><img src="/assets/img/logo.png" alt="" width="34" height="34"><span>badgestatus.net</span></div>
+    </footer>
+  </div>
+  <script type="module" src="/assets/js/pages/twopoint.js?v=1"></script>
+</body>
+</html>
