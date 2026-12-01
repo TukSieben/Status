@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2026-12-01T12:43:46Z",
+  "updatedAt": "2026-12-01T15:21:03Z",
   "events": [
+    {
+      "type": "added",
+      "timestamp": "2026-12-01T15:21:03Z",
+      "setID": "extractionin",
+      "version": "1",
+      "title": "Extraction_in",
+      "description": "Hold the Point is in Escape from Tarkov! Watch EFT streamers fight off massive waves of Scavs on Woods while you earn in-game rewards just for tuning in!\nPlus, watch any streamer live in the EFT category for 15 min to unlock the exclusive \"Extraction_in\" chat badge!",
+      "category": "Free / Watch",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/bb2454a9-57b8-42e5-8fa1-d5f34d13438b/2"
+    },
     {
       "type": "added",
       "timestamp": "2026-12-01T12:43:46Z",
