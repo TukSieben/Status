@@ -1,6 +1,28 @@
 {
-  "updatedAt": "2026-11-30T23:02:05Z",
+  "updatedAt": "2026-12-01T10:28:45Z",
   "events": [
+    {
+      "type": "added",
+      "timestamp": "2026-12-01T10:28:45Z",
+      "setID": "two-point-dino",
+      "version": "1",
+      "title": "Two Point Dino",
+      "description": "This badge was earned by subscribing or gifting a sub to a streamer in the Two Point Museum category.",
+      "category": "Paid / Sub",
+      "cost": "paid",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/b950d645-267a-4517-9be6-f2249a4bd0f9/2"
+    },
+    {
+      "type": "added",
+      "timestamp": "2026-12-01T10:28:45Z",
+      "setID": "two-point-pet-rock",
+      "version": "1",
+      "title": "Two Point Pet Rock",
+      "description": "This badge was earned by watching a streamer in the Two Point Museum category for 30 minutes",
+      "category": "Free / Watch",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/dde17460-284c-43f8-b694-1766dfe3e1bb/2"
+    },
     {
       "type": "added",
       "timestamp": "2026-11-30T23:02:05Z",
