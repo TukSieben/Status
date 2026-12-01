@@ -1,6 +1,39 @@
 {
-  "updatedAt": "2026-12-01T18:25:48Z",
+  "updatedAt": "2026-12-01T20:52:32Z",
   "events": [
+    {
+      "type": "added",
+      "timestamp": "2026-12-01T20:52:32Z",
+      "setID": "gold-recap",
+      "version": "1",
+      "title": "Gold Recap",
+      "description": "This badge was earned by viewing your 2026 Twitch Recap and watching even more streams. Legendary!",
+      "category": "Free / Watch",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/0256bae9-c609-46e6-ae1e-3ff95e98b63d/2"
+    },
+    {
+      "type": "added",
+      "timestamp": "2026-12-01T20:52:32Z",
+      "setID": "purple-recap",
+      "version": "1",
+      "title": "Purple Recap",
+      "description": "This badge was earned by viewing your 2026 Twitch Recap and watching streams.",
+      "category": "Free / Watch",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/dd99dfc1-45c1-4c38-a327-8e2986476b44/2"
+    },
+    {
+      "type": "added",
+      "timestamp": "2026-12-01T20:52:32Z",
+      "setID": "silver-recap",
+      "version": "1",
+      "title": "Silver Recap",
+      "description": "This badge was earned by checking out your 2026 Twitch Recap.",
+      "category": "Event",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/1e7369dc-890d-4ca2-9462-5124c81ff1b3/2"
+    },
     {
       "type": "added",
       "timestamp": "2026-12-01T18:25:48Z",
