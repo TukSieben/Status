@@ -136,8 +136,8 @@ function render() {
   // steps
   const subSteps = [
     ["Open any ", el("b", "", GAME), " stream on Twitch."],
-    ["Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift one sub"), " there."],
-    ["The badge unlocks right away — ", el("b", "", "Prime doesn't count"), "."],
+    ["Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift one sub"), " there — ", el("b", "", "Prime subs don't count"), "."],
+    ["The badge unlocks right away."],
   ];
   const t = [...new Set(free.map((x) => watchTime(x.b)).filter(Boolean))];
   const watchSteps = [
