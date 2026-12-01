@@ -284,3 +284,24 @@
 .tp-stage.has-meme .tp-hero.is-grid .tp-card img { width: 56px; height: 56px; }
 .tp-stage.has-meme .tp-clock-time { font-size: 34px; }
 .tp-card-name { max-width: 100%; }
+/* sub badge panel (Prime doesn't count) */
+.tp-subinfo[hidden] { display: none !important; }
+.tp-subinfo { border-color: #ff7a59; }
+.tp-subinfo .tp-h2 { color: #ff9b80; }
+.tp-subinfo .tp-steps li::before { background: linear-gradient(135deg, #ffb39f, #ff7a59); color: #3a1200; }
+.tp-stage.has-meme .tp-main { grid-template-rows: auto auto auto auto minmax(0, 1fr); }
+.tp-stage.has-meme #tpSubPanel { grid-column: 2; grid-row: 3; }
+.tp-stage.has-meme .tp-rare { grid-row: 4; }
+.tp-stage.has-meme .tp-subinfo .tp-steps li:nth-child(3) { display: none; }
+/* full view with the sub panel: three compact panels in the side column */
+.tp-stage.has-sub:not(.has-meme) .tp-side { gap: 18px; }
+.tp-stage.has-sub:not(.has-meme) .tp-side .tp-panel { padding: 20px 26px; }
+.tp-stage.has-sub:not(.has-meme) .tp-side .tp-h2 { font-size: 32px; margin-bottom: 12px; }
+.tp-stage.has-sub:not(.has-meme) .tp-side .tp-steps { gap: 10px; }
+.tp-stage.has-sub:not(.has-meme) .tp-side .tp-steps li { font-size: 19px; grid-template-columns: 36px 1fr; gap: 12px; }
+.tp-stage.has-sub:not(.has-meme) .tp-side .tp-steps li::before { width: 32px; height: 32px; font-size: 19px; }
+.tp-stage.has-sub:not(.has-meme) #tpStepsPanel .tp-steps li:nth-child(3) { display: none; }
+.tp-stage.has-sub:not(.has-meme) .tp-rare { flex: none; display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 14px; }
+.tp-stage.has-sub:not(.has-meme) .tp-rare .tp-h2 { position: static; grid-column: 1 / -1; }
+.tp-stage.has-sub:not(.has-meme) .tp-rare-num { font-size: 64px; }
+.tp-stage.has-sub:not(.has-meme) .tp-rare-tier { top: 22px; right: 26px; }

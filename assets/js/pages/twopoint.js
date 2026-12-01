@@ -161,6 +161,29 @@ function render() {
     })
   );
 
+  // sub badge next to a watch badge: its own panel (Prime doesn't count, gift works)
+  const subPanel = $("tpSubPanel");
+  if (free.length && paid.length) {
+    const name = paid.length === 1 ? paid[0].b.title : "the sub badges";
+    const subInfo = [
+      ["Sub ", el("b", "", "Tier 1"), " or ", el("b", "", "gift 1 sub"), " in any ", el("b", "", GAME), " stream for ", el("b", "", name), "."],
+      [el("b", "", "Prime subs don't count"), " — only paid subs or gifts."],
+      ["Unlocks right away, no watch time needed."],
+    ];
+    $("tpSubSteps").replaceChildren(
+      ...subInfo.map((parts) => {
+        const li = el("li");
+        const span = el("span");
+        span.append(...parts);
+        li.append(span);
+        return li;
+      })
+    );
+    subPanel.hidden = false;
+  } else subPanel.hidden = true;
+  $("stage").classList.toggle("has-sub", !subPanel.hidden);
+  $("tpStepsPanel").querySelector(".tp-h2").textContent = subPanel.hidden ? "How to get it" : "Free badge";
+
   // rarity: how many people have it so far
   const rare = $("tpRare");
   const counted = order.filter((x) => Number(x.b.userCount) > 0);
