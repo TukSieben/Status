@@ -173,8 +173,10 @@ async function stream() {
     f.src = `https://player.twitch.tv/?channel=badgestatus&parent=${location.hostname}&muted=true&autoplay=true`;
     f.allowFullscreen = true;
     f.title = "BadgeStatus live stream";
-    const tag = el("span", "h4-onair", `● Live · ${compactNumber(s.viewersCount)} watching${s.game ? ` · ${s.game.displayName}` : ""}`);
-    box.replaceChildren(f, tag);
+    box.replaceChildren(f);
+    const meta = el("div", "h4-stream-meta");
+    meta.append(el("span", "h4-onair", "Live"), el("span", "", `${compactNumber(s.viewersCount)} watching${s.game ? ` · ${s.game.displayName}` : ""}`));
+    box.after(meta);
   } else {
     const off = el("a", "h4-offline");
     off.href = "https://www.twitch.tv/badgestatus"; off.target = "_blank"; off.rel = "noopener noreferrer";
@@ -209,55 +211,77 @@ function emotes(doc) {
   }));
 }
 
-/* ---------- 30-day timeline ---------- */
+/* ---------- 30-day timeline: grouped campaigns, free/paid at a glance ---------- */
 function gantt(badges) {
   const now = Date.now();
   const from = now - 3 * DAY, to = now + 30 * DAY;
   const span = to - from;
-  const rows = unique(badges).filter((b) => {
+  const pct = (t) => `${(((t - from) / span) * 100).toFixed(3)}%`;
+  // badges of one campaign (same game, same dates, same cost) become one row
+  const groups = new Map();
+  for (const b of unique(badges)) {
     const s = Date.parse(b.startAt), e = Date.parse(b.endAt);
-    return !Number.isNaN(s) && !Number.isNaN(e) && e > now && s < to;
-  }).sort((a, b) => {
-    // coming soon first (by start), then the live ones that end first
-    const ua = Date.parse(a.startAt) > now, ub = Date.parse(b.startAt) > now;
-    if (ua !== ub) return ua ? -1 : 1;
-    return ua ? Date.parse(a.startAt) - Date.parse(b.startAt) : Date.parse(a.endAt) - Date.parse(b.endAt);
-  }).slice(0, 16);
+    if (Number.isNaN(s) || Number.isNaN(e) || e <= now || s >= to) continue;
+    const key = `${b.game || b.title}|${s}|${e}|${isFree(b)}`;
+    if (!groups.has(key)) groups.set(key, { s, e, free: isFree(b), game: b.game || "", list: [] });
+    groups.get(key).list.push(b);
+  }
+  const all = [...groups.values()];
+  const soon = all.filter((g) => g.s > now).sort((x, y) => x.s - y.s);
+  const live = all.filter((g) => g.s <= now).sort((x, y) => x.e - y.e);
+
   const root = $("h4Gantt");
+  const legend = el("div", "h4-g-legend");
+  const key = (cls, text) => { const k = el("span", `h4-g-key ${cls}`); k.append(el("i"), text); return k; };
+  legend.append(key("is-free", "Free — watch to earn"), key("is-paid", "Paid — sub or gift"), key("is-soon", "Not started yet"));
+
+  const grid = el("div", "h4-g-grid");
   const scale = el("div", "h4-g-scale");
   for (let t = from - (from % DAY) + DAY; t < to; t += DAY) {
     const d = new Date(t);
-    if (d.getUTCDay() === 1 || t === from - (from % DAY) + DAY) {
+    if (d.getUTCDay() === 1) {
       const m = el("span", "", d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }));
-      m.style.left = `${((t - from) / span) * 100}%`;
+      m.style.left = pct(t);
       scale.append(m);
     }
   }
   const today = el("div", "h4-g-today");
   today.style.setProperty("--t", ((now - from) / span).toFixed(4));
   today.append(el("span", "", "Today"));
-  const body = el("div", "h4-g-body");
-  for (const b of rows) {
-    const s = Math.max(from, Date.parse(b.startAt)), e = Math.min(to, Date.parse(b.endAt));
-    const row = el("a", "h4-g-row");
-    row.href = badgeHref(b);
-    const label = el("span", "h4-g-label");
-    const im = el("img"); im.src = b.image2x || img(b); im.alt = ""; im.width = 24; im.height = 24; im.loading = "lazy";
-    label.append(im, el("b", "", b.title));
-    const track = el("span", "h4-g-track");
-    const bar = el("span", `h4-g-bar ${statusOf(b, now) === "active" ? "is-live" : "is-soon"} ${isFree(b) ? "is-free" : "is-paid"}`);
-    bar.style.left = `${((s - from) / span) * 100}%`;
-    bar.style.width = `${Math.max(1.2, ((e - s) / span) * 100)}%`;
-    bar.title = `${b.title}: ${day(Date.parse(b.startAt))} – ${day(Date.parse(b.endAt))}`;
-    bar.append(el("small", "", statusOf(b, now) === "active" ? `ends ${day(Date.parse(b.endAt))}` : `starts ${day(Date.parse(b.startAt))}`));
-    track.append(bar);
-    row.append(label, track);
-    body.append(row);
-  }
-  const grid = el("div", "h4-g-grid");
-  grid.append(scale, today, body);
-  root.replaceChildren(grid);
-  if (!rows.length) root.append(el("p", "h4-muted", "Nothing scheduled yet."));
+  grid.append(scale, today);
+
+  const section = (title, rows, upcoming) => {
+    if (!rows.length) return;
+    grid.append(el("div", "h4-g-sec", `${title} · ${rows.reduce((n, g) => n + g.list.length, 0)}`));
+    for (const g of rows) {
+      const first = g.list[0];
+      const row = el("a", `h4-g-row ${g.free ? "is-free" : "is-paid"}${upcoming ? " is-soon" : ""}`);
+      row.href = badgeHref(first);
+      const label = el("span", "h4-g-label");
+      const pics = el("span", "h4-g-pics");
+      for (const b of g.list.slice(0, 3)) { const im = el("img"); im.src = b.image2x || img(b); im.alt = ""; im.width = 30; im.height = 30; im.loading = "lazy"; pics.append(im); }
+      const tx = el("span", "h4-g-tx");
+      const name = g.list.length === 1 ? first.title : `${first.title} +${g.list.length - 1}`;
+      const sub = el("small");
+      sub.append(el("em", `h4-g-cost ${g.free ? "is-free" : "is-paid"}`, g.free ? "Free" : "Paid"), g.game && g.game !== first.title ? g.game : g.list.length > 1 ? `${g.list.length} badges` : "");
+      tx.append(el("b", "", name), sub);
+      label.append(pics, tx);
+      const track = el("span", "h4-g-track");
+      const s = Math.max(from, g.s), e = Math.min(to, g.e);
+      const bar = el("span", "h4-g-bar");
+      bar.style.left = pct(s);
+      bar.style.width = `${Math.max(1.4, ((e - s) / span) * 100).toFixed(3)}%`;
+      bar.title = `${g.list.map((b) => b.title).join(", ")}\n${day(g.s)} – ${day(g.e)} · ${g.free ? "Free" : "Paid"}`;
+      bar.append(el("small", "", upcoming ? `Starts ${day(g.s)}` : `Ends ${day(g.e)}`));
+      track.append(bar);
+      row.append(label, track);
+      grid.append(row);
+    }
+  };
+  section("Coming soon", soon, true);
+  section("Live now", live.slice(0, 14), false);
+  root.replaceChildren(legend, grid);
+  if (!all.length) root.append(el("p", "h4-muted", "Nothing scheduled yet."));
 }
 
 /* ---------- boot ---------- */
