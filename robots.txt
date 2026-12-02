@@ -4,3 +4,4 @@ Disallow: /overlay/
 Disallow: /bot/
 
 Sitemap: https://badgestatus.net/sitemap.xml
+Disallow: /preview/
