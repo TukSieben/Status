@@ -1,6 +1,105 @@
 {
-  "updatedAt": "2026-12-01T23:22:42Z",
+  "updatedAt": "2026-12-02T00:22:30Z",
   "events": [
+    {
+      "type": "added",
+      "timestamp": "2026-12-02T00:22:30Z",
+      "setID": "empoleon",
+      "version": "1",
+      "title": "Empoleon",
+      "description": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+      "category": "Free / Watch",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/fd111d6c-715a-4b52-8d83-28a438a7d3d1/2"
+    },
+    {
+      "type": "added",
+      "timestamp": "2026-12-02T00:22:30Z",
+      "setID": "golduck",
+      "version": "1",
+      "title": "Golduck",
+      "description": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+      "category": "Free / Watch",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/31e58b42-5431-4244-bc64-a0b0669576d3/2"
+    },
+    {
+      "type": "added",
+      "timestamp": "2026-12-02T00:22:30Z",
+      "setID": "munchlax",
+      "version": "1",
+      "title": "Munchlax",
+      "description": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+      "category": "Free / Watch",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/4163706b-00b8-44ac-8421-e398a5f66f2a/2"
+    },
+    {
+      "type": "added",
+      "timestamp": "2026-12-02T00:22:30Z",
+      "setID": "piplup",
+      "version": "1",
+      "title": "Piplup",
+      "description": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+      "category": "Free / Watch",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/6e915083-f23b-4cd3-ab99-516e47b7229a/2"
+    },
+    {
+      "type": "added",
+      "timestamp": "2026-12-02T00:22:30Z",
+      "setID": "prinplup",
+      "version": "1",
+      "title": "Prinplup",
+      "description": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+      "category": "Free / Watch",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/0624b98c-a99c-41fa-8335-0d91e73ad104/2"
+    },
+    {
+      "type": "added",
+      "timestamp": "2026-12-02T00:22:30Z",
+      "setID": "psyduck",
+      "version": "1",
+      "title": "Psyduck",
+      "description": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+      "category": "Free / Watch",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/062343f5-b042-4347-b4e0-c488050eeecd/2"
+    },
+    {
+      "type": "added",
+      "timestamp": "2026-12-02T00:22:30Z",
+      "setID": "slowbro",
+      "version": "1",
+      "title": "Slowbro",
+      "description": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+      "category": "Free / Watch",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/8fbead8b-3535-47b3-a938-8e49eb738a12/2"
+    },
+    {
+      "type": "added",
+      "timestamp": "2026-12-02T00:22:30Z",
+      "setID": "slowpoke",
+      "version": "1",
+      "title": "Slowpoke",
+      "description": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+      "category": "Free / Watch",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/5290dd39-b20b-466f-8bbf-3c5bf5f9e362/2"
+    },
+    {
+      "type": "added",
+      "timestamp": "2026-12-02T00:22:30Z",
+      "setID": "snorlax",
+      "version": "1",
+      "title": "Snorlax",
+      "description": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+      "category": "Free / Watch",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/482e3561-7121-4392-be67-c49d496ae670/2"
+    },
     {
       "type": "added",
       "timestamp": "2026-12-01T23:22:42Z",
