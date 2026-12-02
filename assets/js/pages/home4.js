@@ -217,7 +217,12 @@ function gantt(badges) {
   const rows = unique(badges).filter((b) => {
     const s = Date.parse(b.startAt), e = Date.parse(b.endAt);
     return !Number.isNaN(s) && !Number.isNaN(e) && e > now && s < to;
-  }).sort((a, b) => Date.parse(a.startAt) - Date.parse(b.startAt)).slice(0, 18);
+  }).sort((a, b) => {
+    // coming soon first (by start), then the live ones that end first
+    const ua = Date.parse(a.startAt) > now, ub = Date.parse(b.startAt) > now;
+    if (ua !== ub) return ua ? -1 : 1;
+    return ua ? Date.parse(a.startAt) - Date.parse(b.startAt) : Date.parse(a.endAt) - Date.parse(b.endAt);
+  }).slice(0, 16);
   const root = $("h4Gantt");
   const scale = el("div", "h4-g-scale");
   for (let t = from - (from % DAY) + DAY; t < to; t += DAY) {
