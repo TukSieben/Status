@@ -95,3 +95,5 @@ footer[data-t5] { display: none; }
   .h5-up td.c-what { width: 64px; }
   .h5-up td.c-date { width: 40px; }
 }
+.h5-stream-meta > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.h5-stream-meta > span:last-child { flex-shrink: 0; white-space: nowrap; }
