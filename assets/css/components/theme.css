@@ -1,0 +1,121 @@
+/* Theme v2 — calm depth instead of flat: ambient light, layered surfaces, cursor spotlight, gentle motion.
+   Loaded from base.css so it applies to every site page (overlays don't use base.css). */
+
+/* ambient light + fine dot grid behind everything */
+html:has(header.nav) body::before, html:has(header.nav) body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+html:has(header.nav) body::before {
+  background:
+    radial-gradient(900px 520px at 8% -12%, rgba(139, 92, 246, .22), transparent 62%),
+    radial-gradient(760px 460px at 96% -8%, rgba(59, 130, 246, .14), transparent 60%),
+    radial-gradient(900px 600px at 50% 115%, rgba(236, 72, 153, .05), transparent 60%);
+}
+html:has(header.nav) body::after {
+  background-image: radial-gradient(rgba(255, 255, 255, .055) 1px, transparent 1.2px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+
+/* surfaces: a touch of light on top, softer borders, depth */
+html:has(header.nav) .panel, html:has(header.nav) .card, html:has(header.nav) .mini-list, html:has(header.nav) .up-card, html:has(header.nav) .em-tile, html:has(header.nav) .up-stat, html:has(header.nav) .em-stat {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .032), rgba(255, 255, 255, .008) 60%), var(--panel);
+  border-color: rgba(255, 255, 255, .075);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .045), 0 1px 2px rgba(0, 0, 0, .25);
+}
+html:has(header.nav) .panel { border-radius: 16px; }
+html:has(header.nav) .card, html:has(header.nav) .mini-list { border-radius: 14px; }
+
+/* cursor spotlight (fx.js sets --mx/--my on the hovered element) */
+html:has(header.nav) .card, html:has(header.nav) .mini-row, html:has(header.nav) .up-card, html:has(header.nav) .em-tile, html:has(header.nav) .hero, html:has(header.nav) .sched { --mx: 50%; --my: 50%; }
+html:has(header.nav) .card:hover, html:has(header.nav) .up-card:hover, html:has(header.nav) .em-tile:hover {
+  background:
+    radial-gradient(260px circle at var(--mx) var(--my), rgba(167, 139, 250, .11), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .01) 60%), var(--panel-hover);
+  border-color: rgba(167, 139, 250, .38);
+}
+html:has(header.nav) .mini-row:hover { background: radial-gradient(320px circle at var(--mx) var(--my), rgba(167, 139, 250, .09), transparent 70%), rgba(255, 255, 255, .025); }
+html:has(header.nav) .card { transition: border-color .18s, transform .18s, box-shadow .18s; }
+html:has(header.nav) .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0, 0, 0, .35), 0 0 0 1px rgba(167, 139, 250, .1); }
+html:has(header.nav) .card-img, html:has(header.nav) .mini-img {
+  background: radial-gradient(circle at 50% 35%, #262b3a, #171a22 75%);
+  border-color: rgba(255, 255, 255, .07);
+}
+html:has(header.nav) .card:hover .card-img { box-shadow: 0 0 0 4px rgba(167, 139, 250, .08), 0 8px 22px rgba(139, 92, 246, .22); }
+html:has(header.nav) .card-img { transition: box-shadow .2s, transform .2s; }
+html:has(header.nav) .card:hover .card-img { transform: scale(1.05); }
+
+/* cards and rows ease in as they are drawn */
+html:has(header.nav) .card, html:has(header.nav) .mini-row, html:has(header.nav) .up-row, html:has(header.nav) .em-tile { animation: fx-in .45s cubic-bezier(.2, .8, .3, 1) both; }
+html:has(header.nav) .card:nth-child(2), html:has(header.nav) .em-tile:nth-child(2), html:has(header.nav) .mini-row:nth-child(2) { animation-delay: .03s; }
+html:has(header.nav) .card:nth-child(3), html:has(header.nav) .em-tile:nth-child(3), html:has(header.nav) .mini-row:nth-child(3) { animation-delay: .06s; }
+html:has(header.nav) .card:nth-child(4), html:has(header.nav) .em-tile:nth-child(4), html:has(header.nav) .mini-row:nth-child(4) { animation-delay: .09s; }
+html:has(header.nav) .card:nth-child(5), html:has(header.nav) .em-tile:nth-child(5), html:has(header.nav) .mini-row:nth-child(5) { animation-delay: .12s; }
+html:has(header.nav) .card:nth-child(6), html:has(header.nav) .em-tile:nth-child(6), html:has(header.nav) .mini-row:nth-child(6) { animation-delay: .15s; }
+html:has(header.nav) .card:nth-child(n+7), html:has(header.nav) .em-tile:nth-child(n+7) { animation-delay: .18s; }
+@keyframes fx-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* hero: more presence */
+html:has(header.nav) .hero { position: relative; overflow: hidden; isolation: isolate; }
+html:has(header.nav) .hero::before {
+  content: ""; position: absolute; z-index: -1; inset: -40% 40% -40% -20%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(139, 92, 246, .16), transparent 70%);
+  animation: fx-drift 14s ease-in-out infinite alternate;
+}
+html:has(header.nav) .hero::after {
+  content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(167, 139, 250, .07), transparent 70%);
+}
+@keyframes fx-drift { to { transform: translate(18%, 6%) scale(1.1); } }
+html:has(header.nav) .hero h1 {
+  font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -.035em; line-height: 1.04;
+  background: linear-gradient(180deg, #ffffff 30%, #c9bfff 120%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+html:has(header.nav) .hero-sub { font-size: 15.5px; }
+html:has(header.nav) .hero-meta { display: inline-flex; flex-wrap: wrap; width: fit-content; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .07); }
+
+/* section titles get a small accent */
+html:has(header.nav) .section-head h2::before { content: ""; width: 14px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #a78bfa, #60a5fa); }
+html:has(header.nav) .page-head h1 { letter-spacing: -.03em; }
+
+/* buttons + inputs */
+html:has(header.nav) .btn-white { background: linear-gradient(180deg, #ffffff, #e6e7ea); box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 6px 16px rgba(0, 0, 0, .3); transition: transform .15s, box-shadow .15s, background .15s; }
+html:has(header.nav) .btn-white:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 10px 24px rgba(139, 92, 246, .28); }
+html:has(header.nav) .search-field { border-radius: 10px; background: rgba(255, 255, 255, .03); border-color: rgba(255, 255, 255, .08); }
+html:has(header.nav) .search-field:focus-within { border-color: rgba(167, 139, 250, .55); box-shadow: 0 0 0 4px rgba(167, 139, 250, .12); background: rgba(255, 255, 255, .045); }
+html:has(header.nav) .chips { border-radius: 11px; background: rgba(255, 255, 255, .03); border-color: rgba(255, 255, 255, .07); }
+html:has(header.nav) .chip.is-active { box-shadow: 0 2px 10px rgba(0, 0, 0, .3); }
+
+/* live badge marquee on the home page (fx.js) */
+html:has(header.nav) .fx-marquee {
+  position: relative; overflow: hidden; margin: 14px 0 4px; padding: 2px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+html:has(header.nav) .fx-track { display: flex; gap: 10px; width: max-content; animation: fx-scroll var(--fx-dur, 60s) linear infinite; }
+html:has(header.nav) .fx-marquee:hover .fx-track { animation-play-state: paused; }
+@keyframes fx-scroll { to { transform: translateX(-50%); } }
+html:has(header.nav) .fx-chip {
+  display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 7px; border-radius: 999px; white-space: nowrap; font-size: 13px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .015)), var(--panel); border: 1px solid rgba(255, 255, 255, .08);
+  transition: border-color .15s, background .15s;
+}
+html:has(header.nav) .fx-chip:hover { border-color: rgba(167, 139, 250, .45); }
+html:has(header.nav) .fx-chip img { width: 30px; height: 30px; padding: 3px; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #2a2f3f, #171a22); }
+html:has(header.nav) .fx-chip b { font-weight: 600; }
+html:has(header.nav) .fx-chip small { color: var(--text-3); font-variant-numeric: tabular-nums; }
+html:has(header.nav) .fx-chip .fx-free { color: var(--green); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; }
+html:has(header.nav) .fx-chip .fx-paid { color: var(--amber); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; }
+
+/* sections fade up once when they come into view (fx.js adds the classes) */
+html:has(header.nav) .fx-reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s cubic-bezier(.2, .8, .3, 1), transform .6s cubic-bezier(.2, .8, .3, 1); }
+html:has(header.nav) .fx-reveal.is-in { opacity: 1; transform: none; }
+
+/* footer hairline */
+html:has(header.nav) .footer { position: relative; border-top-color: transparent; background: transparent; }
+html:has(header.nav) .footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(167, 139, 250, .35), rgba(96, 165, 250, .25), transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(header.nav) .card, html:has(header.nav) .mini-row, html:has(header.nav) .up-row, html:has(header.nav) .em-tile { animation: none; }
+  html:has(header.nav) .fx-track, html:has(header.nav) .hero::before { animation: none; }
+  html:has(header.nav) .fx-reveal { opacity: 1; transform: none; }
+}

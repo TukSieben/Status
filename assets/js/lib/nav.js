@@ -3,10 +3,13 @@
 // The static <nav> in every page stays as the no-JS / search engine fallback; this replaces it on load.
 import { el, badgeHref, statusOf } from "./utils.js";
 
-const css = document.createElement("link");
-css.rel = "stylesheet";
-css.href = "/assets/css/components/nav.css?v=1";
-document.head.append(css);
+// nav.css comes in through base.css (@import), so the new bar is styled before it is drawn
+if (!document.querySelector('link[href*="nav.css"]') && ![...document.styleSheets].some((s) => { try { return [...s.cssRules].some((r) => r.href?.includes("nav.css")); } catch { return false; } })) {
+  const css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.href = "/assets/css/components/nav.css?v=1";
+  document.head.append(css);
+}
 
 const PATH = location.pathname.replace(/index\.html$/, "");
 const DISCORD = "https://discord.com/invite/YWjK79aR9g";
@@ -138,6 +141,8 @@ function build() {
   links.addEventListener("pointerleave", () => moveTo(rest()));
   requestAnimationFrame(() => { glide.classList.add("no-anim"); moveTo(rest()); requestAnimationFrame(() => glide.classList.remove("no-anim")); });
   addEventListener("resize", () => moveTo(rest()));
+  document.fonts?.ready.then(() => moveTo(rest()));
+  addEventListener("load", () => moveTo(rest()));
 
   /* scroll: bar gets denser, hairline shows how far down the page you are */
   const prog = bar.querySelector(".nv-progress");
