@@ -44,6 +44,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 BADGES_PATH = DATA_DIR / "badges.json"
 CHANGELOG_PATH = DATA_DIR / "changelog.json"
+EMOTES_PATH = DATA_DIR / "emotes.json"
 COLLECTION_TEMPLATE = ROOT_DIR / "collection" / "index.html"
 COLLECTIONS_DIR = ROOT_DIR / "c"
 
@@ -612,6 +613,65 @@ def add_colors(badges: list[dict[str, Any]]) -> None:
     print(f"Colors: {sum(1 for b in todo if b.get('color'))}/{len(todo)} new")
 
 
+
+EMOTES_QUERY = "{ emoteSet(id: \"0\") { emotes { id token assetType } } }"
+
+
+def sync_emotes(now_iso: str) -> None:
+    """Twitch global emotes -> data/emotes.json. Twitch gives no dates, so we record when an emote first/last
+    appears. The first run seeds everything in Twitch's order (newest first); later additions get exact times."""
+    try:
+        payload = json.dumps({"query": EMOTES_QUERY}).encode("utf-8")
+        data = fetch_json(GQL_URL, data=payload, headers={"Client-ID": TWITCH_WEB_CLIENT_ID, "Content-Type": "application/json",
+                                                          "User-Agent": "badgestatus-sync/1.0"}, timeout=30)
+        live = (((data or {}).get("data") or {}).get("emoteSet") or {}).get("emotes") or []
+    except Exception as exc:
+        print(f"Emotes: skipped ({exc})")
+        return
+    live = [e for e in live if e.get("id") and e.get("token")]
+    if len(live) < 50:  # a broken answer must never wipe the list
+        print(f"Emotes: only {len(live)} returned, keeping the old list")
+        return
+    prev = load_json(EMOTES_PATH, {})
+    prev_map = {e["id"]: e for e in prev.get("emotes", [])}
+    removed = list(prev.get("removed", []))
+    events = list(prev.get("events", []))
+    seed = not prev_map
+    live_ids = {e["id"] for e in live}
+    out = []
+    changed = seed
+    for i, e in enumerate(live):
+        old = prev_map.get(e["id"])
+        item = {
+            "id": e["id"],
+            "name": e["token"],
+            "animated": e.get("assetType") == "ANIMATED",
+            "order": i,
+            "firstSeen": old["firstSeen"] if old else now_iso,
+            "seed": old["seed"] if old else seed,
+        }
+        if not old and not seed:
+            events.insert(0, {"type": "added", "timestamp": now_iso, "id": e["id"], "name": e["token"], "animated": item["animated"]})
+            removed = [r for r in removed if r["id"] != e["id"]]  # came back
+            changed = True
+        elif old and (old.get("name") != item["name"] or old.get("animated") != item["animated"] or old.get("order") != i):
+            changed = True
+        out.append(item)
+    for oid, old in prev_map.items():
+        if oid not in live_ids:
+            removed.insert(0, {**old, "removedAt": now_iso})
+            events.insert(0, {"type": "removed", "timestamp": now_iso, "id": oid, "name": old.get("name"), "animated": old.get("animated", False)})
+            changed = True
+    if not changed and EMOTES_PATH.exists():
+        print(f"Emotes: {len(out)} global emotes, no changes")
+        return
+    with EMOTES_PATH.open("w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"syncedAt": now_iso, "total": len(out), "emotes": out, "removed": removed[:2000], "events": events[:5000]},
+                  fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+    print(f"Emotes: {len(out)} global emotes saved")
+
+
 def main() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     now_dt = datetime.now(timezone.utc)
@@ -733,7 +793,7 @@ def main() -> None:
             fh.write("\n")
 
     if new_changes or not CHANGELOG_PATH.exists():
-        updated_events = (new_changes + events)[:250]
+        updated_events = (new_changes + events)[:5000]  # full history for /updates/
         with CHANGELOG_PATH.open("w", encoding="utf-8", newline="\n") as fh:
             json.dump(
                 {"updatedAt": now_iso, "events": updated_events},
@@ -743,6 +803,7 @@ def main() -> None:
             )
             fh.write("\n")
 
+    sync_emotes(now_iso)
     write_collection_pages(next_badges)
     write_badge_pages(next_badges)
     write_sitemap(next_badges)
@@ -913,7 +974,7 @@ def write_badge_pages(badges: list[dict[str, Any]]) -> None:
 
 def write_sitemap(badges: list[dict[str, Any]]) -> None:
     root = BADGE_TEMPLATE.parent.parent
-    urls = ["/", "/badges/", "/archive/", "/compare/", "/showcase/", "/updates/"]
+    urls = ["/", "/badges/", "/archive/", "/compare/", "/showcase/", "/updates/", "/emotes/"]
     if COLLECTIONS_DIR.exists():
         urls += [f"/c/{d.name}/" for d in sorted(COLLECTIONS_DIR.iterdir()) if d.is_dir()]
     urls += [f"/badge/{sid}/" for sid in sorted(newest_per_set(badges)) if SAFE_ID.match(sid)]

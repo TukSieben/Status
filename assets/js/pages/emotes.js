@@ -1,0 +1,120 @@
+// Global emotes: every Twitch global emote as a grid, click to copy its name. Data: data/emotes.json (sync_badges.py).
+import "../lib/background.js?v=31";
+import { $, el, formatDate } from "../lib/utils.js";
+import { paintLiveIndicators, fetchChannel } from "../lib/twitch.js";
+
+const DAY = 86_400_000;
+const NEW_DAYS = 14;
+const state = { emotes: [], removed: [], kind: "all", sort: "new", q: "" };
+
+const url = (id, still = false) => `https://static-cdn.jtvnw.net/emoticons/v2/${id}/${still ? "static" : "default"}/dark/3.0`;
+const isNew = (e) => !e.seed && Date.now() - Date.parse(e.firstSeen) < NEW_DAYS * DAY;
+const day = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+function toast(text) {
+  const t = $("emToast");
+  t.textContent = text;
+  t.classList.add("is-on");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove("is-on"), 1400);
+}
+
+async function copy(name, tile) {
+  try {
+    await navigator.clipboard.writeText(name);
+  } catch {
+    const ta = Object.assign(document.createElement("textarea"), { value: name });
+    document.body.append(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  tile.classList.remove("is-copied");
+  void tile.offsetWidth; // restart the little pop
+  tile.classList.add("is-copied");
+  toast(`Copied ${name}`);
+}
+
+function tile(e) {
+  const t = el("button", "em-tile");
+  t.type = "button";
+  t.title = `${e.name} — click to copy`;
+  if (e.removedAt) t.classList.add("is-removed");
+  const pic = el("span", "em-pic");
+  const i = el("img");
+  i.src = url(e.id);
+  i.alt = e.name;
+  i.loading = "lazy";
+  i.decoding = "async";
+  i.width = 112;
+  i.height = 112;
+  i.addEventListener("error", () => { if (!i.dataset.f) { i.dataset.f = 1; i.src = url(e.id, true).replace("/3.0", "/2.0"); } });
+  pic.append(i);
+  const name = el("span", "em-name", e.name);
+  const tags = el("span", "em-tags");
+  if (e.animated) tags.append(el("span", "em-tag is-gif", "GIF"));
+  if (isNew(e)) tags.append(el("span", "em-tag is-new", "NEW"));
+  const meta = el("span", "em-meta", e.removedAt ? `Removed ${day(e.removedAt)}` : !e.seed ? `Added ${day(e.firstSeen)}` : "");
+  t.append(tags, pic, name, meta);
+  t.addEventListener("click", () => copy(e.name, t));
+  return t;
+}
+
+function render() {
+  const q = state.q.trim().toLowerCase();
+  const base = state.kind === "removed" ? state.removed : state.emotes;
+  let list = base.filter((e) =>
+    (state.kind === "animated" ? e.animated : state.kind === "static" ? !e.animated : true) && (!q || e.name.toLowerCase().includes(q)));
+  // newest: brand-new emotes (exact time) first, then Twitch's own order (it lists the newest first)
+  const newest = (a, b) => (Date.parse(b.removedAt || b.firstSeen) - Date.parse(a.removedAt || a.firstSeen)) || (a.order - b.order);
+  if (state.sort === "az") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+  else if (state.sort === "old") list = [...list].sort(newest).reverse();
+  else list = [...list].sort(newest);
+  $("emGrid").replaceChildren(...list.map(tile));
+  const empty = $("emEmpty");
+  empty.classList.toggle("hidden", list.length > 0);
+  empty.textContent = base.length ? "No emote matches." : state.kind === "removed" ? "No removed emotes yet — they show up here once Twitch takes one away." : "The emote list is being built, check back in a few minutes.";
+}
+
+function stats(doc) {
+  const box = $("emStats");
+  const stat = (n, label) => { const s = el("div", "em-stat"); s.append(el("b", "", String(n)), el("span", "", label)); return s; };
+  const fresh = state.emotes.filter((e) => !e.seed && Date.now() - Date.parse(e.firstSeen) < 30 * DAY).length;
+  box.replaceChildren(
+    stat(state.emotes.length, "global emotes"),
+    stat(state.emotes.filter((e) => e.animated).length, "animated"),
+    stat(fresh, "new in 30 days"),
+    stat(state.removed.length, "removed"),
+  );
+  if (doc.syncedAt) $("footerSync").textContent = `Updated ${formatDate(doc.syncedAt)}`;
+}
+
+function chipGroup(id, key, after = render) {
+  $(id).addEventListener("click", (ev) => {
+    const b = ev.target.closest("button[data-v]");
+    if (!b) return;
+    for (const x of $(id).querySelectorAll("button")) x.classList.toggle("is-active", x === b);
+    state[key] = b.dataset.v;
+    after();
+  });
+}
+
+chipGroup("emKind", "kind");
+chipGroup("emSort", "sort");
+chipGroup("emBg", "bg", () => $("emGrid").classList.toggle("is-light", state.bg === "light"));
+let timer;
+$("emSearch").addEventListener("input", (ev) => {
+  clearTimeout(timer);
+  timer = setTimeout(() => { state.q = ev.target.value; render(); }, 120);
+});
+
+fetch("/data/emotes.json", { cache: "no-cache" })
+  .then((r) => (r.ok ? r.json() : {}))
+  .catch(() => ({}))
+  .then((doc) => {
+    state.emotes = doc.emotes || [];
+    state.removed = doc.removed || [];
+    stats(doc);
+    render();
+  });
+fetchChannel().then(paintLiveIndicators).catch(() => {});

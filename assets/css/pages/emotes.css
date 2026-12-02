@@ -1,0 +1,64 @@
+/* Global emotes: grid, click to copy */
+.em-hero { padding: 28px 0 6px; }
+.em-kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #a78bfa; margin: 0 0 10px; }
+.em-hero h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.05; letter-spacing: -.025em; margin: 0; }
+.em-hero h1 span { background: linear-gradient(90deg, #c4b5fd, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.em-lead { max-width: 560px; margin: 12px 0 0; font-size: 15px; line-height: 1.5; }
+.em-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.em-stat { display: flex; align-items: baseline; gap: 8px; padding: 10px 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
+.em-stat b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.em-stat span { font-size: 13px; color: var(--text-2); }
+
+.em-tools {
+  position: sticky; top: 56px; z-index: 5; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  padding: 12px 0; margin-top: 18px; background: linear-gradient(var(--bg) 78%, transparent);
+}
+.em-search { flex: 1 1 200px; margin-left: auto; max-width: 300px; gap: 8px; color: var(--text-3); }
+
+.em-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 12px; margin: 10px 0 40px; }
+.em-tile {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0;
+  padding: 18px 10px 12px; border-radius: 14px; cursor: pointer; font: inherit; color: var(--text);
+  background: var(--panel); border: 1px solid var(--line);
+  transition: border-color .15s, background .15s, transform .15s, box-shadow .15s;
+}
+.em-tile:hover { border-color: rgba(167, 139, 250, .45); background: var(--panel-hover); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
+.em-tile:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+.em-pic {
+  width: 84px; height: 84px; display: grid; place-items: center; border-radius: 12px;
+  background: radial-gradient(circle at 50% 42%, #1f2330, #14161c 70%); transition: background .2s;
+}
+.em-pic img { width: 64px; height: 64px; object-fit: contain; transition: transform .2s; }
+.em-tile:hover .em-pic img { transform: scale(1.12); }
+.em-name { max-width: 100%; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.em-meta { font-size: 11px; color: var(--text-3); min-height: 14px; }
+.em-tags { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
+.em-tag { font-size: 10px; font-weight: 700; letter-spacing: .05em; padding: 2px 6px; border-radius: 999px; border: 1px solid; }
+.em-tag.is-gif { color: #c4b5fd; background: rgba(167, 139, 250, .1); border-color: rgba(167, 139, 250, .3); }
+.em-tag.is-new { color: var(--green); background: var(--green-bg); border-color: var(--green-line); }
+.em-tile.is-removed .em-pic img { filter: grayscale(1); opacity: .5; }
+.em-tile.is-removed .em-name { color: var(--text-2); text-decoration: line-through; text-decoration-color: var(--red-line); }
+.em-tile.is-removed .em-meta { color: var(--red); }
+
+/* light chat preview */
+.em-grid.is-light .em-pic { background: radial-gradient(circle at 50% 42%, #ffffff, #e9e9ee 70%); }
+
+/* copied: quick pop */
+.em-tile.is-copied { animation: em-pop .35s ease; border-color: var(--green-line); }
+@keyframes em-pop { 0% { transform: scale(1); } 40% { transform: scale(.94); } 100% { transform: scale(1); } }
+
+.em-empty { text-align: center; color: var(--text-3); padding: 40px 0; }
+.em-toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 50;
+  padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  background: #f3f4f6; color: #0b0c0f; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); transition: opacity .2s, transform .2s;
+}
+.em-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 720px) {
+  .em-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+  .em-pic { width: 64px; height: 64px; }
+  .em-pic img { width: 48px; height: 48px; }
+  .em-tools { top: 52px; }
+  .em-search { max-width: none; margin-left: 0; }
+}
