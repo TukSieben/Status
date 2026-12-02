@@ -8,91 +8,71 @@
   <link rel="icon" type="image/png" href="/assets/img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/base.css?v=34">
-  <link rel="stylesheet" href="/assets/css/components/stream.css?v=32">
-  <link rel="stylesheet" href="/assets/css/pages/home4.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/pages/t5.css?v=1">
 </head>
-<body class="h4">
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <div class="nav-left">
-        <a href="/" class="brand">
-          <img src="/assets/img/logo.png" alt="" width="22" height="22">
-          <span>BadgeStatus</span>
-        </a>
-        <nav class="nav-links" aria-label="Primary navigation">
-          <a href="/" class="nav-link is-active">Home</a>
-          <a href="/badges/" class="nav-link">Badges</a>
-          <a href="/archive/" class="nav-link">Archive</a>
-          <a href="/compare/" class="nav-link">Compare</a>
-          <a href="/showcase/" class="nav-link">Showcase</a>
-          <a href="/updates/" class="nav-link">Updates</a>
-          <a href="/emotes/" class="nav-link">Emotes</a>
-          <a href="#schedule" class="nav-link">Schedule</a>
-          <a href="https://www.twitch.tv/badgestatus" target="_blank" rel="noopener noreferrer" class="nav-link nav-stream" data-live-indicator><span class="stream-dot"></span><span data-live-label>Stream</span></a>
-          <a href="https://discord.com/invite/YWjK79aR9g" target="_blank" rel="noopener noreferrer" class="nav-link nav-social" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.946 2.418-2.157 2.418z"/></svg></a>
-          <a href="https://x.com/badgestatus_" target="_blank" rel="noopener noreferrer" class="nav-link nav-social" aria-label="X (Twitter)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-        </nav>
-      </div>
+<body class="t5">
+  <header class="t5-top">
+    <div class="t5-wrap t5-top-in">
+      <a class="t5-brand" href="/"><img src="/assets/img/logo.png" alt="" width="20" height="20">BadgeStatus</a>
+      <nav class="t5-nav" aria-label="Primary">
+        <a href="/" class="is-on">Badges</a>
+        <a href="/archive/">Archive</a>
+        <a href="/updates/">Updates</a>
+        <a href="/emotes/">Emotes</a>
+        <a href="/showcase/">Showcase</a>
+        <a href="/compare/">Compare</a>
+      </nav>
+      <a class="t5-live" id="t5Live" href="https://www.twitch.tv/badgestatus" target="_blank" rel="noopener noreferrer"><i></i><span>Stream</span></a>
     </div>
   </header>
-  <main class="h4-main">
-    <!-- HERO -->
-    <section class="h4-hero wrap">
-      <div class="h4-hero-copy">
-        <a class="h4-eyebrow" href="/badges/"><span class="h4-dot"></span><b id="h4LiveCount">—</b> badges live right now <span class="h4-arrow">→</span></a>
-        <h1 class="h4-title">Every Twitch badge.<br><span class="h4-grad">Before everyone else.</span></h1>
-        <p class="h4-lead">Live drops, how to get them, when they end — and which ones you're still missing.</p>
-        <form class="h4-cmd" id="h4Form" autocomplete="off">
-          <span class="h4-cmd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M4.3 3 3 6.4v13.1h4.5V22h2.6l2.4-2.5h3.6l4.9-4.9V3H4.3zm14.9 10.8-2.8 2.8H12l-2.4 2.4v-2.4H5.8V4.8h13.4v9zM16.4 7.6v4.9h-1.8V7.6h1.8zm-4.9 0v4.9H9.7V7.6h1.8z"/></svg></span>
-          <input id="h4Input" type="text" placeholder="Your Twitch name" spellcheck="false" aria-label="Twitch username">
-          <button type="submit">Check my badges <span>→</span></button>
-        </form>
-        <div class="h4-stats" id="h4Stats"></div>
+
+  <main class="t5-wrap">
+    <section class="t5-intro">
+      <div>
+        <h1>Twitch global badges</h1>
+        <p class="t5-sub" id="t5Summary">Loading…</p>
       </div>
-      <div class="h4-orbit" id="h4Orbit" aria-label="Badges live right now">
-        <div class="h4-core"><b id="h4CoreNum">—</b><span>live now</span></div>
-        <div class="h4-ring r1"></div><div class="h4-ring r2"></div><div class="h4-ring r3"></div>
-        <div class="h4-tip" id="h4Tip"></div>
-      </div>
+      <form class="t5-check" id="t5Form" autocomplete="off">
+        <input id="t5Name" type="text" placeholder="Your Twitch name" spellcheck="false" aria-label="Twitch username">
+        <button type="submit">Check what I'm missing</button>
+      </form>
     </section>
 
-    <!-- NEXT DROP -->
-    <section class="wrap"><a class="h4-next" id="h4Next" href="/badges/"></a></section>
-
-    <!-- BENTO -->
-    <section class="wrap h4-bento">
-      <article class="h4-card h4-live"><header class="h4-card-head"><h2>Live now</h2><a href="/badges/">All badges →</a></header><div class="h4-live-list" id="h4LiveList"></div></article>
-      <article class="h4-card h4-ending"><header class="h4-card-head"><h2>Ending soon</h2></header><div id="h4Ending"></div></article>
-      <article class="h4-card h4-rare"><header class="h4-card-head"><h2>Rarest live badge</h2></header><div id="h4Rare"></div></article>
-      <article class="h4-card h4-stream"><header class="h4-card-head"><h2>Watch along</h2><a href="https://www.twitch.tv/badgestatus" target="_blank" rel="noopener noreferrer">twitch.tv/badgestatus →</a></header><div class="h4-stream-box" id="h4Stream"></div></article>
-      <article class="h4-card h4-updates"><header class="h4-card-head"><h2>Latest updates</h2><a href="/updates/">Timeline →</a></header><div id="h4Updates"></div></article>
-      <article class="h4-card h4-emotes"><header class="h4-card-head"><h2>New emotes</h2><a href="/emotes/">All →</a></header><div class="h4-emote-grid" id="h4Emotes"></div></article>
-    </section>
-
-    <!-- TIMELINE -->
-    <section class="wrap h4-section" id="schedule">
-      <div class="h4-section-head"><h2>The next 30 days</h2><p>Every badge campaign on one timeline — green is free, purple is paid.</p></div>
-      <div class="h4-gantt" id="h4Gantt"></div>
-    </section>
-
-    <!-- COMMUNITY -->
-    <section class="wrap"><div class="h4-cta">
-      <div><h2>Never miss a drop.</h2><p>Get pinged the moment a new badge appears.</p></div>
-      <div class="h4-cta-btns">
-        <a class="h4-btn is-discord" href="https://discord.com/invite/YWjK79aR9g" target="_blank" rel="noopener noreferrer">Join the Discord</a>
-        <a class="h4-btn" href="https://x.com/badgestatus_" target="_blank" rel="noopener noreferrer">Follow on X</a>
+    <section class="t5-bar" aria-label="Filters">
+      <div class="t5-tabs" id="t5Tabs" role="tablist">
+        <button type="button" class="is-on" data-v="all">All</button>
+        <button type="button" data-v="free">Free</button>
+        <button type="button" data-v="paid">Paid</button>
       </div>
-    </div></section>
+      <input class="t5-search" id="t5Search" type="search" placeholder="Search badge or game" spellcheck="false" aria-label="Search">
+    </section>
+
+    <div class="t5-table-wrap">
+      <table class="t5-table" id="t5Table">
+        <thead>
+          <tr>
+            <th data-sort="title" class="c-badge">Badge</th>
+            <th data-sort="game" class="c-game">Game</th>
+            <th data-sort="cost" class="c-type">Type</th>
+            <th data-sort="how" class="c-how">How</th>
+            <th data-sort="time" class="c-time is-sorted">Time</th>
+            <th data-sort="owners" class="c-own">Owners</th>
+          </tr>
+        </thead>
+        <tbody id="t5Body"></tbody>
+      </table>
+    </div>
+    <p class="t5-empty" id="t5Empty" hidden>No badge matches.</p>
   </main>
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <span class="footer-links">badgestatus.net <a href="https://www.twitch.tv/badgestatus" target="_blank" rel="noopener noreferrer" class="footer-stream" data-live-indicator><span class="stream-dot"></span>twitch.tv/badgestatus</a> <a href="https://discord.com/invite/YWjK79aR9g" target="_blank" rel="noopener noreferrer" class="footer-stream footer-social"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.946 2.418-2.157 2.418z"/></svg>Discord</a> <a href="https://x.com/badgestatus_" target="_blank" rel="noopener noreferrer" class="footer-stream footer-social"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X</a></span>
-      <span class="footer-note">BadgeStatus is a fan project and is not affiliated with Twitch.</span>
-      <span class="muted" id="footerSync"></span>
+
+  <footer class="t5-foot">
+    <div class="t5-wrap t5-foot-in">
+      <span>badgestatus.net · fan project, not affiliated with Twitch</span>
+      <span><a href="https://www.twitch.tv/badgestatus" target="_blank" rel="noopener noreferrer">Twitch</a> · <a href="https://discord.com/invite/YWjK79aR9g" target="_blank" rel="noopener noreferrer">Discord</a> · <a href="https://x.com/badgestatus_" target="_blank" rel="noopener noreferrer">X</a></span>
+      <span id="t5Synced"></span>
     </div>
   </footer>
-  <script type="module" src="/assets/js/pages/home4.js?v=5"></script>
+  <script type="module" src="/assets/js/pages/t5.js?v=1"></script>
 </body>
 </html>
