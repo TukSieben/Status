@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-02T08:07:34Z",
+  "syncedAt": "2026-12-02T08:22:32Z",
   "totalBadges": 622,
   "uniqueSets": 492,
   "trackedOwners": 407,
-  "activeNow": 20,
-  "upcoming": 2,
+  "activeNow": 22,
+  "upcoming": 3,
   "badges": [
     {
       "setID": "007-gun-barrel",
@@ -341,8 +341,8 @@
       "year": null,
       "userCount": null,
       "percentage": null,
-      "startAt": null,
-      "endAt": null,
+      "startAt": "2026-12-03T08:00:00Z",
+      "endAt": "2026-12-31T07:59:00Z",
       "eventName": "ACE COMBAT 8: WINGS OF THEVE.",
       "game": "ACE COMBAT 8: WINGS OF THEVE",
       "objective": "Subscribe (Tier 1) or Gift 1 Tier 1 Sub in ACE COMBAT 8: WINGS OF THEVE",
@@ -355,7 +355,7 @@
       "firstSeen": "2026-12-02T01:09:18.473Z",
       "lastUpdated": "2026-12-02T01:22:30Z",
       "isInitialSeed": false,
-      "color": null
+      "color": "#f2cdc1"
     },
     {
       "setID": "admin",
@@ -3095,11 +3095,11 @@
       "year": null,
       "userCount": null,
       "percentage": null,
-      "startAt": null,
-      "endAt": null,
+      "startAt": "2026-12-02T08:00:00Z",
+      "endAt": "2026-12-13T23:29:00Z",
       "eventName": "Clixmas",
-      "game": "Clixmas",
-      "objective": "Watch stream in Clixmas (1 eligible channels)",
+      "game": "Special Events",
+      "objective": "Watch 3h in Special Events (1 eligible channels)",
       "channels": [
         {
           "login": "clix",
@@ -3115,7 +3115,7 @@
       "firstSeen": "2026-12-01T16:54:21.461Z",
       "lastUpdated": "2026-12-01T17:10:47Z",
       "isInitialSeed": false,
-      "color": null
+      "color": "#979592"
     },
     {
       "setID": "clover",
@@ -11930,11 +11930,11 @@
       "year": null,
       "userCount": null,
       "percentage": null,
-      "startAt": null,
-      "endAt": null,
+      "startAt": "2026-12-02T08:00:00Z",
+      "endAt": "2026-12-13T23:29:00Z",
       "eventName": "Clixmas",
-      "game": "Clixmas",
-      "objective": "Gift 3 Tier 1 Subs in Clixmas (1 eligible channels)",
+      "game": "Special Events",
+      "objective": "Gift 3 Tier 1 Subs in Special Events (1 eligible channels)",
       "channels": [
         {
           "login": "clix",
@@ -11950,7 +11950,7 @@
       "firstSeen": "2026-12-01T16:54:21.461Z",
       "lastUpdated": "2026-12-01T17:10:47Z",
       "isInitialSeed": false,
-      "color": null
+      "color": "#ca604b"
     },
     {
       "setID": "scampuss",
