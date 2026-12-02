@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2026-12-02T11:52:31Z",
+  "updatedAt": "2026-12-02T23:52:41Z",
   "events": [
+    {
+      "type": "added",
+      "timestamp": "2026-12-02T23:52:41Z",
+      "setID": "fast53",
+      "version": "1",
+      "title": "Fast53",
+      "description": "This badge was earned by watching Ludwig's Fast53 event!",
+      "category": "Free / Watch",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/4a6680d9-aa36-4b90-ae9a-55a696bc4499/2"
+    },
     {
       "type": "added",
       "timestamp": "2026-12-02T11:52:31Z",
