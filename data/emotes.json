@@ -1,0 +1,2528 @@
+{
+ "syncedAt": "2026-12-02T04:46:45Z",
+ "total": 315,
+ "emotes": [
+  {
+   "id": "emotesv2_b146c0188c6d4a5081543938394d2390",
+   "name": "FamilyFriendly",
+   "animated": true,
+   "order": 0,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_46d3c66a10be4c12b007933fbee554c9",
+   "name": "MyBad",
+   "animated": true,
+   "order": 1,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_186c139761c74c3a8e42cae76486e149",
+   "name": "TrustNoOne",
+   "animated": true,
+   "order": 2,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_29eb26cf7c154bb9ab6ae0a65e0121f0",
+   "name": "SawThat",
+   "animated": true,
+   "order": 3,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_a3ae70fe6d3048928c6fea2ce4f72e31",
+   "name": "UnInstalled",
+   "animated": true,
+   "order": 4,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_3205787cb443439cbeb4dd83740f47c7",
+   "name": "TakisAllIntense",
+   "animated": true,
+   "order": 5,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_78e97af8c91b4564b67dfb44bd4fe2cb",
+   "name": "UNOWild",
+   "animated": true,
+   "order": 6,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_42bfaeaef5524da18a103fb556ead0f9",
+   "name": "UNOReverse",
+   "animated": true,
+   "order": 7,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_84b6968623de43d780e56bdf9b6363bf",
+   "name": "CODMW4",
+   "animated": false,
+   "order": 8,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_bea88a2caa044e409c1b32ee0850b825",
+   "name": "YappingDuck",
+   "animated": true,
+   "order": 9,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_e455cf70a96e44db9da533b89d40f062",
+   "name": "HmmFace",
+   "animated": false,
+   "order": 10,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_688a35afcf564c7597940322074c73dd",
+   "name": "WhoaFace",
+   "animated": false,
+   "order": 11,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_cb4c93c8bef44ae6888cf239f98754b7",
+   "name": "ClapHands",
+   "animated": true,
+   "order": 12,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_91417441b2f24a5299ed7b2a1ce8e7b9",
+   "name": "EWCcrush",
+   "animated": true,
+   "order": 13,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_de2cc5fc92c645a29d0a4f40a9e7cde5",
+   "name": "Yagoo",
+   "animated": false,
+   "order": 14,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_ba5ae4be5c724ca59d649fa713ff0730",
+   "name": "SipTime",
+   "animated": true,
+   "order": 15,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_cb0cec2c9975497fa093be1c3276dd92",
+   "name": "EleGiggle",
+   "animated": false,
+   "order": 16,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_fc2f39b6a62c4d7e832993eab17547d2",
+   "name": "FeverFighter",
+   "animated": false,
+   "order": 17,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_a7ab2c184e334d4a9784e6e5d51947f7",
+   "name": "WeDidThat",
+   "animated": true,
+   "order": 18,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_587405136a8147148c77df74baaa1bf4",
+   "name": "PewPewPew",
+   "animated": true,
+   "order": 19,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_4e1c5651219a462894aefa8b6720efc5",
+   "name": "JinxLUL",
+   "animated": false,
+   "order": 20,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_4b51b45f35df4dd8ad45a611c9a9ec35",
+   "name": "FeelsVi",
+   "animated": false,
+   "order": 21,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_a829c76ca15f49a2bf71e1270f83fe83",
+   "name": "AmbessaLove",
+   "animated": false,
+   "order": 22,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_db169cf5364e4634b529eef8b0616d94",
+   "name": "EkkoChest",
+   "animated": false,
+   "order": 23,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_50b3304bc0884c6792f13615db072a5c",
+   "name": "CaitThinking",
+   "animated": false,
+   "order": 24,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_d351c5d5e9084402b30bc39eaa3d92ae",
+   "name": "Cinheimer",
+   "animated": false,
+   "order": 25,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_f2fd474fbe964964b2570671575b39ea",
+   "name": "BratChat",
+   "animated": false,
+   "order": 26,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_db3cd788399347a8b2ebfb8a85f5badb",
+   "name": "BigSad",
+   "animated": false,
+   "order": 27,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_973cf33af6e14a92b7c5b970a9d55afd",
+   "name": "GRASSLORD",
+   "animated": false,
+   "order": 28,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_5fa0f9da251941988f31b6d7632c021c",
+   "name": "TWITH",
+   "animated": false,
+   "order": 29,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_bfb533e2253044f3a77d0032b2354c0b",
+   "name": "SUBtember",
+   "animated": true,
+   "order": 30,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_9eade28238d64e83b0219a9025d4692d",
+   "name": "AnotherRecord",
+   "animated": false,
+   "order": 31,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_e41e4d6808224f25ae1fb625aa26de63",
+   "name": "GoatEmotey",
+   "animated": true,
+   "order": 32,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_c1f4899e65cf4f53b2fd98e15733973a",
+   "name": "GoldPLZ",
+   "animated": true,
+   "order": 33,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_13b6dd7f3a3146ef8dc10f66d8b42a96",
+   "name": "TwitchConHYPE",
+   "animated": true,
+   "order": 34,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_5d523adb8bbb4786821cd7091e47da21",
+   "name": "PopNemo",
+   "animated": true,
+   "order": 35,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_dcd06b30a5c24f6eb871e8f5edbd44f7",
+   "name": "DinoDance",
+   "animated": true,
+   "order": 36,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_53f6a6af8b0e453d874bbefee49b3e73",
+   "name": "NewRecord",
+   "animated": false,
+   "order": 37,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_fcbeed664f7c47d6ba3b57691275ef51",
+   "name": "SUBprise",
+   "animated": false,
+   "order": 38,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_b0c6ccb3b12b4f99a9cc83af365a09f1",
+   "name": "ImTyping",
+   "animated": false,
+   "order": 39,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_819621bcb8f44566a1bd8ea63d06c58f",
+   "name": "Shush",
+   "animated": false,
+   "order": 40,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_c0c9c932c82244ff920ad2134be90afb",
+   "name": "MyAvatar",
+   "animated": false,
+   "order": 41,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_f202746ed88f4e7c872b50b1f7fd78cc",
+   "name": "PizzaTime",
+   "animated": false,
+   "order": 42,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_ecb0bfd49b3c4325864b948d46c8152b",
+   "name": "LaundryBasket",
+   "animated": false,
+   "order": 43,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_a2dfbbbbf66f4a75b0f53db841523e6c",
+   "name": "ModLove",
+   "animated": false,
+   "order": 44,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_031bf329c21040a897d55ef471da3dd3",
+   "name": "Jebasted",
+   "animated": false,
+   "order": 45,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "307827377",
+   "name": "TransgenderPride",
+   "animated": false,
+   "order": 46,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "307827370",
+   "name": "PansexualPride",
+   "animated": false,
+   "order": 47,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "307827356",
+   "name": "NonbinaryPride",
+   "animated": false,
+   "order": 48,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "307827340",
+   "name": "LesbianPride",
+   "animated": false,
+   "order": 49,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "307827332",
+   "name": "IntersexPride",
+   "animated": false,
+   "order": 50,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "307827326",
+   "name": "GenderFluidPride",
+   "animated": false,
+   "order": 51,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "307827321",
+   "name": "GayPride",
+   "animated": false,
+   "order": 52,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "307827313",
+   "name": "BisexualPride",
+   "animated": false,
+   "order": 53,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "307827267",
+   "name": "AsexualPride",
+   "animated": false,
+   "order": 54,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "305954156",
+   "name": "PogChamp",
+   "animated": false,
+   "order": 55,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "304489309",
+   "name": "GlitchNRG",
+   "animated": false,
+   "order": 56,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "304489128",
+   "name": "GlitchLit",
+   "animated": false,
+   "order": 57,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "304486324",
+   "name": "StinkyGlitch",
+   "animated": false,
+   "order": 58,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "304486301",
+   "name": "GlitchCat",
+   "animated": false,
+   "order": 59,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "302628617",
+   "name": "FootGoal",
+   "animated": false,
+   "order": 60,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "302628613",
+   "name": "FootYellow",
+   "animated": false,
+   "order": 61,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "302628600",
+   "name": "FootBall",
+   "animated": false,
+   "order": 62,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "302537250",
+   "name": "BlackLivesMatter",
+   "animated": false,
+   "order": 63,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "302426269",
+   "name": "ExtraLife",
+   "animated": false,
+   "order": 64,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "301696583",
+   "name": "VirtualHug",
+   "animated": false,
+   "order": 65,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555600",
+   "name": "R-)",
+   "animated": false,
+   "order": 66,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555599",
+   "name": "R)",
+   "animated": false,
+   "order": 67,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555598",
+   "name": ";-p",
+   "animated": false,
+   "order": 68,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555597",
+   "name": ";p",
+   "animated": false,
+   "order": 69,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555596",
+   "name": ";-P",
+   "animated": false,
+   "order": 70,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555595",
+   "name": ";P",
+   "animated": false,
+   "order": 71,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555594",
+   "name": ":-p",
+   "animated": false,
+   "order": 72,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555593",
+   "name": ":p",
+   "animated": false,
+   "order": 73,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555592",
+   "name": ":-P",
+   "animated": false,
+   "order": 74,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555591",
+   "name": ":P",
+   "animated": false,
+   "order": 75,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555590",
+   "name": ";-)",
+   "animated": false,
+   "order": 76,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555589",
+   "name": ";)",
+   "animated": false,
+   "order": 77,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555588",
+   "name": ":-\\",
+   "animated": false,
+   "order": 78,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555587",
+   "name": ":\\",
+   "animated": false,
+   "order": 79,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555586",
+   "name": ":-/",
+   "animated": false,
+   "order": 80,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555585",
+   "name": ":/",
+   "animated": false,
+   "order": 81,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555584",
+   "name": "<3",
+   "animated": false,
+   "order": 82,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555583",
+   "name": ":-o",
+   "animated": false,
+   "order": 83,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555582",
+   "name": ":o",
+   "animated": false,
+   "order": 84,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555581",
+   "name": ":-O",
+   "animated": false,
+   "order": 85,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555580",
+   "name": ":O",
+   "animated": false,
+   "order": 86,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555579",
+   "name": "8-)",
+   "animated": false,
+   "order": 87,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555578",
+   "name": "B-)",
+   "animated": false,
+   "order": 88,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555577",
+   "name": "B)",
+   "animated": false,
+   "order": 89,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555576",
+   "name": "o.o",
+   "animated": false,
+   "order": 90,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555575",
+   "name": "o_o",
+   "animated": false,
+   "order": 91,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555574",
+   "name": "o.O",
+   "animated": false,
+   "order": 92,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555573",
+   "name": "o_O",
+   "animated": false,
+   "order": 93,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555572",
+   "name": "O.O",
+   "animated": false,
+   "order": 94,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555571",
+   "name": "O_O",
+   "animated": false,
+   "order": 95,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555570",
+   "name": "O.o",
+   "animated": false,
+   "order": 96,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555569",
+   "name": "O_o",
+   "animated": false,
+   "order": 97,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555568",
+   "name": ":-Z",
+   "animated": false,
+   "order": 98,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555567",
+   "name": ":Z",
+   "animated": false,
+   "order": 99,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555566",
+   "name": ":-z",
+   "animated": false,
+   "order": 100,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555565",
+   "name": ":z",
+   "animated": false,
+   "order": 101,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555564",
+   "name": ":-|",
+   "animated": false,
+   "order": 102,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555563",
+   "name": ":|",
+   "animated": false,
+   "order": 103,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555562",
+   "name": ">(",
+   "animated": false,
+   "order": 104,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555561",
+   "name": ":-D",
+   "animated": false,
+   "order": 105,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555560",
+   "name": ":D",
+   "animated": false,
+   "order": 106,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555559",
+   "name": ":-(",
+   "animated": false,
+   "order": 107,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555558",
+   "name": ":(",
+   "animated": false,
+   "order": 108,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "555555557",
+   "name": ":-)",
+   "animated": false,
+   "order": 109,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "301428702",
+   "name": "BOP",
+   "animated": false,
+   "order": 110,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "300116350",
+   "name": "SingsNote",
+   "animated": false,
+   "order": 111,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "300116349",
+   "name": "SingsMic",
+   "animated": false,
+   "order": 112,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "300116344",
+   "name": "TwitchSings",
+   "animated": false,
+   "order": 113,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "2113050",
+   "name": "SoonerLater",
+   "animated": false,
+   "order": 114,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1713825",
+   "name": "HolidayTree",
+   "animated": false,
+   "order": 115,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1713822",
+   "name": "HolidaySanta",
+   "animated": false,
+   "order": 116,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1713819",
+   "name": "HolidayPresent",
+   "animated": false,
+   "order": 117,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1713816",
+   "name": "HolidayLog",
+   "animated": false,
+   "order": 118,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1713813",
+   "name": "HolidayCookie",
+   "animated": false,
+   "order": 119,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1547903",
+   "name": "PixelBob",
+   "animated": false,
+   "order": 120,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1441289",
+   "name": "FBPenalty",
+   "animated": false,
+   "order": 121,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1441285",
+   "name": "FBChallenge",
+   "animated": false,
+   "order": 122,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1441281",
+   "name": "FBCatch",
+   "animated": false,
+   "order": 123,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1441276",
+   "name": "FBBlock",
+   "animated": false,
+   "order": 124,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1441273",
+   "name": "FBSpiral",
+   "animated": false,
+   "order": 125,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1441271",
+   "name": "FBPass",
+   "animated": false,
+   "order": 126,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1441261",
+   "name": "FBRun",
+   "animated": false,
+   "order": 127,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1290325",
+   "name": "MaxLOL",
+   "animated": false,
+   "order": 128,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1220086",
+   "name": "TwitchRPG",
+   "animated": false,
+   "order": 129,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1003190",
+   "name": "PinkMercy",
+   "animated": false,
+   "order": 130,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1003189",
+   "name": "MercyWing2",
+   "animated": false,
+   "order": 131,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1003187",
+   "name": "MercyWing1",
+   "animated": false,
+   "order": 132,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "965738",
+   "name": "PartyHat",
+   "animated": false,
+   "order": 133,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "959018",
+   "name": "EarthDay",
+   "animated": false,
+   "order": 134,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "864205",
+   "name": "TombRaid",
+   "animated": false,
+   "order": 135,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "724216",
+   "name": "PopCorn",
+   "animated": false,
+   "order": 136,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "626795",
+   "name": "FBtouchdown",
+   "animated": false,
+   "order": 137,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "508650",
+   "name": "TPFufun",
+   "animated": false,
+   "order": 138,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "479745",
+   "name": "TwitchVotes",
+   "animated": false,
+   "order": 139,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "461298",
+   "name": "DarkMode",
+   "animated": false,
+   "order": 140,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "446979",
+   "name": "HSWP",
+   "animated": false,
+   "order": 141,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "444572",
+   "name": "HSCheers",
+   "animated": false,
+   "order": 142,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "425688",
+   "name": "PowerUpL",
+   "animated": false,
+   "order": 143,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "425671",
+   "name": "PowerUpR",
+   "animated": false,
+   "order": 144,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "425618",
+   "name": "LUL",
+   "animated": false,
+   "order": 145,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "376765",
+   "name": "EntropyWins",
+   "animated": false,
+   "order": 146,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "323914",
+   "name": "TPcrunchyroll",
+   "animated": false,
+   "order": 147,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "196892",
+   "name": "TwitchUnity",
+   "animated": false,
+   "order": 148,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "191767",
+   "name": "Squid4",
+   "animated": false,
+   "order": 149,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "191764",
+   "name": "Squid3",
+   "animated": false,
+   "order": 150,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "191763",
+   "name": "Squid2",
+   "animated": false,
+   "order": 151,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "191762",
+   "name": "Squid1",
+   "animated": false,
+   "order": 152,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "191313",
+   "name": "CrreamAwk",
+   "animated": false,
+   "order": 153,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "166266",
+   "name": "CarlSmile",
+   "animated": false,
+   "order": 154,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "166263",
+   "name": "TwitchLit",
+   "animated": false,
+   "order": 155,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "160404",
+   "name": "TehePelo",
+   "animated": false,
+   "order": 156,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "160403",
+   "name": "TearGlove",
+   "animated": false,
+   "order": 157,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "160402",
+   "name": "SabaPing",
+   "animated": false,
+   "order": 158,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "160401",
+   "name": "PunOko",
+   "animated": false,
+   "order": 159,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "160400",
+   "name": "KonCha",
+   "animated": false,
+   "order": 160,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "160397",
+   "name": "Kappu",
+   "animated": false,
+   "order": 161,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "160396",
+   "name": "InuyoFace",
+   "animated": false,
+   "order": 162,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "160395",
+   "name": "BigPhish",
+   "animated": false,
+   "order": 163,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "160394",
+   "name": "BegWan",
+   "animated": false,
+   "order": 164,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "160392",
+   "name": "ThankEgg",
+   "animated": false,
+   "order": 165,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "156787",
+   "name": "MorphinTime",
+   "animated": false,
+   "order": 166,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "145315",
+   "name": "TheIlluminati",
+   "animated": false,
+   "order": 167,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "143490",
+   "name": "TBAngel",
+   "animated": false,
+   "order": 168,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "142140",
+   "name": "MVGame",
+   "animated": false,
+   "order": 169,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "138325",
+   "name": "NinjaGrumpy",
+   "animated": false,
+   "order": 170,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "135393",
+   "name": "PartyTime",
+   "animated": false,
+   "order": 171,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "134256",
+   "name": "RlyTho",
+   "animated": false,
+   "order": 172,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "134255",
+   "name": "UWot",
+   "animated": false,
+   "order": 173,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "134254",
+   "name": "YouDontSay",
+   "animated": false,
+   "order": 174,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "133537",
+   "name": "KAPOW",
+   "animated": false,
+   "order": 175,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "133468",
+   "name": "ItsBoshyTime",
+   "animated": false,
+   "order": 176,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "123171",
+   "name": "CoolStoryBob",
+   "animated": false,
+   "order": 177,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "120232",
+   "name": "TriHard",
+   "animated": false,
+   "order": 178,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "118772",
+   "name": "SuperVinlin",
+   "animated": false,
+   "order": 179,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "117701",
+   "name": "FreakinStinkin",
+   "animated": false,
+   "order": 180,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "117484",
+   "name": "Poooound",
+   "animated": false,
+   "order": 181,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "116625",
+   "name": "CurseLit",
+   "animated": false,
+   "order": 182,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "115234",
+   "name": "BatChest",
+   "animated": false,
+   "order": 183,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "115233",
+   "name": "BrainSlug",
+   "animated": false,
+   "order": 184,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "115075",
+   "name": "PrimeMe",
+   "animated": false,
+   "order": 185,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "114876",
+   "name": "StrawBeary",
+   "animated": false,
+   "order": 186,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "114870",
+   "name": "RaccAttack",
+   "animated": false,
+   "order": 187,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "114856",
+   "name": "UncleNox",
+   "animated": false,
+   "order": 188,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "114847",
+   "name": "WTRuck",
+   "animated": false,
+   "order": 189,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "114846",
+   "name": "TooSpicy",
+   "animated": false,
+   "order": 190,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "114836",
+   "name": "Jebaited",
+   "animated": false,
+   "order": 191,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "114835",
+   "name": "DogFace",
+   "animated": false,
+   "order": 192,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "114738",
+   "name": "BlargNaut",
+   "animated": false,
+   "order": 193,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "112292",
+   "name": "TakeNRG",
+   "animated": false,
+   "order": 194,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "112291",
+   "name": "GivePLZ",
+   "animated": false,
+   "order": 195,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "112290",
+   "name": "imGlitch",
+   "animated": false,
+   "order": 196,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "112289",
+   "name": "pastaThat",
+   "animated": false,
+   "order": 197,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "112288",
+   "name": "copyThis",
+   "animated": false,
+   "order": 198,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "111792",
+   "name": "UnSane",
+   "animated": false,
+   "order": 199,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "111700",
+   "name": "DatSheffy",
+   "animated": false,
+   "order": 200,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "111351",
+   "name": "TheTarFu",
+   "animated": false,
+   "order": 201,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "111300",
+   "name": "PicoMause",
+   "animated": false,
+   "order": 202,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "111119",
+   "name": "TinyFace",
+   "animated": false,
+   "order": 203,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "110734",
+   "name": "DxCat",
+   "animated": false,
+   "order": 204,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "107030",
+   "name": "RuleFive",
+   "animated": false,
+   "order": 205,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "106294",
+   "name": "VoteNay",
+   "animated": false,
+   "order": 206,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "106293",
+   "name": "VoteYea",
+   "animated": false,
+   "order": 207,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "102556",
+   "name": "PJSugar",
+   "animated": false,
+   "order": 208,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "102242",
+   "name": "DoritosChip",
+   "animated": false,
+   "order": 209,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "100590",
+   "name": "OpieOP",
+   "animated": false,
+   "order": 210,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "98562",
+   "name": "FutureMan",
+   "animated": false,
+   "order": 211,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "90129",
+   "name": "ChefFrank",
+   "animated": false,
+   "order": 212,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "90076",
+   "name": "StinkyCheese",
+   "animated": false,
+   "order": 213,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "90075",
+   "name": "NomNom",
+   "animated": false,
+   "order": 214,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "89945",
+   "name": "SmoocherZ",
+   "animated": false,
+   "order": 215,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "84608",
+   "name": "cmonBruh",
+   "animated": false,
+   "order": 216,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "81997",
+   "name": "KappaWealth",
+   "animated": false,
+   "order": 217,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "81636",
+   "name": "MikeHogu",
+   "animated": false,
+   "order": 218,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "81274",
+   "name": "VoHiYo",
+   "animated": false,
+   "order": 219,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "81273",
+   "name": "KomodoHype",
+   "animated": false,
+   "order": 220,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "81249",
+   "name": "SeriousSloth",
+   "animated": false,
+   "order": 221,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "81248",
+   "name": "OSFrog",
+   "animated": false,
+   "order": 222,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "81103",
+   "name": "OhMyDog",
+   "animated": false,
+   "order": 223,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "74510",
+   "name": "KappaClaus",
+   "animated": false,
+   "order": 224,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "70433",
+   "name": "KappaRoss",
+   "animated": false,
+   "order": 225,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "68856",
+   "name": "MingLee",
+   "animated": false,
+   "order": 226,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "64138",
+   "name": "SeemsGood",
+   "animated": false,
+   "order": 227,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "62836",
+   "name": "twitchRaid",
+   "animated": false,
+   "order": 228,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "62835",
+   "name": "bleedPurple",
+   "animated": false,
+   "order": 229,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "62834",
+   "name": "duDudu",
+   "animated": false,
+   "order": 230,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "62833",
+   "name": "riPepperonis",
+   "animated": false,
+   "order": 231,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "58765",
+   "name": "NotLikeThis",
+   "animated": false,
+   "order": 232,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "58135",
+   "name": "DendiFace",
+   "animated": false,
+   "order": 233,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "58127",
+   "name": "CoolCat",
+   "animated": false,
+   "order": 234,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "55338",
+   "name": "KappaPride",
+   "animated": false,
+   "order": 235,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "52492",
+   "name": "ShadyLulu",
+   "animated": false,
+   "order": 236,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "51838",
+   "name": "ArgieB8",
+   "animated": false,
+   "order": 237,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "49106",
+   "name": "CorgiDerp",
+   "animated": false,
+   "order": 238,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "38586",
+   "name": "PraiseIt",
+   "animated": false,
+   "order": 239,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "38436",
+   "name": "TTours",
+   "animated": false,
+   "order": 240,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "35063",
+   "name": "mcaT",
+   "animated": false,
+   "order": 241,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "34875",
+   "name": "NotATK",
+   "animated": false,
+   "order": 242,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "30259",
+   "name": "HeyGuys",
+   "animated": false,
+   "order": 243,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "30134",
+   "name": "Mau5",
+   "animated": false,
+   "order": 244,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "28328",
+   "name": "PRChase",
+   "animated": false,
+   "order": 245,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "28087",
+   "name": "WutFace",
+   "animated": false,
+   "order": 246,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "27602",
+   "name": "BuddhaBar",
+   "animated": false,
+   "order": 247,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "27509",
+   "name": "PermaSmug",
+   "animated": false,
+   "order": 248,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "22998",
+   "name": "panicBasket",
+   "animated": false,
+   "order": 249,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "22639",
+   "name": "BabyRage",
+   "animated": false,
+   "order": 250,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "20225",
+   "name": "HassaanChop",
+   "animated": false,
+   "order": 251,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "7427",
+   "name": "TheThing",
+   "animated": false,
+   "order": 252,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "4338",
+   "name": "RitzMitz",
+   "animated": false,
+   "order": 253,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "4337",
+   "name": "YouWHY",
+   "animated": false,
+   "order": 254,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "4240",
+   "name": "PipeHype",
+   "animated": false,
+   "order": 255,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "4057",
+   "name": "BrokeBack",
+   "animated": false,
+   "order": 256,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "3792",
+   "name": "ANELE",
+   "animated": false,
+   "order": 257,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "3668",
+   "name": "PanicVis",
+   "animated": false,
+   "order": 258,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "3632",
+   "name": "GrammarKing",
+   "animated": false,
+   "order": 259,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "3412",
+   "name": "PeoplesChamp",
+   "animated": false,
+   "order": 260,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1906",
+   "name": "SoBayed",
+   "animated": false,
+   "order": 261,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1904",
+   "name": "BigBrother",
+   "animated": false,
+   "order": 262,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1902",
+   "name": "Keepo",
+   "animated": false,
+   "order": 263,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1901",
+   "name": "Kippa",
+   "animated": false,
+   "order": 264,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1900",
+   "name": "RalpherZ",
+   "animated": false,
+   "order": 265,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1899",
+   "name": "TF2John",
+   "animated": false,
+   "order": 266,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1898",
+   "name": "ThunBeast",
+   "animated": false,
+   "order": 267,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1896",
+   "name": "WholeWheat",
+   "animated": false,
+   "order": 268,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "973",
+   "name": "DAESuppy",
+   "animated": false,
+   "order": 269,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "360",
+   "name": "FailFish",
+   "animated": false,
+   "order": 270,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "357",
+   "name": "HotPokket",
+   "animated": false,
+   "order": 271,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "354",
+   "name": "4Head",
+   "animated": false,
+   "order": 272,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "245",
+   "name": "ResidentSleeper",
+   "animated": false,
+   "order": 273,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "244",
+   "name": "FUNgineer",
+   "animated": false,
+   "order": 274,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "92",
+   "name": "PMSTwin",
+   "animated": false,
+   "order": 275,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "87",
+   "name": "ShazBotstix",
+   "animated": false,
+   "order": 276,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "74",
+   "name": "AsianGlow",
+   "animated": false,
+   "order": 277,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "73",
+   "name": "DBstyle",
+   "animated": false,
+   "order": 278,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "69",
+   "name": "BloodTrail",
+   "animated": false,
+   "order": 279,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "66",
+   "name": "OneHand",
+   "animated": false,
+   "order": 280,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "65",
+   "name": "FrankerZ",
+   "animated": false,
+   "order": 281,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "52",
+   "name": "SMOrc",
+   "animated": false,
+   "order": 282,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "50",
+   "name": "ArsonNoSexy",
+   "animated": false,
+   "order": 283,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "47",
+   "name": "PunchTrees",
+   "animated": false,
+   "order": 284,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "46",
+   "name": "SSSsss",
+   "animated": false,
+   "order": 285,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "41",
+   "name": "Kreygasm",
+   "animated": false,
+   "order": 286,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "40",
+   "name": "KevinTurtle",
+   "animated": false,
+   "order": 287,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "36",
+   "name": "PJSalt",
+   "animated": false,
+   "order": 288,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "34",
+   "name": "SwiftRage",
+   "animated": false,
+   "order": 289,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "33",
+   "name": "DansGame",
+   "animated": false,
+   "order": 290,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "32",
+   "name": "GingerPower",
+   "animated": false,
+   "order": 291,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "30",
+   "name": "BCWarrior",
+   "animated": false,
+   "order": 292,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "28",
+   "name": "MrDestructoid",
+   "animated": false,
+   "order": 293,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "26",
+   "name": "JonCarnage",
+   "animated": false,
+   "order": 294,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "25",
+   "name": "Kappa",
+   "animated": false,
+   "order": 295,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "22",
+   "name": "RedCoat",
+   "animated": false,
+   "order": 296,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "18",
+   "name": "TheRinger",
+   "animated": false,
+   "order": 297,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "17",
+   "name": "StoneLightning",
+   "animated": false,
+   "order": 298,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "16",
+   "name": "OptimizePrime",
+   "animated": false,
+   "order": 299,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "15",
+   "name": "JKanStyle",
+   "animated": false,
+   "order": 300,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "14",
+   "name": "R)",
+   "animated": false,
+   "order": 301,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "13",
+   "name": ";P",
+   "animated": false,
+   "order": 302,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "12",
+   "name": ":P",
+   "animated": false,
+   "order": 303,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "11",
+   "name": ";)",
+   "animated": false,
+   "order": 304,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "10",
+   "name": ":/",
+   "animated": false,
+   "order": 305,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "9",
+   "name": "<3",
+   "animated": false,
+   "order": 306,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "8",
+   "name": ":O",
+   "animated": false,
+   "order": 307,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "7",
+   "name": "B)",
+   "animated": false,
+   "order": 308,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "6",
+   "name": "O_o",
+   "animated": false,
+   "order": 309,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "5",
+   "name": ":|",
+   "animated": false,
+   "order": 310,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "4",
+   "name": ">(",
+   "animated": false,
+   "order": 311,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "3",
+   "name": ":D",
+   "animated": false,
+   "order": 312,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "2",
+   "name": ":(",
+   "animated": false,
+   "order": 313,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  },
+  {
+   "id": "1",
+   "name": ":)",
+   "animated": false,
+   "order": 314,
+   "firstSeen": "2026-12-02T04:46:45Z",
+   "seed": true
+  }
+ ],
+ "removed": [],
+ "events": []
+}
