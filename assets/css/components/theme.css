@@ -5,9 +5,9 @@
 html:has(header.nav) body::before, html:has(header.nav) body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 html:has(header.nav) body::before {
   background:
-    radial-gradient(900px 520px at 8% -12%, rgba(139, 92, 246, .22), transparent 62%),
-    radial-gradient(760px 460px at 96% -8%, rgba(59, 130, 246, .14), transparent 60%),
-    radial-gradient(900px 600px at 50% 115%, rgba(236, 72, 153, .05), transparent 60%);
+    radial-gradient(900px 520px at 8% -12%, rgba(139, 92, 246, .13), transparent 62%),
+    radial-gradient(760px 460px at 96% -8%, rgba(255, 255, 255, .03), transparent 60%),
+    radial-gradient(900px 600px at 50% 115%, rgba(139, 92, 246, .04), transparent 60%);
 }
 html:has(header.nav) body::after {
   background-image: radial-gradient(rgba(255, 255, 255, .055) 1px, transparent 1.2px);
@@ -74,7 +74,7 @@ html:has(header.nav) .hero-sub { font-size: 15.5px; }
 html:has(header.nav) .hero-meta { display: inline-flex; flex-wrap: wrap; width: fit-content; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .07); }
 
 /* section titles get a small accent */
-html:has(header.nav) .section-head h2::before { content: ""; width: 14px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #a78bfa, #60a5fa); }
+html:has(header.nav) .section-head h2::before { content: ""; width: 14px; height: 3px; border-radius: 2px; background: #a78bfa; }
 html:has(header.nav) .page-head h1 { letter-spacing: -.03em; }
 
 /* buttons + inputs */
@@ -112,7 +112,7 @@ html:has(header.nav) .fx-reveal.is-in { opacity: 1; transform: none; }
 
 /* footer hairline */
 html:has(header.nav) .footer { position: relative; border-top-color: transparent; background: transparent; }
-html:has(header.nav) .footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(167, 139, 250, .35), rgba(96, 165, 250, .25), transparent); }
+html:has(header.nav) .footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .1), transparent); }
 
 @media (prefers-reduced-motion: reduce) {
   html:has(header.nav) .card, html:has(header.nav) .mini-row, html:has(header.nav) .up-row, html:has(header.nav) .em-tile { animation: none; }

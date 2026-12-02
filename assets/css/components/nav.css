@@ -15,7 +15,7 @@ header.nav.nv::before {
 /* slowly turning aurora border */
 .nv-shell::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: -1;
-  background: conic-gradient(from var(--nv-a, 0deg), rgba(167, 139, 250, .55), rgba(96, 165, 250, .15), rgba(52, 58, 73, .7) 30%, rgba(52, 58, 73, .7) 70%, rgba(236, 72, 153, .35), rgba(167, 139, 250, .55));
+  background: conic-gradient(from var(--nv-a, 0deg), rgba(167, 139, 250, .4), rgba(52, 58, 73, .7) 25%, rgba(52, 58, 73, .7) 75%, rgba(167, 139, 250, .4));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
   animation: nv-spin 14s linear infinite;
 }
@@ -70,7 +70,7 @@ header.nv.nv.is-scrolled .nv-shell { background: rgba(15, 17, 21, .86); }
 .nv-menu-btn svg, .nv-sheet svg, .nv-mega svg, .nv-pal svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .nv-progress { position: absolute; left: 24px; right: 24px; bottom: 7px; height: 2px; border-radius: 2px; transform-origin: left; transform: scaleX(0);
-  background: linear-gradient(90deg, #8b5cf6, #ec4899, #60a5fa); opacity: .8; pointer-events: none; }
+  background: #8b5cf6; opacity: .7; pointer-events: none; }
 
 /* ---------- mega menu ---------- */
 .nv-mega { position: absolute; left: 0; right: 0; top: 60px; pointer-events: none; opacity: 0; transform: translateY(-6px); transition: opacity .18s, transform .18s; }
@@ -101,7 +101,7 @@ header.nv.mega-open .nv-mega { opacity: 1; transform: none; pointer-events: auto
 .nv-mini-tx b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nv-mini-tx small { font-size: 11.5px; color: var(--text-3); }
 .nv-mega-next { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; font-size: 13px;
-  background: linear-gradient(90deg, rgba(167, 139, 250, .12), rgba(236, 72, 153, .06)); border: 1px solid rgba(167, 139, 250, .22); }
+  background: rgba(167, 139, 250, .07); border: 1px solid rgba(167, 139, 250, .2); }
 .nv-mega-next img { width: 28px; height: 28px; }
 .nv-next-k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #c4b5fd; }
 .nv-next-t { margin-left: auto; color: var(--text-2); font-variant-numeric: tabular-nums; }
