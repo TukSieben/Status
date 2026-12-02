@@ -2,6 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /overlay/
 Disallow: /bot/
+Disallow: /preview/
 
 Sitemap: https://badgestatus.net/sitemap.xml
-Disallow: /preview/
