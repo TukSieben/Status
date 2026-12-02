@@ -1,0 +1,107 @@
+/* New design ("t5") applied to the existing pages: html.t5 is set by nav.js in preview mode */
+html.t5 {
+  --bg: #0b0b0c; --panel: #0f0f11; --panel-2: #141417; --panel-hover: #141417;
+  --line: #1e1e22; --line-2: #2a2a30;
+  --text: #ececee; --text-2: #8a8a93; --text-3: #5c5c64;
+  --green: #4ade80; --green-bg: rgba(74, 222, 128, .08); --green-line: rgba(74, 222, 128, .25);
+  background: #0b0b0c;
+}
+html.t5 body { background: #0b0b0c; }
+html.t5 body::before, html.t5 body::after { display: none !important; }
+
+/* flat surfaces, no glow, no lift */
+html.t5 .panel, html.t5 .card, html.t5 .mini-list, html.t5 .up-card, html.t5 .em-tile, html.t5 .up-stat, html.t5 .em-stat,
+html.t5 .sched, html.t5 .chips, html.t5 .search-field, html.t5 .sc-card, html.t5 .cmp-card {
+  background: var(--panel) !important; border: 1px solid var(--line) !important; box-shadow: none !important; border-radius: 8px !important;
+}
+html.t5 .card:hover, html.t5 .up-card:hover, html.t5 .em-tile:hover, html.t5 a.up-card:hover {
+  background: var(--panel-hover) !important; transform: none !important; border-color: var(--line-2) !important; box-shadow: none !important;
+}
+html.t5 .card, html.t5 .mini-row, html.t5 .up-row, html.t5 .em-tile { animation: none !important; }
+html.t5 .card-img, html.t5 .mini-img, html.t5 .em-pic, html.t5 .up-pic { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+html.t5 .card:hover .card-img { transform: none !important; box-shadow: none !important; }
+html.t5 .fx-marquee, html.t5 .hero::before, html.t5 .hero::after { display: none !important; }
+
+/* type: smaller, calmer headings; no gradient text */
+html.t5 h1, html.t5 .page-head h1, html.t5 .up-hero h1, html.t5 .em-hero h1, html.t5 .hero h1 {
+  font-size: 26px !important; font-weight: 650 !important; letter-spacing: -.02em !important; line-height: 1.2 !important;
+  background: none !important; -webkit-text-fill-color: currentColor; color: var(--text) !important;
+}
+html.t5 .up-hero h1 span, html.t5 .em-hero h1 span { background: none !important; color: var(--text-2) !important; -webkit-text-fill-color: var(--text-2); }
+html.t5 .up-kicker, html.t5 .em-kicker { color: var(--text-3) !important; }
+html.t5 .section-head h2::before { display: none !important; }
+html.t5 .up-hero, html.t5 .em-hero, html.t5 .page-head { padding-top: 34px !important; }
+
+/* controls */
+html.t5 .chip.is-active { border-color: var(--line-2) !important; background: var(--panel-2) !important; box-shadow: inset 0 0 0 1px var(--line-2) !important; color: var(--text) !important; }
+html.t5 .search-field:focus-within { box-shadow: none !important; border-color: var(--line-2) !important; }
+html.t5 .btn-white { background: #ececee !important; box-shadow: none !important; transform: none !important; color: #0b0b0c !important; }
+html.t5 .up-pill, html.t5 .up-cost, html.t5 .em-tag { background: transparent !important; }
+html.t5 .up-dot { box-shadow: none !important; }
+html.t5 .up-list::before { background: var(--line) !important; }
+html.t5 .em-tools, html.t5 .up-tools { top: 52px !important; background: var(--bg) !important; }
+html.t5 .footer { display: none !important; }
+html.t5 main { padding-bottom: 40px; }
+
+/* ---------- badge grids (badges, archive) become compact rows ---------- */
+html.t5 .grid { display: flex !important; flex-direction: column; gap: 0 !important; border-top: 1px solid var(--line); }
+html.t5 .grid .card {
+  flex-direction: row !important; align-items: center; gap: 12px !important; text-align: left; height: 46px; padding: 0 12px !important;
+  background: none !important; border: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: 0 !important;
+}
+html.t5 .grid .card:hover { background: var(--panel) !important; }
+html.t5 .grid .card-img { width: 28px !important; height: 28px !important; padding: 0 !important; border: 0 !important; background: none !important; border-radius: 0 !important; flex-shrink: 0; }
+html.t5 .grid .card-title { width: auto; flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 550; }
+html.t5 .grid .card-meta { width: auto; padding: 0; border: 0; justify-content: flex-end; gap: 14px; min-height: 0; flex-shrink: 0; }
+html.t5 .grid .card-meta .timer { font-size: 13px; min-width: 96px; text-align: right; }
+html.t5 .grid .card-meta .tag { font-family: var(--sans); font-size: 13px; font-weight: 500; text-transform: none; letter-spacing: 0; }
+html.t5 .grid .card-flag { position: static; order: 3; }
+html.t5 .grid .card.is-owned { opacity: .45; }
+html.t5 .tag.is-paid { color: var(--text-2) !important; }
+html.t5 .tag.is-live { color: var(--text) !important; }
+
+/* small lists (upcoming etc.) lose their box */
+html.t5 .mini-list { background: none !important; border: 0 !important; border-top: 1px solid var(--line) !important; border-radius: 0 !important; }
+html.t5 .mini-row { border-bottom: 1px solid var(--line); padding: 0 12px !important; height: 46px; }
+html.t5 .mini-row + .mini-row { border-top: 0 !important; }
+html.t5 .mini-row:hover { background: var(--panel) !important; }
+
+/* ---------- updates: rows instead of cards, no timeline ---------- */
+html.t5 .up-list::before, html.t5 .up-dot { display: none !important; }
+html.t5 .up-row { grid-template-columns: 56px 1fr !important; padding: 0 !important; }
+html.t5 .up-card { background: none !important; border: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: 0 !important; padding: 9px 12px !important; grid-template-columns: 32px 1fr auto !important; }
+html.t5 a.up-card:hover { background: var(--panel) !important; }
+html.t5 .up-pic { width: 32px !important; height: 32px !important; background: none !important; }
+html.t5 .up-pic img { width: 28px !important; height: 28px !important; }
+html.t5 .up-name { font-size: 14px !important; font-weight: 550 !important; }
+html.t5 .up-day b { font-size: 15px !important; font-weight: 600; }
+html.t5 .up-month { font-size: 15px !important; }
+html.t5 .up-pill, html.t5 .up-cost { border: 0 !important; padding: 0 !important; font-family: var(--sans); text-transform: none !important; letter-spacing: 0 !important; font-size: 12.5px !important; font-weight: 500 !important; }
+html.t5 .up-cost.is-paid { color: var(--text-2) !important; }
+html.t5 .up-cost.is-free { color: var(--green) !important; }
+html.t5 .up-pill.is-updated { color: var(--text-2) !important; }
+html.t5 .up-side { flex-direction: row !important; align-items: center !important; gap: 16px !important; }
+html.t5 .up-tags { gap: 12px !important; }
+
+/* ---------- stats: plain inline numbers instead of boxes ---------- */
+html.t5 .up-stats, html.t5 .em-stats { gap: 0 !important; margin-top: 14px !important; }
+html.t5 .up-stat, html.t5 .em-stat { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+html.t5 .up-stat + .up-stat::before, html.t5 .em-stat + .em-stat::before { content: "·"; color: var(--line-2); margin: 0 12px; }
+html.t5 .up-stat b, html.t5 .em-stat b { font-size: 13px !important; font-family: var(--mono); font-weight: 600; }
+html.t5 .up-stat span, html.t5 .em-stat span { font-size: 13px; color: var(--text-3) !important; }
+html.t5 .up-kicker, html.t5 .em-kicker { display: none !important; }
+html.t5 .up-lead, html.t5 .em-lead { font-size: 14px !important; margin-top: 6px !important; }
+
+/* ---------- emotes: open grid, no boxes ---------- */
+html.t5 .em-grid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)) !important; gap: 4px !important; }
+html.t5 .em-tile { background: none !important; border: 1px solid transparent !important; padding: 14px 8px 10px !important; }
+html.t5 .em-tile:hover { background: var(--panel) !important; border-color: var(--line) !important; }
+html.t5 .em-pic { width: 64px !important; height: 64px !important; background: none !important; }
+html.t5 .em-pic img { width: 48px !important; height: 48px !important; }
+html.t5 .em-tile:hover .em-pic img { transform: none !important; }
+html.t5 .em-tag { border: 0 !important; color: var(--text-3) !important; font-size: 10px !important; padding: 0 !important; }
+html.t5 .em-grid.is-light .em-pic { background: #f2f2f4 !important; border-radius: 8px; }
+
+/* ---------- segmented controls: flat ---------- */
+html.t5 .chips { background: none !important; border: 0 !important; padding: 0 !important; gap: 2px; }
+html.t5 .chip { border-radius: 6px !important; }

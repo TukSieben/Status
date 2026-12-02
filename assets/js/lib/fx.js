@@ -55,6 +55,6 @@ async function marquee() {
   hero.after(wrap);
 }
 
-const start = () => { reveal(); marquee(); };
+const start = () => { if (document.documentElement.classList.contains("t5")) return; reveal(); marquee(); };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
 else start();

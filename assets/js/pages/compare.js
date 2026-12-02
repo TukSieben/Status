@@ -1,5 +1,5 @@
 // Compare the earned Twitch badges of two accounts. Names only live in the URL (?a=&b=), nothing is stored.
-import "../lib/background.js?v=31";
+import "../lib/background.js?v=32";
 import { $, el, badgeImg, badgeHref, extractUuid, img, loadBadges, gql, normalizeLogin, splitBadges, formatDate } from "../lib/utils.js";
 import { paintLiveIndicators, fetchChannel } from "../lib/twitch.js";
 

@@ -1,7 +1,7 @@
 // Updates: every Twitch global badge as a timeline, newest first, loading more as you scroll.
 // Sources: data/changelog.json (exact times since tracking started) and data/badges.json for everything older
 // (campaign start date, else the year, else "date unknown" at the very end).
-import "../lib/background.js?v=31";
+import "../lib/background.js?v=32";
 import { $, el, badgeHref, onImgError, compactNumber, formatDate } from "../lib/utils.js";
 import { paintLiveIndicators, fetchChannel } from "../lib/twitch.js";
 

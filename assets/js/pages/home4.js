@@ -1,5 +1,5 @@
 // Home v4 (preview): badge orbit hero, next-drop countdown, bento grid, 30-day timeline.
-import "../lib/background.js?v=31";
+import "../lib/background.js?v=32";
 import { $, el, badgeHref, statusOf, formatDate, normalizeLogin, compactNumber } from "../lib/utils.js";
 import { paintLiveIndicators, fetchChannel } from "../lib/twitch.js";
 

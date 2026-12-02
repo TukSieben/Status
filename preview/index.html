@@ -1,78 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="t5">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>BadgeStatus — Preview</title>
+  <title>BadgeStatus — Twitch badges, emotes and updates</title>
   <link rel="icon" type="image/png" href="/assets/img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/pages/t5.css?v=1">
+  <script>try { localStorage.setItem("bs-design", "t5"); } catch {}</script>
+  <link rel="stylesheet" href="/assets/css/base.css?v=35">
+  <link rel="stylesheet" href="/assets/css/pages/home5.css?v=1">
 </head>
-<body class="t5">
-  <header class="t5-top">
-    <div class="t5-wrap t5-top-in">
-      <a class="t5-brand" href="/"><img src="/assets/img/logo.png" alt="" width="20" height="20">BadgeStatus</a>
-      <nav class="t5-nav" aria-label="Primary">
-        <a href="/" class="is-on">Badges</a>
-        <a href="/archive/">Archive</a>
-        <a href="/updates/">Updates</a>
-        <a href="/emotes/">Emotes</a>
-        <a href="/showcase/">Showcase</a>
-        <a href="/compare/">Compare</a>
-      </nav>
-      <a class="t5-live" id="t5Live" href="https://www.twitch.tv/badgestatus" target="_blank" rel="noopener noreferrer"><i></i><span>Stream</span></a>
-    </div>
-  </header>
-
-  <main class="t5-wrap">
-    <section class="t5-intro">
+<body>
+  <header data-t5 class="t5-slot"></header>
+  <main class="t5-wrap h5">
+    <section class="h5-intro">
       <div>
-        <h1>Twitch global badges</h1>
-        <p class="t5-sub" id="t5Summary">Loading…</p>
+        <h1>BadgeStatus</h1>
+        <p class="h5-sub">Every Twitch global badge and emote — what's live, what's next, and what you're missing.</p>
+        <p class="h5-nums" id="h5Nums"></p>
       </div>
-      <form class="t5-check" id="t5Form" autocomplete="off">
-        <input id="t5Name" type="text" placeholder="Your Twitch name" spellcheck="false" aria-label="Twitch username">
+      <form class="h5-check" id="h5Form" autocomplete="off">
+        <input id="h5Name" type="text" placeholder="Your Twitch name" spellcheck="false" aria-label="Twitch username">
         <button type="submit">Check what I'm missing</button>
       </form>
     </section>
 
-    <section class="t5-bar" aria-label="Filters">
-      <div class="t5-tabs" id="t5Tabs" role="tablist">
-        <button type="button" class="is-on" data-v="all">All</button>
-        <button type="button" data-v="free">Free</button>
-        <button type="button" data-v="paid">Paid</button>
-      </div>
-      <input class="t5-search" id="t5Search" type="search" placeholder="Search badge or game" spellcheck="false" aria-label="Search">
+    <section>
+      <div class="t5-sec-head"><h2>Badges<span id="h5BadgeCount"></span></h2><a href="/badges/">All badges →</a></div>
+      <div class="h5-tabs" id="h5Tabs"><button type="button" class="is-on" data-v="all">All</button><button type="button" data-v="free">Free</button><button type="button" data-v="paid">Paid</button></div>
+      <table class="h5-table">
+        <thead><tr><th>Badge</th><th class="c-game">Game</th><th>Type</th><th class="c-how">How</th><th>Time</th><th class="c-own">Owners</th></tr></thead>
+        <tbody id="h5Body"></tbody>
+      </table>
+      <button type="button" class="h5-more" id="h5More" hidden></button>
     </section>
 
-    <div class="t5-table-wrap">
-      <table class="t5-table" id="t5Table">
-        <thead>
-          <tr>
-            <th data-sort="title" class="c-badge">Badge</th>
-            <th data-sort="game" class="c-game">Game</th>
-            <th data-sort="cost" class="c-type">Type</th>
-            <th data-sort="how" class="c-how">How</th>
-            <th data-sort="time" class="c-time is-sorted">Time</th>
-            <th data-sort="owners" class="c-own">Owners</th>
-          </tr>
-        </thead>
-        <tbody id="t5Body"></tbody>
-      </table>
+    <div class="h5-cols">
+      <section>
+        <div class="t5-sec-head"><h2>Latest updates</h2><a href="/updates/">Full timeline →</a></div>
+        <table class="h5-table h5-up"><tbody id="h5Updates"></tbody></table>
+      </section>
+      <section>
+        <div class="t5-sec-head"><h2>Stream</h2><a href="https://www.twitch.tv/badgestatus" target="_blank" rel="noopener noreferrer">twitch.tv/badgestatus →</a></div>
+        <div class="h5-stream" id="h5Stream"></div>
+      </section>
     </div>
-    <p class="t5-empty" id="t5Empty" hidden>No badge matches.</p>
-  </main>
 
-  <footer class="t5-foot">
-    <div class="t5-wrap t5-foot-in">
-      <span>badgestatus.net · fan project, not affiliated with Twitch</span>
-      <span><a href="https://www.twitch.tv/badgestatus" target="_blank" rel="noopener noreferrer">Twitch</a> · <a href="https://discord.com/invite/YWjK79aR9g" target="_blank" rel="noopener noreferrer">Discord</a> · <a href="https://x.com/badgestatus_" target="_blank" rel="noopener noreferrer">X</a></span>
-      <span id="t5Synced"></span>
-    </div>
-  </footer>
-  <script type="module" src="/assets/js/pages/t5.js?v=1"></script>
+    <section>
+      <div class="t5-sec-head"><h2>Emotes<span id="h5EmoteCount"></span></h2><a href="/emotes/">All emotes →</a></div>
+      <div class="h5-emotes" id="h5Emotes"></div>
+    </section>
+
+    <section>
+      <div class="t5-sec-head"><h2>Tools</h2></div>
+      <div class="h5-tools">
+        <a href="/showcase/"><b>Showcase</b><span>Turn your badges into a picture to share</span><i>→</i></a>
+        <a href="/compare/"><b>Compare</b><span>Two Twitch accounts, side by side</span><i>→</i></a>
+        <a href="/archive/"><b>Archive</b><span>Every badge that's gone, with dates</span><i>→</i></a>
+        <a href="/updates/"><b>Updates</b><span>What Twitch added, changed or removed</span><i>→</i></a>
+      </div>
+    </section>
+  </main>
+  <footer data-t5><span id="footerSync"></span></footer>
+  <script type="module" src="/assets/js/pages/home5.js?v=1"></script>
 </body>
 </html>

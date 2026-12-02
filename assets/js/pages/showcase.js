@@ -1,6 +1,6 @@
 // Badge showcase: a Twitch name → one picture of all earned badges (rarest first) to download and share.
 // The name only lives in the URL (?user=), nothing is stored.
-import "../lib/background.js?v=31";
+import "../lib/background.js?v=32";
 import { $, el, extractUuid, img, loadBadges, gql, normalizeLogin, formatDate } from "../lib/utils.js";
 import { paintLiveIndicators, fetchChannel } from "../lib/twitch.js";
 

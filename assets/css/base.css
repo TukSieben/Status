@@ -1,5 +1,7 @@
 @import url("/assets/css/components/nav.css?v=1");
 @import url("/assets/css/components/theme.css?v=1");
+@import url("/assets/css/components/t5-ui.css?v=1");
+@import url("/assets/css/components/t5-theme.css?v=1");
 /* BadgeStatus — base: matte dark design tokens, reset, navigation, layout, shared UI */
 
 :root {
