@@ -8,7 +8,8 @@
    "animated": true,
    "order": 0,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2026-11-26T02:39:43.243Z"
   },
   {
    "id": "emotesv2_46d3c66a10be4c12b007933fbee554c9",
@@ -16,7 +17,8 @@
    "animated": true,
    "order": 1,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2026-11-25T18:58:45.268Z"
   },
   {
    "id": "emotesv2_186c139761c74c3a8e42cae76486e149",
@@ -24,7 +26,8 @@
    "animated": true,
    "order": 2,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2026-11-25T18:27:57.130Z"
   },
   {
    "id": "emotesv2_29eb26cf7c154bb9ab6ae0a65e0121f0",
@@ -32,7 +35,8 @@
    "animated": true,
    "order": 3,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2026-11-20T23:13:34.206Z"
   },
   {
    "id": "emotesv2_a3ae70fe6d3048928c6fea2ce4f72e31",
@@ -40,7 +44,8 @@
    "animated": true,
    "order": 4,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2026-11-20T23:08:25.773Z"
   },
   {
    "id": "emotesv2_3205787cb443439cbeb4dd83740f47c7",
@@ -48,7 +53,8 @@
    "animated": true,
    "order": 5,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2026-11-09T17:02:52.120Z"
   },
   {
    "id": "emotesv2_78e97af8c91b4564b67dfb44bd4fe2cb",
@@ -56,7 +62,8 @@
    "animated": true,
    "order": 6,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2026-11-03T19:26:16.526Z"
   },
   {
    "id": "emotesv2_42bfaeaef5524da18a103fb556ead0f9",
@@ -64,7 +71,8 @@
    "animated": true,
    "order": 7,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2026-11-03T19:26:16.526Z"
   },
   {
    "id": "emotesv2_84b6968623de43d780e56bdf9b6363bf",
@@ -72,7 +80,8 @@
    "animated": false,
    "order": 8,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2026-10-13T23:14:45.907Z"
   },
   {
    "id": "emotesv2_bea88a2caa044e409c1b32ee0850b825",
@@ -80,7 +89,8 @@
    "animated": true,
    "order": 9,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2026-10-28T16:33:38.632Z"
   },
   {
    "id": "emotesv2_e455cf70a96e44db9da533b89d40f062",
@@ -88,7 +98,8 @@
    "animated": false,
    "order": 10,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2026-10-28T16:33:38.632Z"
   },
   {
    "id": "emotesv2_688a35afcf564c7597940322074c73dd",
@@ -96,7 +107,8 @@
    "animated": false,
    "order": 11,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2026-10-28T16:33:38.632Z"
   },
   {
    "id": "emotesv2_cb4c93c8bef44ae6888cf239f98754b7",
@@ -104,7 +116,8 @@
    "animated": true,
    "order": 12,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2026-10-28T16:33:38.632Z"
   },
   {
    "id": "emotesv2_91417441b2f24a5299ed7b2a1ce8e7b9",
@@ -112,7 +125,8 @@
    "animated": true,
    "order": 13,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2026-07-08T17:42:31.502Z"
   },
   {
    "id": "emotesv2_de2cc5fc92c645a29d0a4f40a9e7cde5",
@@ -120,7 +134,8 @@
    "animated": false,
    "order": 14,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2026-01-08T16:00:01.650Z"
   },
   {
    "id": "emotesv2_ba5ae4be5c724ca59d649fa713ff0730",
@@ -128,7 +143,8 @@
    "animated": true,
    "order": 15,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2025-11-19T20:02:32.243Z"
   },
   {
    "id": "emotesv2_cb0cec2c9975497fa093be1c3276dd92",
@@ -136,7 +152,8 @@
    "animated": false,
    "order": 16,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2025-06-09T17:39:48.284Z"
   },
   {
    "id": "emotesv2_fc2f39b6a62c4d7e832993eab17547d2",
@@ -144,7 +161,8 @@
    "animated": false,
    "order": 17,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2025-04-17T16:09:20.904Z"
   },
   {
    "id": "emotesv2_a7ab2c184e334d4a9784e6e5d51947f7",
@@ -152,7 +170,8 @@
    "animated": true,
    "order": 18,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2025-03-07T17:54:25.009Z"
   },
   {
    "id": "emotesv2_587405136a8147148c77df74baaa1bf4",
@@ -160,7 +179,8 @@
    "animated": true,
    "order": 19,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2024-12-20T17:02:20.247Z"
   },
   {
    "id": "emotesv2_4e1c5651219a462894aefa8b6720efc5",
@@ -168,7 +188,8 @@
    "animated": false,
    "order": 20,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2024-11-08T18:11:19.247Z"
   },
   {
    "id": "emotesv2_4b51b45f35df4dd8ad45a611c9a9ec35",
@@ -176,7 +197,8 @@
    "animated": false,
    "order": 21,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2024-11-08T18:11:23.012Z"
   },
   {
    "id": "emotesv2_a829c76ca15f49a2bf71e1270f83fe83",
@@ -184,7 +206,8 @@
    "animated": false,
    "order": 22,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2024-11-08T18:11:25.623Z"
   },
   {
    "id": "emotesv2_db169cf5364e4634b529eef8b0616d94",
@@ -192,7 +215,8 @@
    "animated": false,
    "order": 23,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2024-11-08T18:11:28.211Z"
   },
   {
    "id": "emotesv2_50b3304bc0884c6792f13615db072a5c",
@@ -200,7 +224,8 @@
    "animated": false,
    "order": 24,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2024-11-08T18:11:31.265Z"
   },
   {
    "id": "emotesv2_d351c5d5e9084402b30bc39eaa3d92ae",
@@ -208,7 +233,8 @@
    "animated": false,
    "order": 25,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2024-11-08T18:11:33.966Z"
   },
   {
    "id": "emotesv2_f2fd474fbe964964b2570671575b39ea",
@@ -216,7 +242,8 @@
    "animated": false,
    "order": 26,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2024-10-10T15:31:27.522Z"
   },
   {
    "id": "emotesv2_db3cd788399347a8b2ebfb8a85f5badb",
@@ -224,7 +251,8 @@
    "animated": false,
    "order": 27,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2024-09-30T23:57:22.834Z"
   },
   {
    "id": "emotesv2_973cf33af6e14a92b7c5b970a9d55afd",
@@ -232,7 +260,8 @@
    "animated": false,
    "order": 28,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2024-09-20T16:33:38.642Z"
   },
   {
    "id": "emotesv2_5fa0f9da251941988f31b6d7632c021c",
@@ -240,7 +269,8 @@
    "animated": false,
    "order": 29,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2024-09-20T16:28:38.044Z"
   },
   {
    "id": "emotesv2_bfb533e2253044f3a77d0032b2354c0b",
@@ -248,7 +278,8 @@
    "animated": true,
    "order": 30,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2024-08-29T18:52:43.198Z"
   },
   {
    "id": "emotesv2_9eade28238d64e83b0219a9025d4692d",
@@ -256,7 +287,8 @@
    "animated": false,
    "order": 31,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2024-07-13T17:06:45.874Z"
   },
   {
    "id": "emotesv2_e41e4d6808224f25ae1fb625aa26de63",
@@ -2368,7 +2400,8 @@
    "animated": false,
    "order": 295,
    "firstSeen": "2026-12-02T04:46:45Z",
-   "seed": true
+   "seed": true,
+   "addedAt": "2025-11-15T18:01:14.714Z"
   },
   {
    "id": "22",
@@ -2523,6 +2556,1332 @@
    "seed": true
   }
  ],
- "removed": [],
- "events": []
+ "removed": [
+  {
+   "id": "emotesv2_06c7261b3e054eb69a3ad2b629d233af",
+   "name": "LangBuddha",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-09-08T07:01:21.600Z",
+   "seed": true,
+   "addedAt": "2026-09-08T07:01:21.600Z",
+   "removedAt": "2026-09-16T07:02:39.821Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_2860539e1c67458a9037cff847fcc2ef",
+   "name": "TrooperSoze",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-09-08T07:01:21.600Z",
+   "seed": true,
+   "addedAt": "2026-09-08T07:01:21.600Z",
+   "removedAt": "2026-09-16T07:02:39.821Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_f3607c515be64f7c876919a62d5e3326",
+   "name": "EarnedIt",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2026-09-08T07:01:21.600Z",
+   "seed": true,
+   "addedAt": "2026-09-08T07:01:21.600Z",
+   "removedAt": "2026-09-16T07:01:39.608Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_24af7cfb832b4e8791f1fe7ffffad081",
+   "name": "SpideyThwip",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-25T02:01:01.246Z",
+   "seed": true,
+   "addedAt": "2026-07-25T02:01:01.246Z",
+   "removedAt": "2026-08-24T15:39:10.276Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_b1cf540b59614b7da75cad7b123c5b25",
+   "name": "StreamerU2026",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-15T13:02:34.835Z",
+   "seed": true,
+   "addedAt": "2026-07-15T13:02:34.835Z",
+   "removedAt": "2026-08-17T20:01:58.131Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_26fb346b66094d638c9099b08f7ce65b",
+   "name": "VeladaFernanfloo",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T22:03:18.579Z",
+   "seed": true,
+   "addedAt": "2026-07-23T22:03:18.579Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_288d2e3f73de4d79bcb026c9a0e7608b",
+   "name": "VeladaIllojuan",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T22:04:38.742Z",
+   "seed": true,
+   "addedAt": "2026-07-23T22:04:38.742Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_353cf267f3d742fc8b4b0b7972f4fae5",
+   "name": "VeladaGero",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T22:03:18.579Z",
+   "seed": true,
+   "addedAt": "2026-07-23T22:03:18.579Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_3d72dab95d464af39a632a12ca3228e2",
+   "name": "VeladaPlex",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T22:08:54.266Z",
+   "seed": true,
+   "addedAt": "2026-07-23T22:08:54.266Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_459fb201a322489b824cf01236f1004d",
+   "name": "VeladaKiddkeo",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T22:07:42.268Z",
+   "seed": true,
+   "addedAt": "2026-07-23T22:07:42.268Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_50df168b39234d979862f3ce411ff574",
+   "name": "VeladaRivers",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T22:08:54.266Z",
+   "seed": true,
+   "addedAt": "2026-07-23T22:08:54.266Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_56cb698f434041f0a9ae40a32bf06fdc",
+   "name": "VeladaMarta",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T22:08:54.266Z",
+   "seed": true,
+   "addedAt": "2026-07-23T22:08:54.266Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_793cba27fbc344ee829f04c9ea0f0c73",
+   "name": "VeladaAngie",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T21:57:00.992Z",
+   "seed": true,
+   "addedAt": "2026-07-23T21:57:00.992Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_7f6a48b2bb10413181efb3798c888ac3",
+   "name": "VeladaAlondrissa",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T21:57:00.992Z",
+   "seed": true,
+   "addedAt": "2026-07-23T21:57:00.992Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_93185e0649b44e0680b240c7774180ab",
+   "name": "VeladaRoro",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T22:08:54.266Z",
+   "seed": true,
+   "addedAt": "2026-07-23T22:08:54.266Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_93fa44d596bd4a0cbfa874556f76e9d9",
+   "name": "VeladaNatalia",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T22:08:54.266Z",
+   "seed": true,
+   "addedAt": "2026-07-23T22:08:54.266Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_a183c61ba02a40ffb59c711021ab7743",
+   "name": "VeladaLitkillah",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T22:08:54.266Z",
+   "seed": true,
+   "addedAt": "2026-07-23T22:08:54.266Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_ad0c62eeb1b847d58703bb16f5a3e236",
+   "name": "VeladaEdu",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T22:02:14.798Z",
+   "seed": true,
+   "addedAt": "2026-07-23T22:02:14.798Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_b46052d6eda941f08a1b3c2e6274f61d",
+   "name": "VeladaGrefg",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T22:03:18.579Z",
+   "seed": true,
+   "addedAt": "2026-07-23T22:03:18.579Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_bcdd147b934e4ce587171ac2e8ac28aa",
+   "name": "VeladaClersss",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T21:59:10.481Z",
+   "seed": true,
+   "addedAt": "2026-07-23T21:59:10.481Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_bf8ff2dca27b441a90443bf305e0d5e1",
+   "name": "VeladaFabiana",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T22:03:18.579Z",
+   "seed": true,
+   "addedAt": "2026-07-23T22:03:18.579Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_e41a1a95f0024de68cb81ceda66b6db7",
+   "name": "VeladaGaston",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T22:03:18.579Z",
+   "seed": true,
+   "addedAt": "2026-07-23T22:03:18.579Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_e7c3b3e09a8a45a79c55d736017c6754",
+   "name": "VeladaLaparce",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T22:07:42.268Z",
+   "seed": true,
+   "addedAt": "2026-07-23T22:07:42.268Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_e98d60be679a4678b0d70158716e2cf2",
+   "name": "VeladaTatiana",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T22:10:14.878Z",
+   "seed": true,
+   "addedAt": "2026-07-23T22:10:14.878Z",
+   "removedAt": "2026-07-29T20:16:11.431Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_7dd9d655dc9c4bc9b3ddbc6c518edd46",
+   "name": "VeladaViruzz",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-07-23T22:10:14.878Z",
+   "seed": true,
+   "addedAt": "2026-07-23T22:10:14.878Z",
+   "removedAt": "2026-07-29T20:14:10.807Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_09a0aeda7a6b4722b97429ddb591e028",
+   "name": "VhagarChamp",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2026-06-10T16:10:45.846Z",
+   "seed": true,
+   "addedAt": "2026-06-10T16:10:45.846Z",
+   "removedAt": "2026-07-13T16:47:14.912Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_fb917d6006634582a55e51d842ff0c7d",
+   "name": "FNMongraal",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-06-26T15:03:38.937Z",
+   "seed": true,
+   "addedAt": "2026-06-26T15:03:38.937Z",
+   "removedAt": "2026-06-29T16:49:19.781Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_3db6b02aabee45c69aefe85337569035",
+   "name": "NowField",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2026-01-21T08:59:54.001Z",
+   "seed": true,
+   "addedAt": "2026-01-21T08:59:54.001Z",
+   "removedAt": "2026-04-21T10:05:59.748Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_764745bbad634590a939bf69f1575922",
+   "name": "RedNoseDay26",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-03-05T16:12:17.581Z",
+   "seed": true,
+   "addedAt": "2026-03-05T16:12:17.581Z",
+   "removedAt": "2026-04-01T12:30:45.935Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_3ffb1454600e4a33bd99a8b6894e6737",
+   "name": "WoWMidnight",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-18T16:01:09.299Z",
+   "seed": true,
+   "addedAt": "2026-01-18T16:01:09.299Z",
+   "removedAt": "2026-03-23T20:51:33.894Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_dc3b3821baad41b8a0d9f79237c114bb",
+   "name": "RobloxCheer",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2026-02-05T08:59:43.135Z",
+   "seed": true,
+   "addedAt": "2026-02-05T08:59:43.135Z",
+   "removedAt": "2026-03-02T17:32:31.289Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_a5df0e09382c4fc592daf99559a54335",
+   "name": "Fit2Win",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2026-02-07T22:59:53.074Z",
+   "seed": true,
+   "addedAt": "2026-02-07T22:59:53.074Z",
+   "removedAt": "2026-02-09T08:57:58.954Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_b1c5f2a287454bbf9e8889090d6400a8",
+   "name": "Chimera7",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-11-21T18:09:30.050Z",
+   "seed": true,
+   "addedAt": "2025-11-21T18:09:30.050Z",
+   "removedAt": "2026-02-04T18:34:44.720Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_8e13364cf4054fd2a36b550d38ef578b",
+   "name": "DeafeSports",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2025-11-26T15:00:31.908Z",
+   "seed": true,
+   "addedAt": "2025-11-26T15:00:31.908Z",
+   "removedAt": "2026-02-02T16:28:25.469Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_5148800ae75540ad9db9430bbda206a4",
+   "name": "NowField",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2026-01-21T08:00:17.732Z",
+   "seed": true,
+   "addedAt": "2026-01-21T08:00:17.732Z",
+   "removedAt": "2026-01-21T08:59:54.001Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_30050f4353aa4322b25b6b044703e5d1",
+   "name": "PogBones",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T22:57:46.347Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T22:57:46.347Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_4acac638cffb4db49f376059f7077dae",
+   "name": "CaitlynS",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T22:57:46.347Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T22:57:46.347Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_4c39207000564711868f3196cc0a8748",
+   "name": "PoroSad",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T22:57:46.347Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T22:57:46.347Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_7c5d25facc384c47963d25a5057a0b40",
+   "name": "KEKHeim",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T22:57:46.347Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T22:57:46.347Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_ed53f0877c984ddcadfa500347b1fd0c",
+   "name": "AndalusianCrush",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2024-09-23T16:02:15.671Z",
+   "seed": true,
+   "addedAt": "2024-09-23T16:02:15.671Z",
+   "removedAt": "2026-01-07T22:50:23.458Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_0ebc590ba68447269831af61d8bc9e0d",
+   "name": "RyuChamp",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:29:06.105Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:29:06.105Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_535e40afa0b34a9481997627b1b47d96",
+   "name": "HungryPaimon",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:29:06.105Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:29:06.105Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_89f3f0761c7b4f708061e9e4be3b7d17",
+   "name": "FamilyMan",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:29:06.105Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:29:06.105Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_d9567e500d78441793bee538dcabc1da",
+   "name": "DarkKnight",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:29:06.105Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:29:06.105Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_0be25a1663bd472495b91e0302cec166",
+   "name": "MechaRobot",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:28:39.648Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:28:39.648Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_1fda4a1b40094c93af334f8b60868a7c",
+   "name": "WhySoSerious",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:28:39.648Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:28:39.648Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_2734f1a85677416a9d8f846a2d1b4721",
+   "name": "FallCry",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:28:39.648Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:28:39.648Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_7f9b025d534544afaf679e13fbd47b88",
+   "name": "FallHalp",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:28:39.648Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:28:39.648Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_8b0ac3eee4274a75868e3d0686d7b6f7",
+   "name": "HarleyWink",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:28:39.648Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:28:39.648Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_dee4ecfb7f0940bead9765da02c57ca9",
+   "name": "FallWinning",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:28:39.648Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:28:39.648Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_e02650251d204198923de93a0c62f5f5",
+   "name": "PotFriend",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:28:39.648Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:28:39.648Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_291135bb36d24d33bf53860128b5095c",
+   "name": "Getcamped",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:28:13.331Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:28:13.331Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_665235901db747b1bd395a5f1c0ab8a9",
+   "name": "Lechonk",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:28:13.331Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:28:13.331Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_0cb91e8a01c741fe9d4a0607f70395db",
+   "name": "FlawlessVictory",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:27:41.661Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:27:41.661Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_1f524be9838146e3bc9e529c17f797d3",
+   "name": "NiceTry",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:27:41.661Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:27:41.661Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_a25ad7124e584c949e2f63917e3d747a",
+   "name": "PikaRamen",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:27:41.661Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:27:41.661Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_adfadf0ae06a4258adc865761746b227",
+   "name": "LionOfYara",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:27:41.661Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:27:41.661Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_db3385fb0ea54913bf58fa5554edfdf2",
+   "name": "ForSigmar",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:27:41.661Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:27:41.661Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_0815281d279e4fa5a63da5ad847c0de7",
+   "name": "StreamerU",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-05-23T18:03:58.688Z",
+   "seed": true,
+   "addedAt": "2025-05-23T18:03:58.688Z",
+   "removedAt": "2026-01-07T20:26:38.373Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_0e0a3592d8334ef5a1cfcae6f3e76acb",
+   "name": "ChewyYAY",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2026-01-07T20:26:38.373Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2026-01-07T20:26:38.373Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_533b8c4a9f6e4bfbb528ad39974e3481",
+   "name": "KingWorldCup",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2024-05-29T18:13:12.065Z",
+   "seed": true,
+   "addedAt": "2024-05-29T18:13:12.065Z",
+   "removedAt": "2026-01-07T20:26:38.373Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_8e1771f1d00840d0b0e681a4b30b60e5",
+   "name": "McDZombieHamburglar",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-04-01T15:10:35.328Z",
+   "seed": true,
+   "addedAt": "2025-04-01T15:10:35.328Z",
+   "removedAt": "2026-01-07T20:26:38.373Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_bd02ce011d11477cba6b2753e19fbd55",
+   "name": "ZLANsup",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-04-18T15:40:41.108Z",
+   "seed": true,
+   "addedAt": "2025-04-18T15:40:41.108Z",
+   "removedAt": "2026-01-07T20:26:38.373Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_cff32f43571543828847738e27acf4ef",
+   "name": "PopGhost",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2024-06-07T16:04:03.536Z",
+   "seed": true,
+   "addedAt": "2024-06-07T16:04:03.536Z",
+   "removedAt": "2026-01-07T20:26:38.373Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_f9feac06649548448b3127dd9bd7710e",
+   "name": "BangbooBounce",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2024-06-27T20:45:42.682Z",
+   "seed": true,
+   "addedAt": "2024-06-27T20:45:42.682Z",
+   "removedAt": "2026-01-07T20:26:38.373Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_37e6845ef2f14499904b9ef99e7039be",
+   "name": "NRWylder",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-05-30T07:35:55.112Z",
+   "seed": true,
+   "addedAt": "2025-05-30T07:35:55.112Z",
+   "removedAt": "2026-01-07T20:26:06.670Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_d1f3a59775454943b4e2c6a6db8892a2",
+   "name": "DarthJarJar",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-05-28T12:25:05.711Z",
+   "seed": true,
+   "addedAt": "2025-05-28T12:25:05.711Z",
+   "removedAt": "2026-01-07T20:26:06.670Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_1b870724ff634b599d4a4643195ca98c",
+   "name": "MegaphoneZ",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-09-04T14:03:41.427Z",
+   "seed": true,
+   "addedAt": "2025-09-04T14:03:41.427Z",
+   "removedAt": "2026-01-07T20:25:45.349Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_0d5dbcb1507c4234a0dcfa310faeee6c",
+   "name": "FC26GOOOAL",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2025-09-15T16:14:33.613Z",
+   "seed": true,
+   "addedAt": "2025-09-15T16:14:33.613Z",
+   "removedAt": "2026-01-07T16:50:23.399Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_d90b16b6a30443d08f745edc4b3646e7",
+   "name": "Mafiathon3",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-09-01T15:06:38.609Z",
+   "seed": true,
+   "addedAt": "2025-09-01T15:06:38.609Z",
+   "removedAt": "2026-01-05T17:47:46.705Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_54c53ae67ad746d2bc866b6fc779183c",
+   "name": "IronmouseLuv",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-11-17T08:00:50.228Z",
+   "seed": true,
+   "addedAt": "2025-11-17T08:00:50.228Z",
+   "removedAt": "2026-01-05T17:05:07.189Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_33a4d3059d66411cbc0a7d4d5635ec74",
+   "name": "BaguetteBreak",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2025-12-11T18:30:19.827Z",
+   "seed": true,
+   "addedAt": "2025-12-11T18:30:19.827Z",
+   "removedAt": "2025-12-15T22:58:49.575Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_4abd6e1d94a34899818e683a1853b95d",
+   "name": "ParisHype",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2025-12-11T18:30:19.827Z",
+   "seed": true,
+   "addedAt": "2025-12-11T18:30:19.827Z",
+   "removedAt": "2025-12-15T22:58:49.575Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_7de6575583e44682af236d819e106b86",
+   "name": "KappaReplacer",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-11-14T18:16:50.852Z",
+   "seed": true,
+   "addedAt": "2025-11-14T18:16:50.852Z",
+   "removedAt": "2025-12-15T17:01:10.115Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_b38f7e758a0f4b7f96fe2c0754c8a814",
+   "name": "TSAClappa",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2025-12-06T17:17:44.940Z",
+   "seed": true,
+   "addedAt": "2025-12-06T17:17:44.940Z",
+   "removedAt": "2025-12-08T07:02:31.759Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_53491a9cf73749ab99c46776fa084d7a",
+   "name": "GotWicked",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2025-11-17T08:02:00.731Z",
+   "seed": true,
+   "addedAt": "2025-11-17T08:02:00.731Z",
+   "removedAt": "2025-12-03T15:57:05.690Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_5d0771d7a54d442fbc49c3965fe33c90",
+   "name": "GotGood",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2025-11-17T08:02:08.196Z",
+   "seed": true,
+   "addedAt": "2025-11-17T08:02:08.196Z",
+   "removedAt": "2025-12-03T15:57:05.690Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_9bfe7d5290f4493bab89d3b65fda59bf",
+   "name": "SnakeInBox",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2025-08-21T00:02:57.540Z",
+   "seed": true,
+   "addedAt": "2025-08-21T00:02:57.540Z",
+   "removedAt": "2025-11-20T01:03:21.641Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_312a6e75e0884b348d5f55cbcb62adb4",
+   "name": "FaZe",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-10-01T19:17:55.890Z",
+   "seed": true,
+   "addedAt": "2025-10-01T19:17:55.890Z",
+   "removedAt": "2025-11-04T17:09:22.484Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_e1ca071275e84878a5814e677aa9ec66",
+   "name": "BF6Hype",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-10-10T15:54:27.719Z",
+   "seed": true,
+   "addedAt": "2025-10-10T15:54:27.719Z",
+   "removedAt": "2025-10-27T18:03:09.548Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_290c2cc5d9d047e9999daba6321fb374",
+   "name": "KaiMillion",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-09-28T05:24:47.118Z",
+   "seed": true,
+   "addedAt": "2025-09-28T05:24:47.118Z",
+   "removedAt": "2025-10-01T17:07:38.568Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_4a709e77c64a4856b6e104d31b9b0d32",
+   "name": "MechaCharge",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2025-07-02T08:34:22.335Z",
+   "seed": true,
+   "addedAt": "2025-07-02T08:34:22.335Z",
+   "removedAt": "2025-09-30T09:20:53.088Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_5b532b5935db4387bb0b018c40bc00c2",
+   "name": "Fast52",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-09-26T11:37:44.359Z",
+   "seed": true,
+   "addedAt": "2025-09-26T11:37:44.359Z",
+   "removedAt": "2025-09-29T11:40:45.867Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_68f7bf63920141f1876ea658b16b93b5",
+   "name": "DPFortnite",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-09-26T23:36:19.321Z",
+   "seed": true,
+   "addedAt": "2025-09-26T23:36:19.321Z",
+   "removedAt": "2025-09-29T11:40:29.855Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_b6f559e4515f4813b0aa01236061ac30",
+   "name": "CasitaPR",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-09-21T01:22:28.027Z",
+   "seed": true,
+   "addedAt": "2025-09-21T01:22:28.027Z",
+   "removedAt": "2025-09-22T12:11:31.226Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_02d2524c3f5e47c6a0266e645740cb6a",
+   "name": "SpaceShake",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2025-09-04T13:59:52.383Z",
+   "seed": true,
+   "addedAt": "2025-09-04T13:59:52.383Z",
+   "removedAt": "2025-09-09T10:34:46.727Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_4bedc043ba724298871173f3052f0e21",
+   "name": "EWCcrush",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2025-06-16T18:57:38.662Z",
+   "seed": true,
+   "addedAt": "2025-06-16T18:57:38.662Z",
+   "removedAt": "2025-09-01T09:40:02.695Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_1f69252c2562422bb4601110e927e0e3",
+   "name": "PsyCatNod",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2025-08-15T00:14:55.362Z",
+   "seed": true,
+   "addedAt": "2025-08-15T00:14:55.362Z",
+   "removedAt": "2025-08-29T16:11:01.356Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_af733ade48134f0ba333dfc780a2844c",
+   "name": "BossCleared",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2025-08-01T11:45:03.309Z",
+   "seed": true,
+   "addedAt": "2025-08-01T11:45:03.309Z",
+   "removedAt": "2025-08-29T15:24:04.856Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_37ad50015ca34bf79c440808fd9657e0",
+   "name": "VeladaAbby",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-07-24T15:40:38.822Z",
+   "seed": true,
+   "addedAt": "2025-07-24T15:40:38.822Z",
+   "removedAt": "2025-07-28T09:57:45.725Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_8d4b53fd5f2f4b9bb327542509ae4abb",
+   "name": "VeladaAlana",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-07-24T15:40:38.822Z",
+   "seed": true,
+   "addedAt": "2025-07-24T15:40:38.822Z",
+   "removedAt": "2025-07-28T09:57:45.725Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_05b93be780e94a029f1db507a39a7240",
+   "name": "VeladaAndoni",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-07-24T15:40:55.260Z",
+   "seed": true,
+   "addedAt": "2025-07-24T15:40:55.260Z",
+   "removedAt": "2025-07-28T09:57:35.090Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_1fd771348feb4f69b76d7338a1a10706",
+   "name": "VeladaRoro",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-07-24T15:45:39.391Z",
+   "seed": true,
+   "addedAt": "2025-07-24T15:45:39.391Z",
+   "removedAt": "2025-07-28T09:57:24.688Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_236e202c00244e3eb3ee7045c19e2907",
+   "name": "VeladaRivaldios",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-07-24T15:44:39.002Z",
+   "seed": true,
+   "addedAt": "2025-07-24T15:44:39.002Z",
+   "removedAt": "2025-07-28T09:57:24.688Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_276aa11f80da4d2989aa8ae99e37f961",
+   "name": "VeladaTomas",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-07-24T15:45:39.391Z",
+   "seed": true,
+   "addedAt": "2025-07-24T15:45:39.391Z",
+   "removedAt": "2025-07-28T09:57:24.688Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_2aec2b1d8bcf4e379baaf8ffbc9b2100",
+   "name": "VeladaPeereira",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-07-24T15:50:50.155Z",
+   "seed": true,
+   "addedAt": "2025-07-24T15:50:50.155Z",
+   "removedAt": "2025-07-28T09:57:24.688Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_9a3301a00b9a4536ba0b2a648599bb45",
+   "name": "VeladaViruzz",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-07-24T15:45:39.391Z",
+   "seed": true,
+   "addedAt": "2025-07-24T15:45:39.391Z",
+   "removedAt": "2025-07-28T09:57:24.688Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_b15b5f9a8fa24314a81af6a936f86f35",
+   "name": "VeladaGrefg",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-07-24T15:44:39.002Z",
+   "seed": true,
+   "addedAt": "2025-07-24T15:44:39.002Z",
+   "removedAt": "2025-07-28T09:57:24.688Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_b3304483992d425e81240178eb11241d",
+   "name": "VeladaPerxitaa",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-07-24T15:50:50.155Z",
+   "seed": true,
+   "addedAt": "2025-07-24T15:50:50.155Z",
+   "removedAt": "2025-07-28T09:57:24.688Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_be0dcce31fec447e806742c9ec0471a9",
+   "name": "VeladaArigeli",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-07-24T15:40:55.260Z",
+   "seed": true,
+   "addedAt": "2025-07-24T15:40:55.260Z",
+   "removedAt": "2025-07-28T09:57:24.688Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_c349619ceb5b4155a963e2ed0a454fb1",
+   "name": "VeladaGaspi",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-07-24T15:44:39.002Z",
+   "seed": true,
+   "addedAt": "2025-07-24T15:44:39.002Z",
+   "removedAt": "2025-07-28T09:57:24.688Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_ebe55cb4a4064c109aad7ff28465bf50",
+   "name": "VeladaCarlos",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-07-24T15:41:11.739Z",
+   "seed": true,
+   "addedAt": "2025-07-24T15:41:11.739Z",
+   "removedAt": "2025-07-28T09:57:24.688Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_f95c139732b9499cb3bebbbb590a288a",
+   "name": "VeladaWestcol",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-07-24T15:45:39.391Z",
+   "seed": true,
+   "addedAt": "2025-07-24T15:45:39.391Z",
+   "removedAt": "2025-07-28T09:57:24.688Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "1584743",
+   "name": "GunRun",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-07-24T23:12:14.881Z",
+   "seed": true,
+   "addedAt": null,
+   "removedAt": "2025-07-24T23:12:14.881Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_35143e47feb64878bf49d84c2f4d59c7",
+   "name": "VelocityRun",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-07-07T19:10:57.723Z",
+   "seed": true,
+   "addedAt": "2025-07-07T19:10:57.723Z",
+   "removedAt": "2025-07-15T20:20:25.882Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_300bb38420034c489c99c9d32d07f298",
+   "name": "FaZe",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-05-23T16:08:43.955Z",
+   "seed": true,
+   "addedAt": "2025-05-23T16:08:43.955Z",
+   "removedAt": "2025-06-01T11:00:00.214Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_5225d2d5cbf1407494a98adeb455f112",
+   "name": "PBMMixtape",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-05-29T16:01:20.102Z",
+   "seed": true,
+   "addedAt": "2025-05-29T16:01:20.102Z",
+   "removedAt": "2025-05-30T16:01:12.447Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_589565a59ed6486db82b38fe2f043b69",
+   "name": "Oops25",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-05-16T14:58:00.970Z",
+   "seed": true,
+   "addedAt": "2025-05-16T14:58:00.970Z",
+   "removedAt": "2025-05-19T15:01:05.356Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_2babf8f02c9e480dad8ced0e6e266d4a",
+   "name": "INZOIPsyCat",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2025-03-27T16:00:40.311Z",
+   "seed": true,
+   "addedAt": "2025-03-27T16:00:40.311Z",
+   "removedAt": "2025-04-11T19:23:26.951Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_3ac080e51cb94396a083a9855a357677",
+   "name": "BAFTAGames",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-04-08T16:46:42.348Z",
+   "seed": true,
+   "addedAt": "2025-04-08T16:46:42.348Z",
+   "removedAt": "2025-04-08T20:22:26.513Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_634d9f10a8bf4776ad46df1bb2c9a7ca",
+   "name": "ClixHuh",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-03-17T16:32:59.248Z",
+   "seed": true,
+   "addedAt": "2025-03-17T16:32:59.248Z",
+   "removedAt": "2025-04-07T17:07:07.086Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_e0a34fe8504e49c189454c681448897e",
+   "name": "ACShadows",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-03-20T16:06:51.176Z",
+   "seed": true,
+   "addedAt": "2025-03-20T16:06:51.176Z",
+   "removedAt": "2025-03-28T21:59:37.210Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_6e73db88c8a44efcba8fb77d9a4f8cd0",
+   "name": "SplitFictionJosef",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-03-05T18:56:12.419Z",
+   "seed": true,
+   "addedAt": "2025-03-05T18:56:12.419Z",
+   "removedAt": "2025-03-12T00:20:16.719Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_13afd2c89c094ec8b526530c522df998",
+   "name": "AndTime",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-02-27T01:02:59.041Z",
+   "seed": true,
+   "addedAt": "2025-02-27T01:02:59.041Z",
+   "removedAt": "2025-03-03T18:05:52.507Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_55928b5c957b4fff86934bafae150d9c",
+   "name": "MizFight",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2025-02-28T17:07:49.752Z",
+   "seed": true,
+   "addedAt": "2025-02-28T17:07:49.752Z",
+   "removedAt": "2025-03-03T18:05:52.507Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_607246977bfd4c53bc85d8b755c52cf7",
+   "name": "LoveSmash",
+   "animated": true,
+   "order": 10000,
+   "firstSeen": "2025-02-14T17:53:02.949Z",
+   "seed": true,
+   "addedAt": "2025-02-14T17:53:02.949Z",
+   "removedAt": "2025-02-28T17:07:49.752Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_63a6315078fb4d5d9649587e09fd92e3",
+   "name": "ShareTheVE",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-02-14T17:48:28.927Z",
+   "seed": true,
+   "addedAt": "2025-02-14T17:48:28.927Z",
+   "removedAt": "2025-02-28T17:07:49.752Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_724a8fce86c345488638b545e7caffda",
+   "name": "ShareTheHug",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-02-14T17:48:28.927Z",
+   "seed": true,
+   "addedAt": "2025-02-14T17:48:28.927Z",
+   "removedAt": "2025-02-28T17:07:49.752Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_dfb329d0b6c942fdb8ed837a49adea94",
+   "name": "ShareTheLO",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-02-14T17:48:28.927Z",
+   "seed": true,
+   "addedAt": "2025-02-14T17:48:28.927Z",
+   "removedAt": "2025-02-28T17:07:49.752Z",
+   "source": "streamdatabase"
+  },
+  {
+   "id": "emotesv2_6581608ddd89425eb4374a34b6b4337e",
+   "name": "SimsPlumbob",
+   "animated": false,
+   "order": 10000,
+   "firstSeen": "2025-02-04T19:22:08.283Z",
+   "seed": true,
+   "addedAt": "2025-02-04T19:22:08.283Z",
+   "removedAt": "2025-02-06T17:07:45.732Z",
+   "source": "streamdatabase"
+  }
+ ],
+ "events": [],
+ "historySource": {
+  "name": "Stream Database",
+  "by": "Ravenbtw",
+  "url": "https://www.streamdatabase.com/twitch/global-emotes"
+ }
 }
