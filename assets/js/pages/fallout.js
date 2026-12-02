@@ -1,4 +1,4 @@
-// Full-screen badge view for one game (default Fallout 76) in a retro CRT terminal look (green phosphor, scanlines).
+// Full-screen badge view for one game (default Fallout 76) in a flat broadcast look (Vault navy + yellow).
 // Shows the game's badges big (one badge → a large hero card), how to get them, how rare they are and a countdown.
 import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=7";
 import { startPixelAlien } from "../lib/pixel-alien.js?v=7";
@@ -80,6 +80,29 @@ function heroName(b) {
 }
 
 let lastKey = "";
+/** Cog ring around the badge (vault door feel), drawn once as SVG */
+function gear() {
+  const teeth = 28, R = 160, r = 146, w = 0.42;
+  let d = "";
+  for (let i = 0; i < teeth; i++) {
+    const a0 = (i / teeth) * Math.PI * 2, a1 = ((i + w) / teeth) * Math.PI * 2, a2 = ((i + 0.5) / teeth) * Math.PI * 2, a3 = ((i + 0.5 + w) / teeth) * Math.PI * 2;
+    const p = (a, rad) => `${(165 + Math.cos(a) * rad).toFixed(1)} ${(165 + Math.sin(a) * rad).toFixed(1)}`;
+    d += `${i ? "L" : "M"}${p(a0, r)} L${p(a0 + 0.02, R)} L${p(a1 - 0.02, R)} L${p(a1, r)} L${p(a2, r)} `;
+    void a3;
+  }
+  d += "Z";
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 330 330");
+  svg.setAttribute("class", "fo-gear");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", d);
+  const hole = document.createElementNS(ns, "circle");
+  hole.setAttribute("cx", "165"); hole.setAttribute("cy", "165"); hole.setAttribute("r", "128");
+  svg.append(path, hole);
+  return svg;
+}
+
 function render() {
   const now = Date.now();
   const list = gameBadges(now);
@@ -94,8 +117,17 @@ function render() {
   $("foClockLabel").textContent = !shown.length ? "No badges" : upcoming ? (unknown ? "Starts" : "Starts in") : "Ends in";
   const clock = $("foClock");
   const text = !shown.length ? "—" : unknown ? "Soon" : rel(target);
-  if (clock.textContent !== text) {
-    clock.textContent = text;
+  if (clock.dataset.text !== text) {
+    clock.dataset.text = text;
+    const parts = text.match(/(\d+)([dhm])/g);
+    if (parts) {
+      const UNIT = { d: "Days", h: "Hrs", m: "Min" };
+      clock.replaceChildren(...parts.map((p) => {
+        const c = el("span", "fo-cell");
+        c.append(el("b", "", p.slice(0, -1).padStart(2, "0")), el("small", "", UNIT[p.slice(-1)]));
+        return c;
+      }));
+    } else clock.textContent = text;
     if (MOTION) replay(clock, "is-tick");
   }
   $("foDate").textContent = shown.length && !unknown ? dateText(target) : unknown && shown.length ? "Date not announced yet" : "";
@@ -104,7 +136,9 @@ function render() {
   if (key === lastKey) return;
   lastKey = key;
 
-  $("foTitle").textContent = GAME;
+  const num = /^(.*\S)\s+(\d+)$/.exec(GAME);
+  if (num) $("foTitle").replaceChildren(num[1] + " ", el("span", "fo-title-num", num[2]));
+  else $("foTitle").textContent = GAME;
   const free = shown.filter((x) => !isSub(x.b));
   const paid = shown.filter((x) => isSub(x.b));
   const order = [...free, ...paid];
@@ -113,18 +147,25 @@ function render() {
   // hero: one badge big, several as a grid
   const hero = $("foHero");
   hero.classList.toggle("is-grid", order.length > 1);
+  hero.dataset.mark = num ? num[2] : "";
   if (!order.length) {
     hero.replaceChildren(el("div", "fo-empty", "No active badges right now"));
   } else if (order.length === 1) {
     const b = order[0].b;
     const sigil = el("div", "fo-sigil");
-    sigil.append(el("span", "fo-sigil-ring"), badgeImg(b, "fo-hero-img", 4));
+    sigil.append(gear(), el("span", "fo-sigil-ring"), badgeImg(b, "fo-hero-img", 4));
     const info = el("div", "fo-hero-info");
     const tag = el("div", "fo-tags");
     tag.append(el("span", isSub(b) ? "fo-tag is-sub" : "fo-tag is-free", isSub(b) ? "Sub badge" : "Free badge"), el("span", "fo-tag", upcoming ? "Coming soon" : "Limited"));
     const how = el("p", "fo-hero-how");
     how.append(isSub(b) ? "Subscribe " : "Watch ", el("b", "", isSub(b) ? "Tier 1" : pretty(watchTime(b)) || "any stream"), isSub(b) ? " or " : "", ...(isSub(b) ? [el("b", "", "gift one sub"), ` to any ${GAME} streamer.`] : [` of ${GAME}.`]));
-    info.append(tag, el("h2", "fo-hero-name", heroName(b)), how, el("div", "fo-hero-line", howTo(b)));
+    const meta = el("div", "fo-meta");
+    const chip = (k, v) => { const c = el("span", "fo-meta-chip"); c.append(el("small", "", k), el("b", "", v)); return c; };
+    const day = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+    if (b.startAt) meta.append(chip(Date.parse(b.startAt) > Date.now() ? "Starts" : "Started", day(b.startAt)));
+    if (b.endAt) meta.append(chip("Ends", day(b.endAt)));
+    meta.append(chip("Chat", `!${CMD}`));
+    info.append(tag, el("h2", "fo-hero-name", heroName(b)), how, meta, el("div", "fo-hero-line", howTo(b)));
     hero.replaceChildren(sigil, info);
   } else {
     const grid = el("div", "fo-cards");
@@ -167,10 +208,16 @@ function render() {
   if (counted.length) {
     const top = counted.reduce((a, x) => (Number(x.b.userCount) < Number(a.b.userCount) ? x : a));
     const n = Number(top.b.userCount);
-    const num = el("div", "fo-rare-num", n.toLocaleString("en-US"));
+    const numEl = el("div", "fo-rare-num", n.toLocaleString("en-US"));
     const label = el("div", "fo-rare-label", counted.length > 1 ? `have ${top.b.title} so far` : "viewers have it so far");
     const tier = n < 5000 ? "Very rare" : n < 50000 ? "Rare" : "Common";
-    rare.replaceChildren(el("h2", "fo-h2", "Rarity"), el("div", "fo-rare-tier", tier), num, label);
+    const meter = el("div", "fo-meter");
+    for (const t of ["Common", "Rare", "Very rare"]) {
+      const seg = el("span", `fo-seg${t === tier ? " is-on" : ""}`);
+      seg.append(el("i"), el("small", "", t));
+      meter.append(seg);
+    }
+    rare.replaceChildren(el("h2", "fo-h2", "Rarity"), el("div", "fo-rare-tier", tier), numEl, label, meter);
     rare.hidden = false;
   } else rare.hidden = true;
 
