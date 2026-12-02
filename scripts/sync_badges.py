@@ -650,6 +650,9 @@ def sync_emotes(now_iso: str) -> None:
             "firstSeen": old["firstSeen"] if old else now_iso,
             "seed": old["seed"] if old else seed,
         }
+        added_at = (old or {}).get("addedAt") or (None if seed else now_iso)
+        if added_at:
+            item["addedAt"] = added_at
         if not old and not seed:
             events.insert(0, {"type": "added", "timestamp": now_iso, "id": e["id"], "name": e["token"], "animated": item["animated"]})
             removed = [r for r in removed if r["id"] != e["id"]]  # came back
@@ -666,7 +669,8 @@ def sync_emotes(now_iso: str) -> None:
         print(f"Emotes: {len(out)} global emotes, no changes")
         return
     with EMOTES_PATH.open("w", encoding="utf-8", newline="\n") as fh:
-        json.dump({"syncedAt": now_iso, "total": len(out), "emotes": out, "removed": removed[:2000], "events": events[:5000]},
+        json.dump({"syncedAt": now_iso, "total": len(out), "emotes": out, "removed": removed[:2000], "events": events[:5000],
+                   **({"historySource": prev["historySource"]} if prev.get("historySource") else {})},
                   fh, ensure_ascii=False, indent=1)
         fh.write("\n")
     print(f"Emotes: {len(out)} global emotes saved")

@@ -8,6 +8,8 @@
 .em-stat { display: flex; align-items: baseline; gap: 8px; padding: 10px 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
 .em-stat b { font-size: 20px; font-variant-numeric: tabular-nums; }
 .em-stat span { font-size: 13px; color: var(--text-2); }
+.em-credit { margin: 12px 0 0; font-size: 12px; color: var(--text-3); }
+.em-credit a { color: var(--text-2); text-decoration: underline; text-decoration-color: var(--line-2); }
 
 .em-tools {
   position: sticky; top: 56px; z-index: 5; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;

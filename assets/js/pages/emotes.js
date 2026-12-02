@@ -8,7 +8,8 @@ const NEW_DAYS = 14;
 const state = { emotes: [], removed: [], kind: "all", sort: "new", q: "" };
 
 const url = (id, still = false) => `https://static-cdn.jtvnw.net/emoticons/v2/${id}/${still ? "static" : "default"}/dark/3.0`;
-const isNew = (e) => !e.seed && Date.now() - Date.parse(e.firstSeen) < NEW_DAYS * DAY;
+const addedMs = (e) => (e.addedAt ? Date.parse(e.addedAt) : !e.seed ? Date.parse(e.firstSeen) : NaN);
+const isNew = (e) => !e.removedAt && Date.now() - addedMs(e) < NEW_DAYS * DAY;
 const day = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
 function toast(text) {
@@ -54,7 +55,9 @@ function tile(e) {
   const tags = el("span", "em-tags");
   if (e.animated) tags.append(el("span", "em-tag is-gif", "GIF"));
   if (isNew(e)) tags.append(el("span", "em-tag is-new", "NEW"));
-  const meta = el("span", "em-meta", e.removedAt ? `Removed ${day(e.removedAt)}` : !e.seed ? `Added ${day(e.firstSeen)}` : "");
+  const added = addedMs(e);
+  const meta = el("span", "em-meta", e.removedAt ? `Removed ${day(e.removedAt)}` : Number.isNaN(added) ? "" : `Added ${day(new Date(added).toISOString())}`);
+  if (e.removedAt && !Number.isNaN(added)) t.title = `${e.name} — added ${day(new Date(added).toISOString())}, removed ${day(e.removedAt)} — click to copy`;
   t.append(tags, pic, name, meta);
   t.addEventListener("click", () => copy(e.name, t));
   return t;
@@ -66,7 +69,13 @@ function render() {
   let list = base.filter((e) =>
     (state.kind === "animated" ? e.animated : state.kind === "static" ? !e.animated : true) && (!q || e.name.toLowerCase().includes(q)));
   // newest: brand-new emotes (exact time) first, then Twitch's own order (it lists the newest first)
-  const newest = (a, b) => (Date.parse(b.removedAt || b.firstSeen) - Date.parse(a.removedAt || a.firstSeen)) || (a.order - b.order);
+  // removed tab: by removal date; otherwise by the real added date, emotes without one after them in Twitch's order
+  const key = (e) => (state.kind === "removed" ? Date.parse(e.removedAt || "") : addedMs(e));
+  const newest = (a, b) => {
+    const ka = key(a), kb = key(b);
+    if (Number.isNaN(ka) !== Number.isNaN(kb)) return Number.isNaN(ka) ? 1 : -1;
+    return (Number.isNaN(ka) ? 0 : kb - ka) || (a.order - b.order);
+  };
   if (state.sort === "az") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
   else if (state.sort === "old") list = [...list].sort(newest).reverse();
   else list = [...list].sort(newest);
@@ -79,7 +88,7 @@ function render() {
 function stats(doc) {
   const box = $("emStats");
   const stat = (n, label) => { const s = el("div", "em-stat"); s.append(el("b", "", String(n)), el("span", "", label)); return s; };
-  const fresh = state.emotes.filter((e) => !e.seed && Date.now() - Date.parse(e.firstSeen) < 30 * DAY).length;
+  const fresh = state.emotes.filter((e) => Date.now() - addedMs(e) < 30 * DAY).length;
   box.replaceChildren(
     stat(state.emotes.length, "global emotes"),
     stat(state.emotes.filter((e) => e.animated).length, "animated"),
@@ -87,6 +96,14 @@ function stats(doc) {
     stat(state.removed.length, "removed"),
   );
   if (doc.syncedAt) $("footerSync").textContent = `Updated ${formatDate(doc.syncedAt)}`;
+  const src = doc.historySource;
+  if (src?.url) {
+    const p = el("p", "em-credit");
+    const a = el("a", "", src.name);
+    a.href = src.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+    p.append("Older history (removed emotes, added dates) from ", a, src.by ? ` by ${src.by}` : "", ". Thanks!");
+    box.after(p);
+  }
 }
 
 function chipGroup(id, key, after = render) {
