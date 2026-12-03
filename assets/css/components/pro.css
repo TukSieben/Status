@@ -216,3 +216,25 @@ html.pro .footer { border-top: 1px solid var(--line); background: var(--bg); }
 }
 .pro-bar a { padding: 7px 10px; border-radius: 5px; background: #09090b; color: #ededf0; font-weight: 600; }
 @media (max-width: 640px) { .pro-bar { font-size: 12px; bottom: 12px; } }
+
+/* ---------- v2: simpler and more minimal ---------- */
+html.pro .main { gap: 48px; }
+html.pro .home-content { gap: 48px; }
+/* hero: one clear action */
+html.pro .hero-links a + a { display: none; }
+html.pro .hero-sub { max-width: 46ch; }
+/* short lists: five rows, the rest is one click away */
+html.pro .mini-list > .mini-row:nth-child(n + 6) { display: none; }
+/* footer: every page once more, then the small print */
+html.pro .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-top: 22px; padding-bottom: 22px; }
+html.pro .pro-foot-links { order: -1; width: 100%; display: flex; flex-wrap: wrap; gap: 6px 22px; padding-bottom: 14px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+html.pro .pro-foot-links a { font-size: 13px; color: var(--text-2); }
+html.pro .pro-foot-links a:hover { color: var(--text); }
+html.pro .footer-note { order: 0; width: auto; white-space: normal; }
+html.pro #footerSync { margin-left: auto; }
+@media (max-width: 640px) {
+  html.pro .hero { padding: 24px 20px; gap: 28px; }
+  html.pro .meta-line { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  html.pro .meta-line > span:not(.hidden) ~ span:not(.hidden)::before { display: none; }
+  html.pro .main { gap: 36px; padding-top: 20px; }
+}

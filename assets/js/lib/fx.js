@@ -55,6 +55,6 @@ async function marquee() {
   hero.after(wrap);
 }
 
-const start = () => { if (!document.documentElement.classList.contains("pro")) reveal(); marquee(); };
+const start = () => { if (document.documentElement.classList.contains("pro")) return; reveal(); marquee(); }; // pro skin: no extras
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
 else start();

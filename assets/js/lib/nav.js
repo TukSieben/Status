@@ -17,6 +17,20 @@ try { PRO = localStorage.getItem(DESIGN_KEY) === "pro"; } catch {}
 document.documentElement.classList.toggle("pro", PRO);
 export const isNewDesign = () => PRO;
 
+/** pro skin: every page once more in the footer, quiet and in one line */
+function proFooter() {
+  const inner = document.querySelector("footer.footer .footer-inner");
+  if (!inner || inner.querySelector(".pro-foot-links")) return;
+  const nav = el("nav", "pro-foot-links");
+  nav.setAttribute("aria-label", "All pages");
+  for (const p of PAGES.filter((x) => x.href !== "/")) {
+    const a = el("a", "", p.label);
+    a.href = p.href;
+    nav.append(a);
+  }
+  inner.prepend(nav);
+}
+
 function proBar() {
   const b = el("div", "pro-bar");
   const back = el("a", "", "Back to old design");
@@ -123,7 +137,15 @@ function build() {
   badgesBtn.append("Badges", el("span", "nv-caret"));
   badgesBtn.setAttribute("aria-expanded", "false");
   if (["/badges/", "/archive/", "/badge/", "/c/", "/compare/"].some((p) => PATH.startsWith(p))) badgesBtn.classList.add("is-active");
-  links.append(item("Home", "/"), badgesBtn, item("Updates", "/updates/"), item("Emotes", "/emotes/"), item("Showcase", "/showcase/"), item("Schedule", "/#schedule"));
+  if (PRO) {
+    // simpler bar: four plain links (the logo is Home); Archive, Compare and Showcase move to the footer and search
+    const b = item("Badges", "/badges/");
+    if (["/badges/", "/archive/", "/badge/", "/c/", "/compare/"].some((p) => PATH.startsWith(p))) b.classList.add("is-active");
+    links.append(b, item("Schedule", "/#schedule"), item("Emotes", "/emotes/"), item("Updates", "/updates/"));
+    proFooter();
+  } else {
+    links.append(item("Home", "/"), badgesBtn, item("Updates", "/updates/"), item("Emotes", "/emotes/"), item("Showcase", "/showcase/"), item("Schedule", "/#schedule"));
+  }
 
   const right = el("div", "nv-right");
   const search = el("button", "nv-search");
@@ -141,7 +163,8 @@ function build() {
   const menuBtn = el("button", "nv-icon nv-menu-btn");
   menuBtn.type = "button"; menuBtn.setAttribute("aria-label", "Menu");
   menuBtn.append(icon("menu", 18));
-  right.append(
+  if (PRO) right.append(search, live, menuBtn);
+  else right.append(
     search, live,
     social(DISCORD, "Discord", "M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.7 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2a13 13 0 0 1-1.9-.9l.4-.3a14.2 14.2 0 0 0 12.1 0l.4.3a12.3 12.3 0 0 1-1.9.9l1.2 2a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.4-13.7zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"),
     social(X, "X", "M18.2 2.3h3.3l-7.2 8.3 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.3 2.3h6.8l4.7 6.2zm-1.1 17.5h1.8L7.1 4.1h-2z"),
@@ -177,7 +200,7 @@ function build() {
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  megaMenu(header, badgesBtn);
+  if (!PRO) megaMenu(header, badgesBtn);
   search.addEventListener("click", () => palette.open());
   menuBtn.addEventListener("click", () => sheet(header));
   liveState(live);
