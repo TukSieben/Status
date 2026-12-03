@@ -343,3 +343,13 @@ html.pro .pro-nt:hover .pro-nt-cta { color: var(--text); background: var(--panel
   html.pro .pro-ex-pic { width: 44px; height: 44px; }
   html.pro .pro-ex-pic img { width: 34px; height: 34px; }
 }
+
+/* home: the stream fills the right half of the top box */
+html.pro .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px; padding: 24px 24px 24px 40px; }
+html.pro .hero-stream { align-self: center; }
+@media (max-width: 960px) {
+  html.pro .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 24px; }
+}
+@media (max-width: 640px) {
+  html.pro .hero { padding: 20px 16px; }
+}
