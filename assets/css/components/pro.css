@@ -1,6 +1,6 @@
 /* "Pro" skin — same page structure as the regular site, calmer and more professional:
    flat surfaces, hairline borders, sentence-case labels, no glows, no gradients, no motion gimmicks.
-   Active only with html.pro (turned on per browser while the design is in preview). Theme v2 is off then. */
+   This is the site design: every page has html.pro (static class + nav.js). */
 
 html.pro {
   --bg: #09090b;

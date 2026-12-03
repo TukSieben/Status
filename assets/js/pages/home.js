@@ -1,4 +1,4 @@
-import "../lib/background.js?v=33";
+import "../lib/background.js?v=34";
 import {
   $,
   el,

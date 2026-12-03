@@ -3,18 +3,11 @@
 // The static <nav> in every page stays as the no-JS / search engine fallback; this replaces it on load.
 import { el, badgeHref, statusOf } from "./utils.js";
 
-/* ---------- new design preview ("pro" skin): ?design=new turns it on for this browser, ?design=old turns it off.
-   Same pages, same structure; only the look changes (html.pro + pro.css). ---------- */
-const DESIGN_KEY = "bs-design";
-try {
-  const want = new URLSearchParams(location.search).get("design");
-  if (want === "new") localStorage.setItem(DESIGN_KEY, "pro");
-  if (want === "old") localStorage.removeItem(DESIGN_KEY);
-  if (localStorage.getItem(DESIGN_KEY) === "t5") localStorage.setItem(DESIGN_KEY, "pro"); // earlier preview
-} catch {}
-let PRO = false;
-try { PRO = localStorage.getItem(DESIGN_KEY) === "pro"; } catch {}
-document.documentElement.classList.toggle("pro", PRO);
+/* ---------- design: the "pro" skin is the site's design (html.pro + pro.css). The old preview switch is gone;
+   remove what it left in browsers. ---------- */
+try { localStorage.removeItem("bs-design"); localStorage.removeItem("bs-look"); } catch {}
+const PRO = true;
+document.documentElement.classList.add("pro");
 export const isNewDesign = () => PRO;
 
 /** pro skin: every page once more in the footer, quiet and in one line */
@@ -31,13 +24,6 @@ function proFooter() {
   inner.prepend(nav);
 }
 
-function proBar() {
-  const b = el("div", "pro-bar");
-  const back = el("a", "", "Back to old design");
-  back.href = `${location.pathname}?design=old`;
-  b.append("New design preview", back);
-  document.body.append(b);
-}
 
 // nav.css comes in through base.css (@import), so the new bar is styled before it is drawn
 if (!document.querySelector('link[href*="nav.css"]') && ![...document.styleSheets].some((s) => { try { return [...s.cssRules].some((r) => r.href?.includes("nav.css")); } catch { return false; } })) {
@@ -306,7 +292,6 @@ async function proHome() {
 /* ---------- bar ---------- */
 function build() {
   const header = document.querySelector("header.nav");
-  if (PRO && !document.querySelector(".pro-bar")) proBar();
   if (!header || header.dataset.v2) return;
   header.dataset.v2 = "1";
   header.classList.add("nv");

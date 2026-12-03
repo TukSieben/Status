@@ -1,5 +1,5 @@
 // Global emotes: every Twitch global emote as a grid, click to copy its name. Data: data/emotes.json (sync_badges.py).
-import "../lib/background.js?v=33";
+import "../lib/background.js?v=34";
 import { $, el, formatDate } from "../lib/utils.js";
 import { paintLiveIndicators, fetchChannel } from "../lib/twitch.js";
 
