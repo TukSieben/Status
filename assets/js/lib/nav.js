@@ -105,6 +105,73 @@ function left(ms) {
   return days ? `${days}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`;
 }
 
+
+/** pro skin: tabs in a sidebar on the left (sections like a dashboard). Desktop: always there, the ☰ button folds it
+    away (remembered). Phones: the ☰ button slides it in over the page. */
+const BRAND_ICON = {
+  twitch: "M4.3 3 3 6.4v13.1h4.4V22h2.5l2.4-2.5h3.6l4.8-4.8V3H4.3zm14.9 10.9-2.8 2.8h-4.4l-2.4 2.4v-2.4H5.9V4.6h13.3v9.3zM16.4 7.1h-1.6v4.8h1.6V7.1zm-4.4 0h-1.6v4.8H12V7.1z",
+  discord: "M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.7 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2a13 13 0 0 1-1.9-.9l.4-.3a14.2 14.2 0 0 0 12.1 0l.4.3a12.3 12.3 0 0 1-1.9.9l1.2 2a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.4-13.7zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z",
+  x: "M18.2 2.3h3.3l-7.2 8.3 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.3 2.3h6.8l4.7 6.2zm-1.1 17.5h1.8L7.1 4.1h-2z",
+};
+function proSide(sideBtn) {
+  const root = document.documentElement;
+  const side = el("aside", "pro-side");
+  side.setAttribute("aria-label", "Pages");
+  const nav = el("nav", "pro-side-nav");
+  const tab = (label, href, ic, active) => {
+    const a = el("a", "pro-side-tab");
+    a.href = href;
+    a.append(icon(ic, 18), el("span", "", label));
+    if (active) { a.classList.add("is-active"); a.setAttribute("aria-current", "page"); }
+    return a;
+  };
+  const ext = (label, href, ic) => {
+    const a = el("a", "pro-side-tab is-ext");
+    a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="is-fill"><path d="${BRAND_ICON[ic]}"/></svg>`;
+    a.append(el("span", "", label));
+    return a;
+  };
+  const label = (text) => el("div", "pro-side-label", text);
+  const on = (...paths) => paths.some((x) => PATH.startsWith(x));
+  const stream = ext("Our stream", TWITCH, "twitch");
+  stream.setAttribute("data-live-indicator", "");
+  stream.append(el("span", "pro-side-dot"));
+  nav.append(
+    tab("Home", "/", "home", PATH === "/"),
+    tab("Schedule", "/#schedule", "schedule", false),
+    label("Badges"),
+    tab("All badges", "/badges/", "badge", on("/badges/", "/badge/", "/c/")),
+    tab("Archive", "/archive/", "archive", on("/archive/")),
+    tab("Compare", "/compare/", "compare", on("/compare/")),
+    tab("Showcase", "/showcase/", "showcase", on("/showcase/")),
+    label("Twitch"),
+    tab("Emotes", "/emotes/", "emote", on("/emotes/")),
+    tab("Updates", "/updates/", "updates", on("/updates/")),
+    label("Community"),
+    stream,
+    ext("Discord", DISCORD, "discord"),
+    ext("X / Twitter", X, "x"),
+  );
+  side.append(nav, el("p", "pro-side-note", "Fan project, not affiliated with Twitch."));
+  const shade = el("div", "pro-side-shade");
+  document.body.append(side, shade);
+  root.classList.add("has-side");
+
+  const phone = () => matchMedia("(max-width: 900px)").matches;
+  try { if (localStorage.getItem("bs-side") === "closed") root.classList.add("side-closed"); } catch {}
+  const closePhone = () => root.classList.remove("side-open");
+  sideBtn.addEventListener("click", () => {
+    if (phone()) { root.classList.toggle("side-open"); return; }
+    const closed = root.classList.toggle("side-closed");
+    try { closed ? localStorage.setItem("bs-side", "closed") : localStorage.removeItem("bs-side"); } catch {}
+  });
+  shade.addEventListener("click", closePhone);
+  addEventListener("keydown", (e) => e.key === "Escape" && closePhone());
+  // live dot on "Our stream"
+  liveState(stream, true);
+}
+
 /* ---------- bar ---------- */
 function build() {
   const header = document.querySelector("header.nav");
@@ -170,7 +237,13 @@ function build() {
     social(X, "X", "M18.2 2.3h3.3l-7.2 8.3 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.3 2.3h6.8l4.7 6.2zm-1.1 17.5h1.8L7.1 4.1h-2z"),
     menuBtn,
   );
-  shell.append(brand, links, right);
+  if (PRO) {
+    const sideBtn = el("button", "nv-icon nv-side-btn");
+    sideBtn.type = "button"; sideBtn.setAttribute("aria-label", "Show or hide the menu");
+    sideBtn.append(icon("menu", 18));
+    shell.append(sideBtn, brand, right);
+    proSide(sideBtn);
+  } else shell.append(brand, links, right);
   bar.append(shell, el("span", "nv-progress"));
   header.replaceChildren(bar);
 
@@ -207,7 +280,7 @@ function build() {
 }
 
 /* ---------- live pill: viewers + game ---------- */
-async function liveState(node) {
+async function liveState(node, quiet = false) {
   try {
     const r = await fetch("https://gql.twitch.tv/gql", {
       method: "POST",
@@ -217,6 +290,7 @@ async function liveState(node) {
     const s = r?.data?.user?.stream;
     if (!s?.id) return;
     node.classList.add("is-live");
+    if (quiet) return;
     (node.querySelector(".nv-live-label") || node.querySelector("span")).textContent = `Live · ${new Intl.NumberFormat("en-US", { notation: "compact" }).format(s.viewersCount)}`;
     node.title = `Live now${s.game?.displayName ? ` — ${s.game.displayName}` : ""}`;
   } catch {}
