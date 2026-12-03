@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-03T09:07:39Z",
+  "syncedAt": "2026-12-03T09:22:32Z",
   "totalBadges": 627,
   "uniqueSets": 497,
   "trackedOwners": 414,
   "activeNow": 24,
-  "upcoming": 1,
+  "upcoming": 2,
   "badges": [
     {
       "setID": "007-gun-barrel",
@@ -7286,8 +7286,8 @@
       "year": null,
       "userCount": null,
       "percentage": null,
-      "startAt": null,
-      "endAt": null,
+      "startAt": "2026-12-04T08:00:00Z",
+      "endAt": "2026-12-19T07:58:00Z",
       "eventName": "Marvel Rivals",
       "game": "Marvel Rivals",
       "objective": "Subscribe (Tier 1) or Gift 1 Tier 1 Sub in Marvel Rivals",
@@ -7300,7 +7300,7 @@
       "firstSeen": "2026-12-02T11:50:09.345Z",
       "lastUpdated": "2026-12-02T11:52:31Z",
       "isInitialSeed": false,
-      "color": null
+      "color": "#a21615"
     },
     {
       "setID": "jeff-the-land-shark",
