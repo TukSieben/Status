@@ -94,7 +94,15 @@ const isActive = (href) => (href === "/" ? PATH === "/" : PATH.startsWith(href.r
 let badgesP = null;
 let emotesP = null;
 const getBadges = () => (badgesP ||= fetch("/data/badges.json").then((r) => r.json()).then((d) => d.badges || []).catch(() => []));
-const getEmotes = () => (emotesP ||= fetch("/data/emotes.json").then((r) => r.json()).then((d) => [...(d.emotes || []), ...(d.removed || [])]).catch(() => []));
+let emoteDocP = null;
+let changesP = null;
+const getEmoteDoc = () => (emoteDocP ||= fetch("/data/emotes.json").then((r) => r.json()).catch(() => ({})));
+const getEmotes = () => (emotesP ||= getEmoteDoc().then((d) => [...(d.emotes || []), ...(d.removed || [])]));
+const getChanges = () => (changesP ||= fetch("/data/changelog.json").then((r) => r.json()).then((d) => d.events || []).catch(() => []));
+const emoteImg = (e) => `https://static-cdn.jtvnw.net/emoticons/v2/${e.id}/default/dark/2.0`;
+const WEEK = 7 * 86_400_000;
+/** one entry per set, in the snapshot's order */
+const uniq = (list) => { const seen = new Set(); return list.filter((b) => !seen.has(b.setID) && seen.add(b.setID)); };
 
 function left(ms) {
   const d = ms - Date.now();
@@ -123,6 +131,7 @@ function proSide(sideBtn) {
     a.href = href;
     a.append(icon(ic, 18), el("span", "", label));
     if (active) { a.classList.add("is-active"); a.setAttribute("aria-current", "page"); }
+    a.dataset.count = href;
     return a;
   };
   const ext = (label, href, ic) => {
@@ -153,7 +162,9 @@ function proSide(sideBtn) {
     ext("Discord", DISCORD, "discord"),
     ext("X / Twitter", X, "x"),
   );
-  side.append(nav, el("p", "pro-side-note", "Fan project, not affiliated with Twitch."));
+  const next = el("a", "pro-side-next hidden");
+  side.append(nav, next, el("p", "pro-side-note", "Fan project, not affiliated with Twitch."));
+  sideData(nav, next);
   const shade = el("div", "pro-side-shade");
   document.body.append(side, shade);
   root.classList.add("has-side");
@@ -170,6 +181,126 @@ function proSide(sideBtn) {
   addEventListener("keydown", (e) => e.key === "Escape" && closePhone());
   // live dot on "Our stream"
   liveState(stream, true);
+}
+
+
+/** sidebar: small counts on the tabs and the next drop with a live countdown */
+async function sideData(nav, next) {
+  const pill = (href, text, cls = "") => {
+    const tab = nav.querySelector(`[data-count="${href}"]`);
+    if (!tab || !text) return;
+    tab.querySelector(".pro-side-count")?.remove();
+    tab.append(el("span", `pro-side-count ${cls}`.trim(), text));
+  };
+  const [badges, doc, changes] = await Promise.all([getBadges(), getEmoteDoc(), getChanges()]);
+  const now = Date.now();
+  const sets = uniq(badges);
+  const live = sets.filter((b) => statusOf(b, now) === "active");
+  const ended = sets.filter((b) => statusOf(b, now) === "ended");
+  const fresh = changes.filter((e) => now - Date.parse(e.timestamp) < WEEK).length;
+  pill("/badges/", String(live.length), "is-live");
+  pill("/archive/", String(ended.length));
+  pill("/emotes/", String((doc.emotes || []).length));
+  if (fresh) pill("/updates/", `${fresh} new`);
+
+  const up = sets.filter((b) => statusOf(b, now) === "upcoming").sort((a, b) => Date.parse(a.startAt) - Date.parse(b.startAt))[0];
+  if (!up) return;
+  next.href = badgeHref(up);
+  const i = el("img"); i.src = up.image2x || up.image4x; i.alt = ""; i.width = 36; i.height = 36;
+  const t = el("span", "pro-side-next-t", left(Date.parse(up.startAt)));
+  const tx = el("span", "pro-side-next-tx");
+  tx.append(el("small", "", "Next drop"), el("b", "", up.title), t);
+  next.replaceChildren(i, tx);
+  next.classList.remove("hidden");
+  const target = Date.parse(up.startAt);
+  const tick = () => {
+    const d = target - Date.now();
+    if (d <= 0) { t.textContent = "Live now"; return; }
+    const h = Math.floor(d / 3_600_000), m = Math.floor((d / 60_000) % 60), sec = Math.floor((d / 1000) % 60);
+    t.textContent = h >= 48 ? `in ${left(target)}` : `in ${h}h ${String(m).padStart(2, "0")}m ${String(sec).padStart(2, "0")}s`;
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
+/** pro skin, home page: "Explore" cards with pictures (like a dashboard) and a "Get notified" row */
+async function proHome() {
+  const cols = document.querySelector(".home-cols");
+  const sched = document.getElementById("schedule");
+  if (!cols || !sched || document.querySelector(".pro-explore")) return;
+
+  const explore = el("section", "section pro-explore");
+  const head = el("div", "section-head");
+  head.append(el("h2", "", "Explore"));
+  const grid = el("div", "pro-explore-grid");
+  explore.append(head, grid);
+  cols.after(explore);
+
+  const card = (href, title, sub, pics, round = false) => {
+    const a = el("a", "pro-ex-card");
+    a.href = href;
+    const top = el("span", "pro-ex-top");
+    top.append(el("b", "", title), el("small", "", sub));
+    const row = el("span", `pro-ex-pics${round ? " is-emote" : ""}`);
+    for (const src of pics.slice(0, 12)) {
+      const p = el("span", "pro-ex-pic");
+      const i = el("img"); i.src = src; i.alt = ""; i.loading = "lazy"; i.width = 40; i.height = 40;
+      i.addEventListener("error", () => p.remove());
+      p.append(i);
+      row.append(p);
+    }
+    const go = el("span", "pro-ex-go"); go.append(icon("arrow", 18));
+    a.append(top, row, go);
+    return a;
+  };
+
+  const notify = el("section", "section pro-notify");
+  const nhead = el("div", "section-head");
+  nhead.append(el("h2", "", "Get notified"));
+  const nrow = el("div", "pro-notify-row");
+  const ncard = (href, cls, ic, title, sub) => {
+    const a = el("a", `pro-nt ${cls}`);
+    a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+    const box = el("span", "pro-nt-ic");
+    box.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${BRAND_ICON[ic]}"/></svg>`;
+    const tx = el("span", "pro-nt-tx");
+    tx.append(el("b", "", title), el("small", "", sub));
+    a.append(box, tx, el("span", "pro-nt-cta", "Open"));
+    return a;
+  };
+  const tw = ncard(TWITCH, "is-twitch", "twitch", "Twitch stream", "24/7 badge stream");
+  nrow.append(
+    ncard(DISCORD, "is-discord", "discord", "Discord server", "News and pings for new badges"),
+    ncard(X, "is-x", "x", "X / Twitter", "New badges as they show up"),
+    tw,
+  );
+  notify.append(nhead, nrow);
+  sched.after(notify);
+
+  const [badges, emotes, changes, doc] = await Promise.all([getBadges(), getEmoteDoc().then((d) => d.emotes || []), getChanges(), getEmoteDoc()]);
+  const now = Date.now();
+  const sets = uniq(badges);
+  const live = sets.filter((b) => statusOf(b, now) === "active").sort((a, b) => (b.userCount || 0) - (a.userCount || 0));
+  const ended = sets.filter((b) => statusOf(b, now) === "ended" && b.endAt).sort((a, b) => Date.parse(b.endAt) - Date.parse(a.endAt));
+  const newest = emotes.slice().sort((a, b) => Date.parse(b.addedAt || b.firstSeen || 0) - Date.parse(a.addedAt || a.firstSeen || 0));
+  const week = changes.filter((e) => now - Date.parse(e.timestamp) < WEEK);
+  const pic = (b) => b.image2x || b.image4x || b.image1x;
+  grid.append(
+    card("/badges/", "All badges", `${sets.length} global badges · ${live.length} live right now`, live.map(pic)),
+    card("/emotes/", "Global emotes", `${(doc.emotes || []).length} emotes anyone can use · click to copy`, newest.map(emoteImg), true),
+    card("/archive/", "Archive", `${ended.length} badges you can't get anymore`, ended.map(pic)),
+    card("/updates/", "Updates", week.length ? `${week.length} changes in the last 7 days` : "Every added, changed and removed badge", changes.map((e) => e.image2x).filter(Boolean)),
+  );
+
+  try {
+    const r = await fetch("https://gql.twitch.tv/gql", {
+      method: "POST",
+      headers: { "Client-ID": "kimne78kx3ncx6brgo4mv6wki5h1ko" },
+      body: JSON.stringify({ query: '{ user(login:"badgestatus"){ followers{ totalCount } } }' }),
+    }).then((x) => x.json());
+    const n = r?.data?.user?.followers?.totalCount;
+    if (typeof n === "number") tw.querySelector("small").textContent = `24/7 badge stream · ${new Intl.NumberFormat("en-US").format(n)} followers`;
+  } catch {}
 }
 
 /* ---------- bar ---------- */
@@ -210,6 +341,7 @@ function build() {
     if (["/badges/", "/archive/", "/badge/", "/c/", "/compare/"].some((p) => PATH.startsWith(p))) b.classList.add("is-active");
     links.append(b, item("Schedule", "/#schedule"), item("Emotes", "/emotes/"), item("Updates", "/updates/"));
     proFooter();
+    if (PATH === "/") proHome();
   } else {
     links.append(item("Home", "/"), badgesBtn, item("Updates", "/updates/"), item("Emotes", "/emotes/"), item("Showcase", "/showcase/"), item("Schedule", "/#schedule"));
   }
