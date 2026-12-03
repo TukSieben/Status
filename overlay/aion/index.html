@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>AION 2 badges — BadgeStatus</title>
+  <!--
+    Full-screen stream view for the AION 2 badges in a calm celestial look (1920 × 1080).
+    Options: ?game=<category> · ?paid=0 (hide sub badges) · ?motion=0
+    Meme: MEME_AION=<file> in the server's .env — the clip gets the big slot, the badge moves into the sidebar.
+  -->
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css?v=24">
+  <link rel="stylesheet" href="/assets/css/pages/aion.css?v=1">
+</head>
+<body class="ai-body">
+  <div class="ai-stage" id="stage">
+    <div class="ai-sky" aria-hidden="true"></div>
+
+    <header class="ai-top">
+      <div class="ai-head">
+        <div class="ai-kicker"><span>Twitch badge</span><i></i><span id="aiState">Season 2</span></div>
+        <h1 class="ai-title" id="aiTitle">AION 2</h1>
+        <div class="ai-sub" id="aiSub">Season 2 Launch</div>
+      </div>
+      <div class="ai-clock ai-frame">
+        <div class="ai-label" id="aiClockLabel">Ends in</div>
+        <div class="ai-clock-time" id="aiClock">--</div>
+        <div class="ai-clock-date" id="aiDate"></div>
+      </div>
+    </header>
+
+    <main class="ai-main" id="aiMain">
+      <div class="ai-meme" id="aiMeme" hidden></div>
+      <section class="ai-panel ai-frame ai-hero" id="aiHero"></section>
+      <div class="ai-side">
+        <section class="ai-panel ai-frame" id="aiStepsPanel">
+          <h2 class="ai-h2"><span>How to earn it</span></h2>
+          <ol class="ai-steps" id="aiSteps"></ol>
+        </section>
+        <section class="ai-panel ai-frame ai-rare" id="aiRare"></section>
+      </div>
+    </main>
+
+    <footer class="ai-foot ai-frame">
+      <div id="aiCmd"></div>
+      <div class="ai-hunters" id="aiHunters"></div>
+      <div class="ai-goal" id="aiGoal"></div>
+      <div class="ai-brand"><img src="/assets/img/logo.png" alt="" width="32" height="32"><span>badgestatus.net</span></div>
+    </footer>
+  </div>
+  <script type="module" src="/assets/js/pages/aion.js?v=1"></script>
+</body>
+</html>

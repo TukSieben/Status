@@ -1,0 +1,241 @@
+/* AION 2 badge view — calm celestial look: deep indigo, fine gold linework, one aether-cyan accent,
+   Cinzel for display type. Winged halo around the badge. No glow effects. Fixed 1920×1080 stage. */
+.ai-body { margin: 0; overflow: hidden; min-height: 100vh; background: #0a0d1a; }
+.ai-stage {
+  --gold: #d4b87a; --gold-2: #ecd9a8; --aether: #6fd9ea; --text: #eef0f7; --soft: #c8cde0; --muted: #949db8; --dim: #5f6886;
+  --panel: rgba(12, 16, 32, .9); --line: rgba(212, 184, 122, .2); --line-2: rgba(212, 184, 122, .42);
+  --serif: "Cinzel", "Trajan Pro", Georgia, serif;
+  --dia: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%23d4b87a'/%3E%3C/svg%3E");
+  position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden;
+  display: grid; grid-template-rows: 184px minmax(0, 1fr) 86px; padding: 0 64px; box-sizing: border-box;
+  color: var(--text); font-family: "Inter", var(--sans);
+  background:
+    radial-gradient(ellipse 55% 45% at 8% 0%, rgba(111, 217, 234, .07), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 100% 100%, rgba(212, 184, 122, .055), transparent 70%),
+    linear-gradient(180deg, #0a0d1b 0%, #0d1226 58%, #0a0d1a 100%);
+}
+.ai-stage.has-livemark { grid-template-rows: 184px minmax(0, 1fr) 86px 52px; }
+
+/* faint star field */
+.ai-sky { position: absolute; inset: 0; pointer-events: none; }
+.ai-sky::before, .ai-sky::after { content: ""; position: absolute; inset: 0; }
+.ai-sky::before {
+  background-image: radial-gradient(rgba(238, 240, 247, .5) 1px, transparent 1.4px), radial-gradient(rgba(212, 184, 122, .45) 1px, transparent 1.4px);
+  background-size: 173px 151px, 241px 197px; background-position: 0 0, 90px 60px; opacity: .45;
+  -webkit-mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, .25) 70%, transparent); mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, .25) 70%, transparent);
+}
+.ai-sky::after { background: linear-gradient(90deg, transparent, rgba(212, 184, 122, .16), transparent) 0 178px / 100% 1px no-repeat; }
+
+.ai-top, .ai-main, .ai-foot { position: relative; z-index: 1; }
+
+/* ---------- frames: hairline, faint inner line, gold diamonds at the corners ---------- */
+.ai-frame { position: relative; background: var(--panel); border: 1px solid var(--line); box-sizing: border-box;
+  box-shadow: inset 0 0 0 5px var(--panel), inset 0 0 0 6px rgba(212, 184, 122, .08); }
+.ai-frame::after { content: ""; position: absolute; inset: -6px; pointer-events: none;
+  background: var(--dia) left top / 11px no-repeat, var(--dia) right top / 11px no-repeat, var(--dia) left bottom / 11px no-repeat, var(--dia) right bottom / 11px no-repeat; }
+
+/* ---------- header ---------- */
+.ai-top { display: flex; align-items: center; justify-content: space-between; padding-top: 6px; }
+.ai-kicker { display: flex; align-items: center; gap: 14px; font: 600 15px/1 "Inter", sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.ai-kicker i { width: 34px; height: 1px; background: var(--line-2); }
+.ai-kicker span:last-child { display: inline-flex; align-items: center; gap: 10px; color: var(--soft); }
+.ai-kicker span:last-child::before { content: ""; width: 8px; height: 8px; background: var(--aether); transform: rotate(45deg); }
+.ai-stage.is-soon .ai-kicker span:last-child::before { background: var(--gold); }
+.ai-title { margin: 14px 0 0; font: 700 108px/.9 var(--serif); letter-spacing: .06em; color: #fff; white-space: nowrap; }
+.ai-title-num { color: var(--gold); }
+.ai-sub { margin-top: 12px; font: 600 23px/1 var(--serif); letter-spacing: .34em; text-transform: uppercase; color: var(--muted); }
+.ai-sub[hidden] { display: none; }
+
+.ai-clock { padding: 16px 22px 14px; text-align: right; }
+.ai-label { font: 600 13px/1 "Inter", sans-serif; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+.ai-clock-time { display: flex; justify-content: flex-end; gap: 8px; margin: 10px 0 8px; }
+.ai-cell { display: flex; flex-direction: column; align-items: center; min-width: 96px; padding: 8px 8px 7px; border: 1px solid var(--line); background: rgba(212, 184, 122, .035); }
+.ai-cell b { font: 700 54px/1 var(--serif); color: #fff; font-variant-numeric: tabular-nums lining-nums; }
+.ai-cell small { margin-top: 5px; font: 600 11px/1 "Inter", sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.ai-clock-date { font: 500 14px/1 "Inter", sans-serif; color: var(--muted); letter-spacing: .03em; }
+
+/* ---------- layout ---------- */
+.ai-main { display: grid; grid-template-columns: minmax(0, 1fr) 600px; gap: 28px; padding: 8px 0 24px; min-height: 0; }
+.ai-side { display: flex; flex-direction: column; gap: 24px; min-height: 0; }
+.ai-panel { padding: 28px 32px; }
+.ai-h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 22px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.ai-h2 span { font: 700 30px/1 var(--serif); letter-spacing: .05em; color: #fff; }
+.ai-h2 small { font: 600 12px/1 "Inter", sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+
+/* ---------- hero: badge in a winged halo ---------- */
+.ai-hero { display: flex; align-items: center; gap: 28px; padding: 40px 44px; }
+.ai-sigil { position: relative; flex-shrink: 0; width: 500px; height: 322px; display: grid; place-items: center; }
+.ai-halo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ai-wing path { fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linecap: round; opacity: .42; }
+.ai-wing path.is-lead { stroke-width: 2.5; opacity: .85; }
+.ai-halo-ring { fill: none; stroke: var(--gold); stroke-width: 1.5; opacity: .8; }
+.ai-halo-inner { fill: rgba(111, 217, 234, .035); stroke: rgba(212, 184, 122, .25); stroke-width: 1; }
+.ai-halo-runes { fill: none; stroke: var(--aether); stroke-width: 1.5; stroke-dasharray: 2 10; opacity: .55; transform-origin: 280px 180px; }
+.ai-motion .ai-halo-runes { animation: ai-turn 120s linear infinite; }
+@keyframes ai-turn { to { transform: rotate(360deg); } }
+.ai-pt { fill: var(--gold); }
+.ai-pt.is-big { fill: var(--gold-2); }
+.ai-hero-img { position: relative; width: 186px; height: 186px; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .55)); }
+.ai-seal { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); padding: 6px 16px 5px; font: 700 14px/1 var(--serif); letter-spacing: .3em; text-transform: uppercase; color: #1d160a; background: var(--gold); }
+.ai-stage.is-soon .ai-seal { background: none; color: var(--gold-2); box-shadow: inset 0 0 0 1px var(--gold); }
+
+.ai-hero-info { min-width: 0; }
+.ai-tags { display: flex; gap: 10px; }
+.ai-tag { padding: 7px 16px 6px; font: 700 15px/1 var(--serif); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-2); }
+.ai-tag.is-main { color: var(--gold-2); border-color: var(--gold); background: rgba(212, 184, 122, .08); }
+.ai-hero-k { margin-top: 28px; font: 600 13px/1 "Inter", sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--aether); }
+.ai-hero-name { margin: 10px 0 0; font: 700 96px/.95 var(--serif); letter-spacing: .03em; color: #fff; white-space: nowrap; }
+.ai-hero-how { margin: 22px 0 0; font-size: 24px; line-height: 1.42; color: var(--muted); max-width: 560px; }
+.ai-hero-how b { color: #fff; font-weight: 600; }
+.ai-meta { display: flex; gap: 12px; margin-top: 28px; }
+.ai-meta-chip { display: flex; flex-direction: column; gap: 6px; padding: 10px 18px 11px; border: 1px solid var(--line); border-top: 2px solid var(--gold); background: rgba(212, 184, 122, .03); }
+.ai-meta-chip small { font: 600 11px/1 "Inter", sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.ai-meta-chip b { font: 700 26px/1 var(--serif); color: #fff; letter-spacing: .02em; }
+.ai-hero-line { display: none; }
+
+/* several badges */
+.ai-hero.is-grid { display: block; padding: 28px 32px; }
+.ai-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ai-card { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px; text-align: center; border: 1px solid var(--line); background: rgba(212, 184, 122, .03); }
+.ai-card img { width: 104px; height: 104px; object-fit: contain; }
+.ai-card-name { font: 700 24px/1.1 var(--serif); color: #fff; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ai-card-how { font-size: 16px; color: var(--muted); }
+.ai-empty { font-size: 30px; color: var(--muted); }
+
+/* ---------- steps ---------- */
+.ai-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 20px; }
+.ai-steps li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; font-size: 21px; line-height: 1.38; color: var(--soft); }
+.ai-steps em { position: relative; width: 38px; height: 38px; display: grid; place-items: center; font: 700 14px/1 var(--serif); font-style: normal; color: var(--gold-2); }
+.ai-steps em::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--gold); transform: rotate(45deg); }
+.ai-steps b { color: #fff; font-weight: 600; }
+
+/* ---------- rarity / drop window ---------- */
+.ai-rare { flex: 1; display: flex; flex-direction: column; }
+.ai-rare-num { margin-top: auto; font: 700 104px/1 var(--serif); color: #fff; font-variant-numeric: lining-nums; }
+.ai-rare-label { font-size: 19px; color: var(--muted); }
+.ai-meter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 24px; }
+.ai-seg { display: flex; flex-direction: column; gap: 8px; }
+.ai-seg i { height: 8px; border: 1px solid var(--line); background: rgba(212, 184, 122, .05); }
+.ai-seg small { font: 600 11px/1 "Inter", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.ai-seg.is-on i { background: var(--gold); border-color: var(--gold); }
+.ai-seg.is-on small { color: var(--gold-2); }
+.ai-win-row { display: grid; grid-template-columns: 110px 1fr; grid-template-rows: auto auto; column-gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ai-win-row small { grid-row: span 2; align-self: center; font: 600 12px/1 "Inter", sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+.ai-win-row b { font: 700 32px/1.1 var(--serif); color: #fff; }
+.ai-win-row span { font-size: 15px; color: var(--muted); }
+.ai-win-note { margin: auto 0 0; padding-top: 18px; font-size: 18px; line-height: 1.4; color: var(--soft); }
+.ai-rare[hidden] { display: none !important; }
+
+/* ---------- footer ---------- */
+.ai-foot { display: flex; align-items: center; justify-content: space-between; align-self: center; height: 60px; padding: 0 26px; font-size: 22px; color: var(--soft); }
+.ai-foot b { color: var(--gold-2); font-weight: 700; }
+.ai-hunters { margin-left: auto; --hunt-accent: #d9bf86; --hunt-muted: #949db8; }
+.ai-goal { margin-left: 36px; margin-right: 36px; --goal-accent: #d9bf86; --goal-muted: #949db8; }
+.ai-goal .goal { min-width: 300px; gap: 6px; }
+.ai-goal .goal-num { font-size: 20px; }
+.ai-goal .goal-label { font-size: 13px; }
+.ai-goal .goal-bar { height: 6px; }
+.ai-brand { display: flex; align-items: center; gap: 12px; font-weight: 600; color: #fff; }
+.ai-brand img { border-radius: 6px; }
+
+/* entrance */
+.ai-motion .ai-top, .ai-motion .ai-panel, .ai-motion .ai-foot { animation: ai-up .7s cubic-bezier(.2, .7, .2, 1) both; }
+.ai-motion .ai-side .ai-panel:nth-child(1) { animation-delay: .12s; }
+.ai-motion .ai-side .ai-panel:nth-child(2) { animation-delay: .22s; }
+.ai-motion .ai-foot { animation-delay: .32s; }
+@keyframes ai-up { from { transform: translateY(14px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ai-motion * { animation: none !important; } }
+
+/* =========================================================================================
+   Meme mode — clip 1536 × 864 at stage x 40, y 116 (stream.js MEME_SLOT), drawn by ffmpeg.
+   Nothing sits on the clip; the badge info moves into the 280 px sidebar on the right.
+   ========================================================================================= */
+.ai-meme { display: none; }
+.ai-meme[hidden] { display: none !important; }
+.ai-meme video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ai-stage.has-meme { padding: 0 40px; grid-template-rows: 116px minmax(0, 1fr) 52px; }
+.ai-stage.has-meme.has-livemark { grid-template-rows: 116px minmax(0, 1fr) 52px 44px; }
+.ai-stage.has-meme .ai-sky::after { display: none; }
+
+.ai-stage.has-meme .ai-top { padding-top: 0; }
+.ai-stage.has-meme .ai-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 24px; }
+.ai-stage.has-meme .ai-kicker { width: 100%; font-size: 12px; gap: 10px; }
+.ai-stage.has-meme .ai-kicker i { width: 22px; }
+.ai-stage.has-meme .ai-kicker span:last-child::before { width: 6px; height: 6px; }
+.ai-stage.has-meme .ai-title { margin-top: 12px; font-size: 70px; }
+.ai-stage.has-meme .ai-sub { margin: 0; font-size: 20px; }
+
+.ai-stage.has-meme .ai-clock { position: absolute; left: 1560px; top: 116px; width: 280px; height: 116px; padding: 12px 14px; text-align: left; }
+.ai-stage.has-meme .ai-label { font-size: 11px; }
+.ai-stage.has-meme .ai-clock-time { justify-content: flex-start; gap: 6px; margin: 8px 0 6px; }
+.ai-stage.has-meme .ai-cell { flex: 1; min-width: 0; padding: 5px 4px 4px; }
+.ai-stage.has-meme .ai-cell b { font-size: 30px; }
+.ai-stage.has-meme .ai-cell small { font-size: 9px; letter-spacing: .14em; margin-top: 3px; }
+.ai-stage.has-meme .ai-clock-date { font-size: 11px; }
+
+.ai-stage.has-meme .ai-main { grid-template-columns: 1536px minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr); gap: 16px 24px; padding: 0 0 8px; }
+.ai-stage.has-meme .ai-meme { display: block; position: absolute; left: 0; top: 0; width: 1536px; height: 864px; background: #000; box-shadow: 0 0 0 1px var(--line-2); }
+/* gold diamonds just outside the clip's corners */
+.ai-stage.has-meme .ai-meme::after { content: ""; position: absolute; inset: -12px; pointer-events: none;
+  background: var(--dia) left top / 14px no-repeat, var(--dia) right top / 14px no-repeat, var(--dia) left bottom / 14px no-repeat, var(--dia) right bottom / 14px no-repeat; }
+.ai-stage.has-meme .ai-side { display: contents; }
+.ai-stage.has-meme .ai-panel { padding: 14px 16px; }
+.ai-stage.has-meme .ai-frame { box-shadow: inset 0 0 0 3px var(--panel), inset 0 0 0 4px rgba(212, 184, 122, .08); }
+.ai-stage.has-meme .ai-frame::after { inset: -5px; background-size: 9px; }
+.ai-stage.has-meme .ai-h2 { margin-bottom: 12px; padding-bottom: 8px; }
+.ai-stage.has-meme .ai-h2 span { font-size: 21px; }
+.ai-stage.has-meme .ai-h2 small { font-size: 10px; letter-spacing: .14em; }
+
+/* hero → stacked badge card */
+.ai-stage.has-meme .ai-hero { grid-column: 2; grid-row: 1; margin-top: 132px; }
+.ai-stage.has-meme .ai-hero:not(.is-grid) { flex-direction: column; text-align: center; gap: 8px; padding: 14px 10px 16px; }
+.ai-stage.has-meme .ai-sigil { width: 252px; height: 162px; }
+.ai-stage.has-meme .ai-wing path { stroke-width: 2.5; }
+.ai-stage.has-meme .ai-wing path.is-lead { stroke-width: 4; }
+.ai-stage.has-meme .ai-halo-ring { stroke-width: 2.5; }
+.ai-stage.has-meme .ai-halo-runes { stroke-width: 2.5; }
+.ai-stage.has-meme .ai-hero-img { width: 80px; height: 80px; }
+.ai-stage.has-meme .ai-seal { font-size: 10px; padding: 3px 9px 2px; letter-spacing: .24em; bottom: 2px; }
+.ai-stage.has-meme .ai-tags { justify-content: center; }
+.ai-stage.has-meme .ai-tag { font-size: 12px; padding: 4px 12px 3px; }
+.ai-stage.has-meme .ai-tag:not(.is-main), .ai-stage.has-meme .ai-hero-k, .ai-stage.has-meme .ai-hero-how, .ai-stage.has-meme .ai-meta { display: none; }
+.ai-stage.has-meme .ai-hero-name { margin-top: 6px; font-size: 42px; }
+.ai-stage.has-meme .ai-hero-line { display: block; margin-top: 6px; font-size: 16px; color: var(--soft); }
+.ai-stage.has-meme .ai-hero.is-grid { padding: 12px 14px; }
+.ai-stage.has-meme .ai-cards { gap: 6px; }
+.ai-stage.has-meme .ai-card { padding: 6px 2px; gap: 3px; }
+.ai-stage.has-meme .ai-card img { width: 40px; height: 40px; }
+.ai-stage.has-meme .ai-card-name { display: none; }
+.ai-stage.has-meme .ai-card-how { font-size: 10px; }
+
+/* steps */
+.ai-stage.has-meme #aiStepsPanel { grid-column: 2; grid-row: 2; padding: 14px 16px 16px; }
+.ai-stage.has-meme .ai-steps { gap: 10px; }
+.ai-stage.has-meme .ai-steps li { grid-template-columns: 26px 1fr; gap: 8px; font-size: 15.5px; line-height: 1.3; }
+.ai-stage.has-meme .ai-steps em { width: 24px; height: 24px; font-size: 10px; }
+.ai-stage.has-meme .ai-steps em::before { inset: 4px; }
+
+/* rarity / drop window */
+.ai-stage.has-meme .ai-rare { grid-column: 2; grid-row: 3; flex: none; align-self: start; }
+.ai-stage.has-meme .ai-rare-num { margin-top: 0; font-size: 44px; }
+.ai-stage.has-meme .ai-rare-label { font-size: 13px; }
+.ai-stage.has-meme .ai-meter, .ai-stage.has-meme .ai-win-note { display: none; }
+.ai-stage.has-meme .ai-win-row { grid-template-columns: 62px 1fr; column-gap: 8px; padding: 7px 0; }
+.ai-stage.has-meme .ai-win-row small { font-size: 9px; letter-spacing: .14em; }
+.ai-stage.has-meme .ai-win-row b { font-size: 17px; }
+.ai-stage.has-meme .ai-win-row span { font-size: 11px; }
+
+/* footer + alien + chat bubbles */
+.ai-stage.has-meme .ai-foot { height: 44px; padding: 0 18px; font-size: 17px; }
+.ai-stage.has-meme .px-alien { left: 1764px !important; top: 888px !important; }
+.ai-stage.has-meme .px-alien .px-bubble { top: auto !important; bottom: calc(100% + 14px); left: auto !important; right: -14px !important; max-width: 266px !important; }
+.ai-stage.has-meme .px-alien .px-bubble::before { top: auto; bottom: -17px; left: auto !important; right: 40px; border-bottom-color: transparent; border-top: 9px solid var(--px-accent, #d9bf86); }
+.ai-stage.has-meme .px-alien.is-left::after { display: none; }
+.ai-stage.has-meme .echo-stack { right: 40px !important; left: auto !important; bottom: 298px !important; width: 280px; align-items: stretch; }
+.ai-stage.has-meme .echo-bubble { font-size: 16px; gap: 9px; padding: 7px 14px 7px 7px; overflow: hidden; }
+.ai-stage.has-meme .echo-bubble:not(:last-child) { display: none; }
+.ai-stage.has-meme .echo-av { width: 30px; height: 30px; font-size: 14px; }
+.ai-stage.has-meme .echo-name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+/* meme mode: the clock already shows the end → drop window only before the drop, and only its first row */
+.ai-stage.has-meme:not(.is-soon) .ai-rare.is-window { display: none !important; }
+.ai-stage.has-meme .ai-rare.is-window .ai-win-row ~ .ai-win-row { display: none; }
