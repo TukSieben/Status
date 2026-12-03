@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>ACE COMBAT 8 badges — BadgeStatus</title>
+  <!--
+    Full-screen stream view for the ACE COMBAT 8 badges in a calm tactical-HUD look (1920 × 1080).
+    Options: ?game=<category> · ?paid=0 (hide sub badges) · ?motion=0
+    Meme: MEME_AC8=<file> in the server's .env — the clip gets the big slot, the badge moves into the sidebar.
+  -->
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css?v=24">
+  <link rel="stylesheet" href="/assets/css/pages/acecombat.css?v=1">
+</head>
+<body class="ac-body">
+  <div class="ac-stage" id="stage">
+    <div class="ac-sky" aria-hidden="true">
+      <div class="ac-horizon"></div>
+      <div class="ac-heading" id="acHeading"></div>
+    </div>
+
+    <header class="ac-top">
+      <div class="ac-head">
+        <div class="ac-kicker"><span>Twitch badge</span><i></i><span id="acSortie">Mission active</span></div>
+        <h1 class="ac-title" id="acTitle">ACE COMBAT 8</h1>
+        <div class="ac-sub" id="acSub">Wings of Theve</div>
+      </div>
+      <div class="ac-clock ac-frame">
+        <div class="ac-label" id="acClockLabel">Ends in</div>
+        <div class="ac-clock-time" id="acClock">--</div>
+        <div class="ac-clock-date" id="acDate"></div>
+      </div>
+    </header>
+
+    <main class="ac-main" id="acMain">
+      <div class="ac-meme" id="acMeme" hidden></div>
+      <section class="ac-panel ac-frame ac-hero" id="acHero"></section>
+      <div class="ac-side">
+        <section class="ac-panel ac-frame" id="acStepsPanel">
+          <h2 class="ac-h2"><span>Briefing</span><small>How to get it</small></h2>
+          <ol class="ac-steps" id="acSteps"></ol>
+        </section>
+        <section class="ac-panel ac-frame ac-rare" id="acRare"></section>
+      </div>
+    </main>
+
+    <footer class="ac-foot ac-frame">
+      <div id="acCmd"></div>
+      <div class="ac-hunters" id="acHunters"></div>
+      <div class="ac-goal" id="acGoal"></div>
+      <div class="ac-brand"><img src="/assets/img/logo.png" alt="" width="32" height="32"><span>badgestatus.net</span></div>
+    </footer>
+  </div>
+  <script type="module" src="/assets/js/pages/acecombat.js?v=1"></script>
+</body>
+</html>
