@@ -142,16 +142,13 @@ function streamUi() {
   const name = el("a", "hs-name");
   name.href = CHANNEL_URL; name.target = "_blank"; name.rel = "noopener noreferrer";
   name.append(el("span", "hs-dot"), el("span", "", CHANNEL));
-  const shield = el("button", "hs-shield");
-  shield.type = "button";
-  shield.setAttribute("aria-label", "Pause or play");
   const bar = el("div", "hs-bar");
   const pp = el("button", "hs-btn hs-pp");
   pp.type = "button";
   const snd = el("button", "hs-btn hs-snd");
   snd.type = "button";
   bar.append(pp, snd);
-  ui.append(shield, name, bar);
+  ui.append(name, bar);
   box.append(ui);
 
   const paint = () => {
@@ -169,7 +166,6 @@ function streamUi() {
     paint();
   };
   pp.addEventListener("click", togglePlay);
-  shield.addEventListener("click", togglePlay);
   snd.addEventListener("click", () => {
     if (!player) return;
     playerState.muted = !playerState.muted;
@@ -197,6 +193,9 @@ async function startPlayer(frame) {
       autoplay: true, muted: true, controls: false,
     });
     const ui = streamUi();
+    // our name tag and buttons show once the video really plays (not over Twitch's "Start watching" notice)
+    const shown = () => $("heroStream").classList.add("has-video");
+    player.addEventListener(window.Twitch.Player.PLAYING, shown);
     player.addEventListener(window.Twitch.Player.PLAY, () => { playerState.paused = false; ui.paint(); });
     player.addEventListener(window.Twitch.Player.PAUSE, () => { playerState.paused = true; ui.paint(); });
   } catch {
@@ -220,6 +219,7 @@ function renderStream() {
     startPlayer(frame);
   } else if (!live && frame.firstChild) {
     frame.replaceChildren();
+    $("heroStream").classList.remove("has-video");
     player = null;
     playerState = { paused: false, muted: true };
     $("heroStream").querySelector(".hs-ui")?.remove();
