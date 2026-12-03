@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" class="pro look-b">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Every Twitch badge you can get right now | BadgeStatus</title>
+  <meta name="description" content="Every Twitch global badge you can get right now: what's free to watch, what needs a sub, what drops next and which ones you're missing.">
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css?v=36">
+  <link rel="stylesheet" href="/assets/css/components/stream.css?v=32">
+  <link rel="stylesheet" href="/assets/css/components/schedule.css?v=35">
+  <link rel="stylesheet" href="/assets/css/pages/next.css?v=1">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <div class="nav-left">
+        <a href="/" class="brand">
+          <img src="/assets/img/logo.png" alt="" width="22" height="22">
+          <span>BadgeStatus</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="/" class="nav-link">Home</a>
+          <a href="/badges/" class="nav-link">Badges</a>
+          <a href="/archive/" class="nav-link">Archive</a>
+          <a href="/compare/" class="nav-link">Compare</a>
+          <a href="/showcase/" class="nav-link">Showcase</a>
+          <a href="/updates/" class="nav-link">Updates</a>
+          <a href="/emotes/" class="nav-link">Emotes</a>
+          <a href="/next/#calendar" class="nav-link">Schedule</a>
+          <a href="https://www.twitch.tv/badgestatus" target="_blank" rel="noopener noreferrer" class="nav-link nav-stream" data-live-indicator><span class="stream-dot"></span><span data-live-label>Stream</span></a>
+          <a href="https://discord.com/invite/YWjK79aR9g" target="_blank" rel="noopener noreferrer" class="nav-link nav-social" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.946 2.418-2.157 2.418z"/></svg></a>
+          <a href="https://x.com/badgestatus_" target="_blank" rel="noopener noreferrer" class="nav-link nav-social" aria-label="X (Twitter)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main nx">
+    <!-- 1 · the answer in one sentence + "what am I missing" right here -->
+    <section class="wrap nx-hero">
+      <a class="nx-pill" href="#board"><span class="nx-pulse"></span><b id="nxLive">—</b>&nbsp;badges live now<span class="nx-pill-sep"></span><span id="nxSync">syncing…</span></a>
+      <h1>Every Twitch badge <br>you can get right now.</h1>
+      <p class="nx-sub">What's free, what needs a sub and what drops next. Every row tells you exactly what to do, in your time zone.</p>
+      <form class="nx-check" id="nxForm" autocomplete="off">
+        <span class="nx-check-pre">twitch.tv/</span>
+        <input type="text" id="nxUser" placeholder="your username" spellcheck="false" aria-label="Twitch username">
+        <button type="submit" id="nxBtn">Show what I'm missing</button>
+      </form>
+      <div class="nx-me hidden" id="nxMe">
+        <img id="nxMeImg" src="/assets/img/logo.png" alt="" width="22" height="22">
+        <span id="nxMeText"></span>
+        <a id="nxMeAll" href="/badges/">Full list</a>
+        <button type="button" id="nxMeClear" aria-label="Clear">Clear</button>
+      </div>
+      <p class="nx-note" id="nxNote">No login. Your name is never saved.</p>
+    </section>
+
+    <!-- 2 · the board: three columns, one per way to get a badge -->
+    <section class="wrap nx-board-wrap" id="board">
+      <div class="nx-tabs" role="tablist" aria-label="Badge lists">
+        <button type="button" class="nx-tab is-active" data-tab="watch"><i></i>Watch <b id="tWatch">0</b></button>
+        <button type="button" class="nx-tab" data-tab="sub"><i></i>Sub <b id="tSub">0</b></button>
+        <button type="button" class="nx-tab" data-tab="soon"><i></i>Soon <b id="tSoon">0</b></button>
+      </div>
+      <div class="nx-board">
+        <article class="nx-col is-watch is-shown" data-col="watch">
+          <header class="nx-col-head">
+            <span class="nx-kick"><i></i>Watch</span>
+            <div class="nx-count"><b id="cWatch">—</b><span id="lWatch">badges</span></div>
+            <p>Watch a stream in that category for the time shown.</p>
+          </header>
+          <div class="nx-rows" id="rWatch"></div>
+          <footer class="nx-col-foot" id="fWatch"></footer>
+        </article>
+        <article class="nx-col is-sub" data-col="sub">
+          <header class="nx-col-head">
+            <span class="nx-kick"><i></i>Sub</span>
+            <div class="nx-count"><b id="cSub">—</b><span id="lSub">badges</span></div>
+            <p>Sub or gift a sub to any streamer in that category.</p>
+          </header>
+          <div class="nx-rows" id="rSub"></div>
+          <footer class="nx-col-foot" id="fSub"></footer>
+        </article>
+        <article class="nx-col is-soon" data-col="soon">
+          <header class="nx-col-head">
+            <span class="nx-kick"><i></i>Soon</span>
+            <div class="nx-count"><b id="cSoon">—</b><span>coming next</span></div>
+            <p>Not live yet. The timer counts down to the start.</p>
+          </header>
+          <div class="nx-rows" id="rSoon"></div>
+          <div class="nx-ping">
+            <b>Never miss a drop</b>
+            <span>Get a ping the moment a new badge goes live.</span>
+            <div class="nx-ping-btns">
+              <a href="https://discord.com/invite/YWjK79aR9g" target="_blank" rel="noopener noreferrer">Discord</a>
+              <a href="https://x.com/badgestatus_" target="_blank" rel="noopener noreferrer">X</a>
+            </div>
+          </div>
+          <footer class="nx-col-foot" id="fSoon"></footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3 · how it works, for everyone who is new to badges -->
+    <section class="wrap nx-steps" aria-label="How it works">
+      <div class="nx-step"><span>01</span><h3>Pick a badge</h3><p>Every row above says what to do and how long you have.</p></div>
+      <div class="nx-step"><span>02</span><h3>Watch or sub on Twitch</h3><p>Any stream in that category counts. Watch badges need Drops turned on for the stream.</p></div>
+      <div class="nx-step"><span>03</span><h3>Wear it</h3><p>Claim it in your Drops inventory if Twitch asks, then pick it under Chat Identity.</p></div>
+    </section>
+
+    <!-- 4 · the calendar -->
+    <section class="wrap section nx-cal" id="calendar">
+      <div class="section-head">
+        <h2>Calendar</h2>
+      </div>
+      <div class="panel sched" id="scheduleRoot"></div>
+    </section>
+
+    <!-- 5 · our 24/7 stream -->
+    <section class="wrap nx-stream" id="nxStream">
+      <div class="nx-stream-text">
+        <span class="nx-kick is-live-kick" id="nxStreamKick"><i></i>24/7 stream</span>
+        <h2>Earn badges on our stream</h2>
+        <p>The BadgeStatus stream runs around the clock in badge categories. Watching or subbing there counts.</p>
+        <div class="nx-earn hidden" id="nxEarn"><small>Counts on the stream right now</small><div id="nxEarnList"></div></div>
+        <a class="nx-btn" href="https://www.twitch.tv/badgestatus" target="_blank" rel="noopener noreferrer">Open twitch.tv/badgestatus</a>
+      </div>
+      <div class="nx-stream-media" id="nxMedia">
+        <div class="nx-frame" id="nxFrame"></div>
+        <a class="nx-offline" id="nxOffline" href="https://www.twitch.tv/badgestatus" target="_blank" rel="noopener noreferrer">
+          <span class="nx-off-tag"><i></i>Offline</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="footer-links">badgestatus.net <a href="https://www.twitch.tv/badgestatus" target="_blank" rel="noopener noreferrer" class="footer-stream" data-live-indicator><span class="stream-dot"></span>twitch.tv/badgestatus</a> <a href="https://discord.com/invite/YWjK79aR9g" target="_blank" rel="noopener noreferrer" class="footer-stream footer-social"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.946 2.418-2.157 2.418z"/></svg>Discord</a> <a href="https://x.com/badgestatus_" target="_blank" rel="noopener noreferrer" class="footer-stream footer-social"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X</a></span>
+      <span class="footer-note">BadgeStatus is a fan project and is not affiliated with Twitch.</span>
+      <span class="muted" id="footerSync"></span>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/js/pages/next.js?v=1"></script>
+</body>
+</html>

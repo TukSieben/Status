@@ -12,14 +12,15 @@ try {
   if (want === "old") localStorage.removeItem(DESIGN_KEY);
   if (localStorage.getItem(DESIGN_KEY) === "t5") localStorage.setItem(DESIGN_KEY, "pro"); // earlier preview
 } catch {}
-let PRO = false;
-try { PRO = localStorage.getItem(DESIGN_KEY) === "pro"; } catch {}
+const NEXT = location.pathname.startsWith("/next/"); // new layout preview: always the new design, look B
+let PRO = NEXT;
+try { PRO = NEXT || localStorage.getItem(DESIGN_KEY) === "pro"; } catch {}
 document.documentElement.classList.toggle("pro", PRO);
 // design looks on top of the pro skin, to compare: ?look=a | b | c (remembered), ?look=0 clears it
 try {
   const lk = new URLSearchParams(location.search).get("look");
   if (lk) { if (/^[abc]$/.test(lk)) localStorage.setItem("bs-look", lk); else localStorage.removeItem("bs-look"); }
-  const look = localStorage.getItem("bs-look") || "b"; // B (grid spotlight) is the chosen look
+  const look = NEXT ? "b" : localStorage.getItem("bs-look") || "b"; // B (grid spotlight) is the chosen look
   if (PRO && look) document.documentElement.classList.add(`look-${look}`);
 } catch {}
 export const isNewDesign = () => PRO;
@@ -76,8 +77,8 @@ function proHome() {
 function proBar() {
   const b = el("div", "pro-bar");
   const back = el("a", "", "Back to old design");
-  back.href = `${location.pathname}?design=old`;
-  b.append("New design preview", back);
+  back.href = NEXT ? "/" : `${location.pathname}?design=old`;
+  b.append(NEXT ? "New layout preview" : "New design preview", back);
   document.body.append(b);
 }
 
