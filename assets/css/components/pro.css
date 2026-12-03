@@ -353,3 +353,23 @@ html.pro .hero-stream { align-self: center; }
 @media (max-width: 640px) {
   html.pro .hero { padding: 20px 16px; }
 }
+
+/* home stream: Twitch player without its overlay; our own name tag + pause and sound (home.js) */
+html.pro .hs-player { position: absolute; inset: 0; }
+html.pro .hs-ui { position: absolute; inset: 0; z-index: 2; }
+html.pro .hs-shield { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+html.pro .hs-name {
+  position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px;
+  border-radius: 7px; background: rgba(0, 0, 0, .62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; letter-spacing: -.01em;
+}
+html.pro .hs-name:hover { background: rgba(0, 0, 0, .8); }
+html.pro .hs-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+html.pro .hs-bar { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 6px; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
+html.pro .hero-stream:hover .hs-bar, html.pro .hero-stream.is-paused .hs-bar, html.pro .hs-ui:focus-within .hs-bar { opacity: 1; transform: none; }
+html.pro .hs-btn {
+  display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; cursor: pointer;
+  background: rgba(0, 0, 0, .62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; transition: background .12s;
+}
+html.pro .hs-btn:hover { background: rgba(0, 0, 0, .85); }
+@media (hover: none) { html.pro .hs-bar { opacity: 1; transform: none; } }
