@@ -162,6 +162,7 @@ function streamUi() {
     if (!player) return;
     const pause = !playerState.paused;
     playerState.paused = pause;
+    playerState.byUs = Date.now();
     pause ? player.pause() : player.play();
     paint();
   };
@@ -194,10 +195,15 @@ async function startPlayer(frame) {
     });
     const ui = streamUi();
     // our name tag and buttons show once the video really plays (not over Twitch's "Start watching" notice)
-    const shown = () => $("heroStream").classList.add("has-video");
-    player.addEventListener(window.Twitch.Player.PLAYING, shown);
+    // a pause we did not ask for = Twitch put its notice over the video: hide ours until it plays again
+    const box = $("heroStream");
+    player.addEventListener(window.Twitch.Player.PLAYING, () => { box.classList.add("has-video"); playerState.paused = false; ui.paint(); });
     player.addEventListener(window.Twitch.Player.PLAY, () => { playerState.paused = false; ui.paint(); });
-    player.addEventListener(window.Twitch.Player.PAUSE, () => { playerState.paused = true; ui.paint(); });
+    player.addEventListener(window.Twitch.Player.PAUSE, () => {
+      if (Date.now() - (playerState.byUs || 0) > 2000) box.classList.remove("has-video");
+      playerState.paused = true;
+      ui.paint();
+    });
   } catch {
     // embed script blocked: plain player without Twitch's controls and info
     const iframe = document.createElement("iframe");
