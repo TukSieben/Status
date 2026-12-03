@@ -3,68 +3,24 @@
 // The static <nav> in every page stays as the no-JS / search engine fallback; this replaces it on load.
 import { el, badgeHref, statusOf } from "./utils.js";
 
-/* ---------- new design preview ("t5"): ?design=new turns it on for this browser, ?design=old turns it off ---------- */
-const T5_KEY = "bs-design";
+/* ---------- new design preview ("pro" skin): ?design=new turns it on for this browser, ?design=old turns it off.
+   Same pages, same structure; only the look changes (html.pro + pro.css). ---------- */
+const DESIGN_KEY = "bs-design";
 try {
   const want = new URLSearchParams(location.search).get("design");
-  if (want === "new") localStorage.setItem(T5_KEY, "t5");
-  if (want === "old") localStorage.removeItem(T5_KEY);
+  if (want === "new") localStorage.setItem(DESIGN_KEY, "pro");
+  if (want === "old") localStorage.removeItem(DESIGN_KEY);
+  if (localStorage.getItem(DESIGN_KEY) === "t5") localStorage.setItem(DESIGN_KEY, "pro"); // earlier preview
 } catch {}
-let T5 = false;
-try { T5 = localStorage.getItem(T5_KEY) === "t5"; } catch {}
-if (T5) {
-  document.documentElement.classList.add("t5");
-  if (location.pathname === "/" || location.pathname === "/index.html") location.replace(`/preview/${location.hash}`);
-}
-export const isNewDesign = () => T5;
+let PRO = false;
+try { PRO = localStorage.getItem(DESIGN_KEY) === "pro"; } catch {}
+document.documentElement.classList.toggle("pro", PRO);
+export const isNewDesign = () => PRO;
 
-const T5_LINKS = [["Badges", "/badges/"], ["Archive", "/archive/"], ["Updates", "/updates/"], ["Emotes", "/emotes/"], ["Showcase", "/showcase/"], ["Compare", "/compare/"]];
-export function t5Header() {
-  const top = el("header", "t5-top");
-  const inner = el("div", "t5-wrap t5-top-in");
-  const brand = el("a", "t5-brand");
-  brand.href = "/preview/";
-  const logo = el("img"); logo.src = "/assets/img/logo.png"; logo.alt = ""; logo.width = 20; logo.height = 20;
-  brand.append(logo, "BadgeStatus");
-  const nav = el("nav", "t5-nav");
-  nav.setAttribute("aria-label", "Primary");
-  for (const [label, href] of T5_LINKS) {
-    const a = el("a", PATH.startsWith(href) || (href === "/badges/" && (PATH.startsWith("/badge/") || PATH.startsWith("/c/"))) ? "is-on" : "", label);
-    a.href = href;
-    nav.append(a);
-  }
-  const right = el("div", "t5-right");
-  const k = el("button", "t5-kbd", navigator.platform.includes("Mac") ? "Search ⌘K" : "Search  Ctrl K");
-  k.type = "button";
-  k.addEventListener("click", () => palette.open());
-  const live = el("a", "t5-live");
-  live.href = TWITCH; live.target = "_blank"; live.rel = "noopener noreferrer";
-  live.append(el("i"), el("span", "", "Stream"));
-  const menu = el("button", "t5-menu", "Menu");
-  menu.type = "button";
-  menu.setAttribute("aria-expanded", "false");
-  menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(top.classList.toggle("is-open"))));
-  right.append(k, live, menu);
-  inner.append(brand, nav, right);
-  top.append(inner);
-  liveState(live, true);
-  return top;
-}
-export function t5Footer(syncId = "footerSync") {
-  const f = el("footer", "t5-foot");
-  const inner = el("div", "t5-wrap t5-foot-in");
-  const links = el("span");
-  const a = (t, h) => { const x = el("a", "", t); x.href = h; x.target = "_blank"; x.rel = "noopener noreferrer"; return x; };
-  links.append(a("Twitch", TWITCH), " · ", a("Discord", DISCORD), " · ", a("X", X));
-  const sync = el("span"); sync.id = syncId;
-  inner.append(el("span", "", "badgestatus.net · fan project, not affiliated with Twitch"), links, sync);
-  f.append(inner);
-  return f;
-}
-export function t5Bar() {
-  const b = el("div", "t5-pbar");
+function proBar() {
+  const b = el("div", "pro-bar");
   const back = el("a", "", "Back to old design");
-  back.href = "/?design=old";
+  back.href = `${location.pathname}?design=old`;
   b.append("New design preview", back);
   document.body.append(b);
 }
@@ -137,16 +93,8 @@ function left(ms) {
 
 /* ---------- bar ---------- */
 function build() {
-  const header = document.querySelector(T5 ? "header.nav, header[data-t5]" : "header.nav");
-  if (T5 && header) {
-    header.replaceWith(t5Header());
-    const oldFoot = document.querySelector("footer.footer, footer[data-t5]");
-    const syncText = oldFoot?.querySelector("#footerSync")?.textContent || "";
-    if (oldFoot) { oldFoot.querySelector("#footerSync")?.removeAttribute("id"); oldFoot.replaceWith(t5Footer()); }
-    const s = document.getElementById("footerSync"); if (s && syncText) s.textContent = syncText;
-    t5Bar();
-    return;
-  }
+  const header = document.querySelector("header.nav");
+  if (PRO && !document.querySelector(".pro-bar")) proBar();
   if (!header || header.dataset.v2) return;
   header.dataset.v2 = "1";
   header.classList.add("nv");
@@ -236,7 +184,7 @@ function build() {
 }
 
 /* ---------- live pill: viewers + game ---------- */
-async function liveState(node, t5 = false) {
+async function liveState(node) {
   try {
     const r = await fetch("https://gql.twitch.tv/gql", {
       method: "POST",
@@ -247,7 +195,6 @@ async function liveState(node, t5 = false) {
     if (!s?.id) return;
     node.classList.add("is-live");
     (node.querySelector(".nv-live-label") || node.querySelector("span")).textContent = `Live · ${new Intl.NumberFormat("en-US", { notation: "compact" }).format(s.viewersCount)}`;
-    void t5;
     node.title = `Live now${s.game?.displayName ? ` — ${s.game.displayName}` : ""}`;
   } catch {}
 }

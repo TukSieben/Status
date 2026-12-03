@@ -42,7 +42,7 @@ async function marquee() {
     a.href = badgeHref(b);
     const i = el("img"); i.src = b.image2x || b.image4x; i.alt = ""; i.width = 30; i.height = 30; i.loading = "lazy";
     const free = b.cost === "free";
-    a.append(i, el("b", "", b.title), el("span", free ? "fx-free" : "fx-paid", free ? "FREE" : "PAID"), el("small", "", left(Date.parse(b.endAt))));
+    a.append(i, el("b", "", b.title), el("span", free ? "fx-free" : "fx-paid", free ? "Free" : "Paid"), el("small", "", left(Date.parse(b.endAt))));
     return a;
   };
   const wrap = el("section", "fx-marquee");
@@ -55,6 +55,6 @@ async function marquee() {
   hero.after(wrap);
 }
 
-const start = () => { if (document.documentElement.classList.contains("t5")) return; reveal(); marquee(); };
+const start = () => { if (!document.documentElement.classList.contains("pro")) reveal(); marquee(); };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
 else start();
