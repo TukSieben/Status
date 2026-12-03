@@ -54,7 +54,40 @@ function rarestOwned() {
     .slice(0, 3);
 }
 
+/* ---------- badge rank + estimated cost: card picture from the PotatBotat API ----------
+   Their JSON API only answers potat.app (CORS), the card picture works anywhere. Currency follows the browser language. */
+function cardCurrency() {
+  const lang = String(navigator.languages?.[0] || navigator.language || "").toLowerCase();
+  if (lang === "en-gb") return "GBP";
+  const [l, region = ""] = lang.split("-");
+  const euro = ["de", "fr", "es", "it", "nl", "pt", "fi", "el", "sk", "sl", "et", "lv", "lt", "hr", "mt", "lb", "ga"];
+  if (euro.includes(l) || ["at", "be", "ie", "lu"].includes(region)) return "EUR";
+  return "USD";
+}
+
+function renderPotat() {
+  const box = $("potatBox");
+  if (!state.user) {
+    box.classList.add("hidden");
+    box.dataset.login = "";
+    return;
+  }
+  const login = state.user.login;
+  if (box.dataset.login === login) return;
+  box.dataset.login = login;
+  const page = `https://potat.app/badges/twitch/${encodeURIComponent(login)}`;
+  $("potatLink").href = page;
+  $("potatMore").href = page;
+  const image = $("potatImg");
+  box.classList.add("is-loading");
+  box.classList.remove("hidden");
+  image.onload = () => box.classList.remove("is-loading");
+  image.onerror = () => box.classList.add("hidden"); // account not in their data (yet)
+  image.src = `https://api.potat.app/badges/card.png?platform=twitch&user=${encodeURIComponent(login)}&style=compact&currency=${cardCurrency()}`;
+}
+
 function renderRarest() {
+  renderPotat();
   const list = state.user ? rarestOwned() : [];
   $("rareBox").classList.toggle("hidden", !state.user);
   if (!state.user) return;
