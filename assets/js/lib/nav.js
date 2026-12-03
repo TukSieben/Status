@@ -31,6 +31,41 @@ function proFooter() {
   inner.prepend(nav);
 }
 
+/** pro skin, home page: the three numbers become a quiet stats bar under the top strip; the schedule shows the
+    first rows with a "Show all" switch. Moves the existing nodes, so home.js keeps updating them. */
+function proHome() {
+  const meta = document.getElementById("heroMeta");
+  const hero = meta?.closest(".hero");
+  if (meta && hero && !document.querySelector(".pro-stats")) {
+    const bar = el("div", "pro-stats");
+    hero.after(bar);
+    bar.append(meta);
+    const label = (span, text) => {
+      if (!span) return;
+      for (const n of [...span.childNodes]) if (n.nodeType === 3) n.remove();
+      span.append(el("small", "", text));
+    };
+    const spans = meta.querySelectorAll(":scope > span");
+    label(spans[0], "Live now");
+    label(spans[1], "Coming soon");
+    label(spans[2], "Next drop");
+    const link = el("a", "pro-stats-link", "All badges →");
+    link.href = "/badges/";
+    bar.append(link);
+  }
+  const root = document.getElementById("scheduleRoot");
+  const head = root?.closest("section")?.querySelector(".section-head");
+  if (root && head && !head.querySelector(".pro-sched-all")) {
+    const btn = el("button", "box-link pro-sched-all", "Show all");
+    btn.type = "button";
+    btn.addEventListener("click", () => {
+      const all = root.classList.toggle("is-all");
+      btn.textContent = all ? "Show less" : "Show all";
+    });
+    head.append(btn);
+  }
+}
+
 function proBar() {
   const b = el("div", "pro-bar");
   const back = el("a", "", "Back to old design");
@@ -143,6 +178,7 @@ function build() {
     if (["/badges/", "/archive/", "/badge/", "/c/", "/compare/"].some((p) => PATH.startsWith(p))) b.classList.add("is-active");
     links.append(b, item("Schedule", "/#schedule"), item("Emotes", "/emotes/"), item("Updates", "/updates/"));
     proFooter();
+    proHome();
   } else {
     links.append(item("Home", "/"), badgesBtn, item("Updates", "/updates/"), item("Emotes", "/emotes/"), item("Showcase", "/showcase/"), item("Schedule", "/#schedule"));
   }
