@@ -19,7 +19,7 @@ document.documentElement.classList.toggle("pro", PRO);
 try {
   const lk = new URLSearchParams(location.search).get("look");
   if (lk) { if (/^[abc]$/.test(lk)) localStorage.setItem("bs-look", lk); else localStorage.removeItem("bs-look"); }
-  const look = localStorage.getItem("bs-look");
+  const look = localStorage.getItem("bs-look") || "b"; // B (grid spotlight) is the chosen look
   if (PRO && look) document.documentElement.classList.add(`look-${look}`);
 } catch {}
 export const isNewDesign = () => PRO;

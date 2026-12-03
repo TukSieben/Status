@@ -113,3 +113,19 @@ html.pro.look-c .section-head h2 { color: #f1edff; }
 html.pro.look-c .section-head .box-link, html.pro.look-c .pro-stats-link, html.pro.look-c .pro-sched-all { color: var(--violet); }
 html.pro.look-c .tag.is-paid::before { background: #c4a7ff; }
 html.pro.look-c .footer { background: transparent; border-top-color: rgba(167, 139, 250, .12); }
+
+/* ---------- B on every page ---------- */
+html.pro.look-b .panel, html.pro.look-b .card, html.pro.look-b .up-card, html.pro.look-b .em-tile, html.pro.look-b .up-stat, html.pro.look-b .em-stat {
+  background: linear-gradient(180deg, #0d0d0f, #09090a); border-color: var(--line); border-radius: 12px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .045);
+}
+html.pro.look-b .hero { background: none; border: 0; box-shadow: none; border-radius: 0; }
+html.pro.look-b .card:hover, html.pro.look-b a.up-card:hover, html.pro.look-b .em-tile:hover { background: linear-gradient(180deg, #131316, #0c0c0e); border-color: var(--line-2); }
+html.pro.look-b .card-img, html.pro.look-b .up-pic, html.pro.look-b .em-pic { background: rgba(255, 255, 255, .035); border-radius: 10px; }
+html.pro.look-b .card-meta { border-top-color: #18181c; }
+html.pro.look-b .search-field { background: #0b0b0d; border-color: var(--line); }
+html.pro.look-b .search-field:focus-within { border-color: #3a3a42; box-shadow: 0 0 0 3px rgba(255, 255, 255, .05); }
+html.pro.look-b .chips { background: #0b0b0d; border-color: var(--line); }
+html.pro.look-b .chip.is-active { background: #1a1a1e; border-color: #2e2e35; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
+html.pro.look-b .page-head h1, html.pro.look-b .up-hero h1, html.pro.look-b .em-hero h1 { letter-spacing: -.035em; }
+html.pro.look-b .em-tools, html.pro.look-b .up-tools { background: rgba(0, 0, 0, .75); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+html.pro.look-b .nv-mega-inner > *, html.pro.look-b .nv-pal-box, html.pro.look-b .nv-sheet-box { background: #0b0b0d; border-color: var(--line-2); }
