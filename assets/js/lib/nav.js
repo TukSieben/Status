@@ -15,6 +15,13 @@ try {
 let PRO = false;
 try { PRO = localStorage.getItem(DESIGN_KEY) === "pro"; } catch {}
 document.documentElement.classList.toggle("pro", PRO);
+// design looks on top of the pro skin, to compare: ?look=a | b | c (remembered), ?look=0 clears it
+try {
+  const lk = new URLSearchParams(location.search).get("look");
+  if (lk) { if (/^[abc]$/.test(lk)) localStorage.setItem("bs-look", lk); else localStorage.removeItem("bs-look"); }
+  const look = localStorage.getItem("bs-look");
+  if (PRO && look) document.documentElement.classList.add(`look-${look}`);
+} catch {}
 export const isNewDesign = () => PRO;
 
 /** pro skin: every page once more in the footer, quiet and in one line */

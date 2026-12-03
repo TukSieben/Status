@@ -1,0 +1,115 @@
+/* Three looks on top of the calm "pro" layout — same structure and sizes, more character.
+   html.pro.look-a  Aurora glass   · soft violet light at the top, frosted cards, gradient headline
+   html.pro.look-b  Grid spotlight · black, dotted grid fading out, crisp cards, one green accent
+   html.pro.look-c  Brand purple   · the channel's purple: tinted cards, purple actions, green for free */
+
+/* ============================== A · Aurora glass ============================== */
+html.pro.look-a { --line: rgba(255, 255, 255, .08); --line-2: rgba(255, 255, 255, .14); --text-2: #a7a7b4; --text-3: #6f6f7c; }
+html.pro.look-a body {
+  background:
+    radial-gradient(1100px 520px at 50% -200px, rgba(132, 104, 255, .30), transparent 70%),
+    radial-gradient(640px 360px at 90% -140px, rgba(64, 180, 255, .13), transparent 70%),
+    #08080b;
+  background-repeat: no-repeat;
+}
+html.pro.look-a header.nav.nv { background: rgba(8, 8, 11, .55); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); border-bottom-color: rgba(255, 255, 255, .06); }
+html.pro.look-a .nv-link.is-active { color: #fff; }
+html.pro.look-a .nv-glide { background: rgba(255, 255, 255, .07); }
+html.pro.look-a .hero {
+  padding: 28px; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .018));
+  border: 1px solid rgba(255, 255, 255, .09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 40px 90px -50px rgba(132, 104, 255, .55);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+html.pro.look-a .hero h1 { background: linear-gradient(180deg, #fff 25%, #c2bae6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html.pro.look-a .hero-stream { border-color: rgba(255, 255, 255, .1); box-shadow: 0 20px 50px -25px rgba(0, 0, 0, .8); }
+html.pro.look-a .btn-white { box-shadow: 0 8px 28px -10px rgba(255, 255, 255, .45); }
+html.pro.look-a .search-field { background: rgba(0, 0, 0, .35); border-color: rgba(255, 255, 255, .1); }
+html.pro.look-a .pro-stats { margin-top: -16px; padding: 0 20px; border: 1px solid rgba(255, 255, 255, .07); border-radius: 12px; background: rgba(255, 255, 255, .025); }
+html.pro.look-a .pro-stats .meta-line > span { border-right-color: rgba(255, 255, 255, .07); }
+html.pro.look-a .mini-list, html.pro.look-a .sched {
+  border: 1px solid rgba(255, 255, 255, .08); border-radius: 14px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .015));
+}
+html.pro.look-a .mini-row { padding: 0 14px; }
+html.pro.look-a .mini-row:hover { background: rgba(255, 255, 255, .045); }
+html.pro.look-a .mini-img { width: 30px; height: 30px; padding: 3px; border-radius: 8px; background: rgba(255, 255, 255, .06); }
+html.pro.look-a .sched-legend { padding: 12px 16px; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+html.pro.look-a .sched-bar { border-radius: 7px; }
+html.pro.look-a .sched-bar.is-free { background: linear-gradient(90deg, rgba(74, 222, 128, .24), rgba(74, 222, 128, .05)); }
+html.pro.look-a .sched-bar.is-paid { background: linear-gradient(90deg, rgba(242, 181, 68, .24), rgba(242, 181, 68, .05)); }
+html.pro.look-a .sched-bar.is-mixed { background: linear-gradient(90deg, rgba(125, 181, 247, .26), rgba(125, 181, 247, .05)); }
+html.pro.look-a .section-head .box-link, html.pro.look-a .pro-stats-link, html.pro.look-a .pro-sched-all { color: #b4a8ff; }
+html.pro.look-a .footer { background: transparent; border-top-color: rgba(255, 255, 255, .06); }
+
+/* ============================== B · Grid spotlight ============================== */
+html.pro.look-b { --bg: #000; --panel: #0b0b0d; --line: #1c1c20; --line-2: #2a2a30; }
+html.pro.look-b body { background: #000; }
+html.pro.look-b body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, .13) 1px, transparent 1.3px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, #000 25%, transparent 75%); mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, #000 25%, transparent 75%);
+}
+html.pro.look-b body::after {
+  content: ""; position: fixed; left: 50%; top: -260px; width: 900px; height: 520px; margin-left: -450px; pointer-events: none; z-index: 0;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .09), transparent);
+}
+html.pro.look-b .main, html.pro.look-b .footer { position: relative; z-index: 1; }
+html.pro.look-b header.nav.nv { background: rgba(0, 0, 0, .7); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+html.pro.look-b .hero h1 { font-size: 28px; letter-spacing: -.035em; }
+html.pro.look-b .hero-stream { border-radius: 12px; border-color: #26262b; box-shadow: 0 0 0 6px rgba(255, 255, 255, .025); }
+html.pro.look-b .btn-white { background: #fff; }
+/* stats: three small cards */
+html.pro.look-b .pro-stats { border: 0; margin-top: -8px; gap: 12px; }
+html.pro.look-b .pro-stats .meta-line { gap: 12px; }
+html.pro.look-b .pro-stats .meta-line > span, html.pro.look-b .pro-stats .meta-line > span:not(.hidden) ~ span:not(.hidden) {
+  min-width: 170px; margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px;
+  background: linear-gradient(180deg, #101013, #0a0a0c); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); flex-direction: column-reverse;
+}
+html.pro.look-b .pro-stats .meta-line > span:last-child { border-right: 1px solid var(--line); }
+html.pro.look-b .pro-stats small { font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+html.pro.look-b .pro-stats b, html.pro.look-b .pro-stats .timer { font-size: 20px; }
+html.pro.look-b .mini-list, html.pro.look-b .sched { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: linear-gradient(180deg, #0c0c0e, #08080a); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04); }
+html.pro.look-b .mini-row { padding: 0 14px; }
+html.pro.look-b .mini-row:hover { background: #121215; }
+html.pro.look-b .sched-legend { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+html.pro.look-b .sched-bar { border-radius: 6px; background: #131316 !important; box-shadow: inset 0 0 0 1px #202025; }
+html.pro.look-b .sched-bar.is-free { border-left-color: #4ade80; }
+html.pro.look-b .sched-bar.is-paid { border-left-color: #f2b544; }
+html.pro.look-b .sched-bar.is-mixed { border-left-color: #7db5f7; }
+html.pro.look-b .sched-bar:hover { background: #18181c !important; }
+html.pro.look-b .footer { background: #000; }
+
+/* ============================== C · Brand purple ============================== */
+html.pro.look-c { --bg: #0a0812; --panel: rgba(139, 92, 246, .045); --line: rgba(167, 139, 250, .14); --line-2: rgba(167, 139, 250, .26); --text-2: #aaa3c2; --text-3: #716a8c; --violet: #a78bfa; }
+html.pro.look-c body { background: linear-gradient(180deg, #160f2b 0, #0a0812 460px) no-repeat, #0a0812; }
+html.pro.look-c header.nav.nv { background: rgba(10, 8, 18, .7); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom-color: rgba(167, 139, 250, .12); }
+html.pro.look-c .nv-glide { background: rgba(167, 139, 250, .14); }
+html.pro.look-c .nv-link.is-active { color: #e4dcff; }
+html.pro.look-c .nv-search { background: rgba(167, 139, 250, .06); border-color: rgba(167, 139, 250, .16); }
+html.pro.look-c .hero { position: relative; }
+html.pro.look-c .hero::before {
+  content: ""; position: absolute; left: -40px; top: -60px; width: 420px; height: 260px; pointer-events: none; z-index: -1;
+  background: radial-gradient(closest-side, rgba(139, 92, 246, .28), transparent);
+}
+html.pro.look-c .hero h1 { background: linear-gradient(90deg, #fff 0%, #ddd3ff 55%, #b79cff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html.pro.look-c .btn-white { background: linear-gradient(180deg, #9b6bff, #7c3aed); color: #fff; box-shadow: 0 8px 24px -10px rgba(124, 58, 237, .9), inset 0 1px 0 rgba(255, 255, 255, .2); }
+html.pro.look-c .btn-white:hover { background: linear-gradient(180deg, #a77dff, #8447f0); }
+html.pro.look-c .search-field { background: rgba(10, 8, 18, .6); border-color: rgba(167, 139, 250, .2); }
+html.pro.look-c .search-field:focus-within { border-color: rgba(167, 139, 250, .5); box-shadow: 0 0 0 3px rgba(139, 92, 246, .15); }
+html.pro.look-c .hero-stream { border-color: rgba(167, 139, 250, .22); border-radius: 12px; }
+html.pro.look-c .pro-stats { border-color: rgba(167, 139, 250, .14); }
+html.pro.look-c .pro-stats b, html.pro.look-c .pro-stats .timer { color: #e4dcff; }
+html.pro.look-c .pro-stats #heroActive { color: #4ade80; }
+html.pro.look-c .mini-list, html.pro.look-c .sched { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: rgba(139, 92, 246, .04); }
+html.pro.look-c .mini-row { padding: 0 14px; }
+html.pro.look-c .mini-row:hover { background: rgba(139, 92, 246, .08); }
+html.pro.look-c .mini-row + .mini-row { border-top-color: rgba(167, 139, 250, .1); }
+html.pro.look-c .sched-legend { padding: 12px 16px; border-bottom: 1px solid rgba(167, 139, 250, .1); }
+html.pro.look-c .sched-day.is-today { background: rgba(139, 92, 246, .14); color: #fff; }
+html.pro.look-c .sched-bar { border-radius: 7px; }
+html.pro.look-c .section-head h2 { color: #f1edff; }
+html.pro.look-c .section-head .box-link, html.pro.look-c .pro-stats-link, html.pro.look-c .pro-sched-all { color: var(--violet); }
+html.pro.look-c .tag.is-paid::before { background: #c4a7ff; }
+html.pro.look-c .footer { background: transparent; border-top-color: rgba(167, 139, 250, .12); }
