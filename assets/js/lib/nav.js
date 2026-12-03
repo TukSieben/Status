@@ -12,17 +12,9 @@ try {
   if (want === "old") localStorage.removeItem(DESIGN_KEY);
   if (localStorage.getItem(DESIGN_KEY) === "t5") localStorage.setItem(DESIGN_KEY, "pro"); // earlier preview
 } catch {}
-const NEXT = location.pathname.startsWith("/next/"); // new layout preview: always the new design, look B
-let PRO = NEXT;
-try { PRO = NEXT || localStorage.getItem(DESIGN_KEY) === "pro"; } catch {}
+let PRO = false;
+try { PRO = localStorage.getItem(DESIGN_KEY) === "pro"; } catch {}
 document.documentElement.classList.toggle("pro", PRO);
-// design looks on top of the pro skin, to compare: ?look=a | b | c (remembered), ?look=0 clears it
-try {
-  const lk = new URLSearchParams(location.search).get("look");
-  if (lk) { if (/^[abc]$/.test(lk)) localStorage.setItem("bs-look", lk); else localStorage.removeItem("bs-look"); }
-  const look = NEXT ? "b" : localStorage.getItem("bs-look") || "b"; // B (grid spotlight) is the chosen look
-  if (PRO && look) document.documentElement.classList.add(`look-${look}`);
-} catch {}
 export const isNewDesign = () => PRO;
 
 /** pro skin: every page once more in the footer, quiet and in one line */
@@ -39,46 +31,11 @@ function proFooter() {
   inner.prepend(nav);
 }
 
-/** pro skin, home page: the three numbers become a quiet stats bar under the top strip; the schedule shows the
-    first rows with a "Show all" switch. Moves the existing nodes, so home.js keeps updating them. */
-function proHome() {
-  const meta = document.getElementById("heroMeta");
-  const hero = meta?.closest(".hero");
-  if (meta && hero && !document.querySelector(".pro-stats")) {
-    const bar = el("div", "pro-stats");
-    hero.after(bar);
-    bar.append(meta);
-    const label = (span, text) => {
-      if (!span) return;
-      for (const n of [...span.childNodes]) if (n.nodeType === 3) n.remove();
-      span.append(el("small", "", text));
-    };
-    const spans = meta.querySelectorAll(":scope > span");
-    label(spans[0], "Live now");
-    label(spans[1], "Coming soon");
-    label(spans[2], "Next drop");
-    const link = el("a", "pro-stats-link", "All badges →");
-    link.href = "/badges/";
-    bar.append(link);
-  }
-  const root = document.getElementById("scheduleRoot");
-  const head = root?.closest("section")?.querySelector(".section-head");
-  if (root && head && !head.querySelector(".pro-sched-all")) {
-    const btn = el("button", "box-link pro-sched-all", "Show all");
-    btn.type = "button";
-    btn.addEventListener("click", () => {
-      const all = root.classList.toggle("is-all");
-      btn.textContent = all ? "Show less" : "Show all";
-    });
-    head.append(btn);
-  }
-}
-
 function proBar() {
   const b = el("div", "pro-bar");
   const back = el("a", "", "Back to old design");
-  back.href = NEXT ? "/" : `${location.pathname}?design=old`;
-  b.append(NEXT ? "New layout preview" : "New design preview", back);
+  back.href = `${location.pathname}?design=old`;
+  b.append("New design preview", back);
   document.body.append(b);
 }
 
@@ -186,7 +143,6 @@ function build() {
     if (["/badges/", "/archive/", "/badge/", "/c/", "/compare/"].some((p) => PATH.startsWith(p))) b.classList.add("is-active");
     links.append(b, item("Schedule", "/#schedule"), item("Emotes", "/emotes/"), item("Updates", "/updates/"));
     proFooter();
-    proHome();
   } else {
     links.append(item("Home", "/"), badgesBtn, item("Updates", "/updates/"), item("Emotes", "/emotes/"), item("Showcase", "/showcase/"), item("Schedule", "/#schedule"));
   }
