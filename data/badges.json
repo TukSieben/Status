@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-03T09:22:32Z",
+  "syncedAt": "2026-12-03T09:37:32Z",
   "totalBadges": 627,
   "uniqueSets": 497,
   "trackedOwners": 414,
   "activeNow": 24,
-  "upcoming": 2,
+  "upcoming": 3,
   "badges": [
     {
       "setID": "007-gun-barrel",
@@ -395,8 +395,8 @@
       "year": null,
       "userCount": null,
       "percentage": null,
-      "startAt": null,
-      "endAt": null,
+      "startAt": "2026-12-04T08:00:00.000Z",
+      "endAt": "2026-12-19T07:58:00.000Z",
       "eventName": "Aion 2 Season 2 Launch",
       "game": "AION 2",
       "objective": "Subscribe (Tier 1) or Gift 1 Tier 1 Sub in AION 2",
@@ -409,7 +409,7 @@
       "firstSeen": "2026-12-03T02:30:27.092Z",
       "lastUpdated": "2026-12-03T02:37:33Z",
       "isInitialSeed": false,
-      "color": null
+      "color": "#21daf2"
     },
     {
       "setID": "alliance",
@@ -8126,8 +8126,8 @@
       "startAt": null,
       "endAt": null,
       "eventName": "Capcom",
-      "game": "Capcom",
-      "objective": "Subscribe (Tier 1) or Gift 1 Tier 1 Sub in Capcom",
+      "game": "RESIDENT EVIL: requiem, Street Fighter 6 (+1 categories)",
+      "objective": "Subscribe (Tier 1) or Gift 1 Tier 1 Sub in RESIDENT EVIL: requiem, Street Fighter 6 (+1 categories)",
       "channels": [],
       "image1x": "https://static-cdn.jtvnw.net/badges/v1/a26e8324-4b69-47ae-9624-71c6e8d639ee/1",
       "image2x": "https://static-cdn.jtvnw.net/badges/v1/a26e8324-4b69-47ae-9624-71c6e8d639ee/2",
