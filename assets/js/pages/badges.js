@@ -26,6 +26,7 @@ const state = {
   user: null,
   ownedSetIDs: new Set(),
   ownedUuids: new Set(),
+  earned: [], // the checked user's global badges (setID, version, image)
   channel: null,
 };
 
@@ -54,40 +55,156 @@ function rarestOwned() {
     .slice(0, 3);
 }
 
-/* ---------- badge rank + estimated cost: card picture from the PotatBotat API ----------
-   Their JSON API only answers potat.app (CORS), the card picture works anywhere. Currency follows the browser language. */
-function cardCurrency() {
-  const lang = String(navigator.languages?.[0] || navigator.language || "").toLowerCase();
-  if (lang === "en-gb") return "GBP";
-  const [l, region = ""] = lang.split("-");
-  const euro = ["de", "fr", "es", "it", "nl", "pt", "fi", "el", "sk", "sl", "et", "lv", "lt", "hr", "mt", "lb", "ga"];
-  if (euro.includes(l) || ["at", "be", "ie", "lu"].includes(region)) return "EUR";
-  return "USD";
+/* ---------- collection: totals, estimated cost, years (all from Twitch + our badge data) ---------- */
+const SUB_USD = 5.99; // one Tier 1 sub in the US
+const WORDS = { one: 1, a: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+
+/** Estimated price of a paid badge in USD, or null if we can't tell (bits, Prime, specials) */
+export function priceUsd(b) {
+  if (!b || b.cost !== "paid") return null;
+  const o = (b.objective || "").toLowerCase();
+  const d = (b.description || "").toLowerCase();
+  let m;
+  if ((m = d.match(/\$\s?(\d+(?:\.\d+)?)/))) return Number(m[1]); // "donating $5 or more"
+  if ((m = o.match(/gift\s+(\d+)\s+tier\s*1/))) return Number(m[1]) * SUB_USD; // "Gift 3 Tier 1 Subs"
+  if ((m = o.match(/(\d+)x\s+tier\s*1/))) return Number(m[1]) * SUB_USD;
+  if (/subscribe|tier\s*1/.test(o)) return SUB_USD;
+  // "gifting two subs", "subscribing or gifting three times"
+  if ((m = d.match(/\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(?:times|subs\b|subscriptions)/)) && /sub|gift/.test(d)) return (WORDS[m[1]] ?? Number(m[1])) * SUB_USD;
+  if (/subscri|subbing|subbed|\bsubs?\b/.test(d)) return SUB_USD; // "purchasing a subscription", "gifted a sub"
+  return null;
 }
 
-function renderPotat() {
-  const box = $("potatBox");
-  if (!state.user) {
-    box.classList.add("hidden");
-    box.dataset.login = "";
-    return;
+/** Year a badge came out: its start date, a year in its name/text, or when we first saw it */
+function badgeYear(b) {
+  if (b.startAt) return Number(b.startAt.slice(0, 4));
+  const m = `${b.title} ${b.description || ""}`.match(/\b(201[1-9]|202\d)\b/);
+  if (m) return Number(m[1]);
+  if (b.firstSeen && !b.isInitialSeed) return Number(b.firstSeen.slice(0, 4));
+  return null;
+}
+
+/** The checked user's badges matched to our data: one entry per badge (set + version) */
+function ownedEntries() {
+  const byUuid = new Map();
+  const bySet = new Map();
+  for (const b of state.badges) {
+    const u = extractUuid(img(b));
+    if (u && !byUuid.has(u)) byUuid.set(u, b);
+    if (!bySet.has(`${b.setID}/${b.version}`)) bySet.set(`${b.setID}/${b.version}`, b);
+    if (!bySet.has(b.setID)) bySet.set(b.setID, b);
   }
+  const seen = new Set();
+  const out = [];
+  for (const e of state.earned) {
+    const key = `${e.setID}/${e.version}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(byUuid.get(extractUuid(e.imageURL)) || bySet.get(key) || bySet.get(e.setID) || null);
+  }
+  return out;
+}
+
+function money() {
+  const lang = String(navigator.languages?.[0] || navigator.language || "en-US");
+  const l = lang.toLowerCase();
+  const [base, region = ""] = l.split("-");
+  const euro = ["de", "fr", "es", "it", "nl", "pt", "fi", "el", "sk", "sl", "et", "lv", "lt", "hr", "mt", "lb", "ga"];
+  const currency = l === "en-gb" ? "GBP" : euro.includes(base) || ["at", "be", "ie", "lu"].includes(region) ? "EUR" : "USD";
+  return { lang, currency };
+}
+
+/** USD -> EUR/GBP with the ECB rate of the day (cached for the visit), null if it can't be loaded */
+let fxP = null;
+function usdRate(currency) {
+  if (currency === "USD") return Promise.resolve(1);
+  fxP ||= (async () => {
+    try {
+      const cached = JSON.parse(sessionStorage.getItem("bs-fx") || "null");
+      if (cached?.rates) return cached.rates;
+    } catch {}
+    try {
+      const r = await fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,GBP").then((x) => x.json());
+      try { sessionStorage.setItem("bs-fx", JSON.stringify({ rates: r.rates })); } catch {}
+      return r.rates || null;
+    } catch {
+      return null;
+    }
+  })();
+  return fxP.then((rates) => rates?.[currency] ?? null);
+}
+
+async function renderCollection(active, owned) {
+  if (!state.user) return;
+  const list = ownedEntries();
+  const total = list.length;
+  const known = list.filter(Boolean);
+  const free = known.filter((b) => b.cost !== "paid").length;
+  const paid = known.filter((b) => b.cost === "paid");
+  const priced = paid.map((b) => [b, priceUsd(b)]).filter(([, p]) => p !== null);
+  const usd = priced.reduce((sum, [, p]) => sum + p, 0);
+  const unpriced = paid.length - priced.length;
+
+  $("userLogin").textContent = `@${state.user.login} · checked just now`;
+  $("cTotal").textContent = total.toLocaleString("en-US");
+  $("cTotalSub").textContent = `${free} free · ${paid.length} paid${total - known.length ? ` · ${total - known.length} other` : ""}`;
+  const left = active.length - owned.length;
+  $("cLiveSub").textContent = left ? `${left} still to get` : "You have all of them";
+
+  // priciest
+  const top = priced.slice().sort((a, b) => b[1] - a[1] || (a[0].userCount || 0) - (b[0].userCount || 0))[0];
+  const topBox = $("cTop");
+  topBox.classList.toggle("hidden", !top);
+
+  // years: stacked bar, newest first
+  const years = new Map();
+  for (const b of list) {
+    const now = new Date().getFullYear();
+    const y = b ? Math.min(badgeYear(b) || 0, now) : 0;
+    const k = y >= now - 2 ? String(y) : "Older";
+    years.set(k, (years.get(k) || 0) + 1);
+  }
+  const order = [...years.keys()].sort((a, b) => (a === "Older") - (b === "Older") || Number(b) - Number(a));
+  const bar = el("div", "coll-bar");
+  const legend = el("div", "coll-legend");
+  order.forEach((k, i) => {
+    const n = years.get(k);
+    const seg = el("i", `is-${Math.min(i, 3)}`);
+    seg.style.flex = String(n);
+    seg.title = `${k}: ${n}`;
+    bar.append(seg);
+    const item = el("span", `coll-key is-${Math.min(i, 3)}`);
+    item.append(el("i"), el("b", "", String(n)), ` ${k === "Older" ? "older" : `from ${k}`}`);
+    legend.append(item);
+  });
+  const head = el("div", "coll-years-head");
+  head.append(el("small", "", "By year"), legend);
+  $("cYears").replaceChildren(head, bar);
+
+  // money last (may wait for the exchange rate)
+  const { lang, currency } = money();
+  const fmt = (v, cur) => new Intl.NumberFormat(lang, { style: "currency", currency: cur, maximumFractionDigits: v >= 1000 ? 0 : 2 }).format(v);
+  const show = (rate) => {
+    const cur = rate ? currency : "USD";
+    const k = rate || 1;
+    $("cCost").textContent = priced.length ? fmt(usd * k, cur) : "—";
+    $("cCostSub").textContent = priced.length
+      ? `${priced.length} paid badge${priced.length === 1 ? "" : "s"}${unpriced ? ` · ${unpriced} without a price` : ""}${cur !== "USD" ? ` · ${fmt(usd, "USD")}` : ""}`
+      : "No paid badges";
+    if (top) {
+      topBox.href = badgeHref(top[0]);
+      $("cTopImg").src = img(top[0], 2);
+      $("cTopName").textContent = top[0].title;
+      $("cTopSub").textContent = fmt(top[1] * k, cur);
+    }
+  };
+  show(currency === "USD" ? 1 : null);
   const login = state.user.login;
-  if (box.dataset.login === login) return;
-  box.dataset.login = login;
-  const page = `https://potat.app/badges/twitch/${encodeURIComponent(login)}`;
-  $("potatLink").href = page;
-  $("potatMore").href = page;
-  const image = $("potatImg");
-  box.classList.add("is-loading");
-  box.classList.remove("hidden");
-  image.onload = () => box.classList.remove("is-loading");
-  image.onerror = () => box.classList.add("hidden"); // account not in their data (yet)
-  image.src = `https://api.potat.app/badges/card.png?platform=twitch&user=${encodeURIComponent(login)}&style=compact&currency=${cardCurrency()}`;
+  const rate = await usdRate(currency);
+  if (rate && state.user?.login === login) show(rate);
 }
 
 function renderRarest() {
-  renderPotat();
   const list = state.user ? rarestOwned() : [];
   $("rareBox").classList.toggle("hidden", !state.user);
   if (!state.user) return;
@@ -187,6 +304,7 @@ function render() {
     $("userName").textContent = state.user.displayName || state.user.login;
     $("userCount").textContent = `${owned.length}/${active.length}`;
     $("progressFill").style.width = `${pct}%`;
+    renderCollection(active, owned);
   }
 
   renderRarest();
@@ -259,7 +377,8 @@ async function checkUser(raw) {
     state.user = data.user;
     state.ownedSetIDs = new Set();
     state.ownedUuids = new Set();
-    for (const b of data.channelViewer?.earnedBadges || []) {
+    state.earned = data.channelViewer?.earnedBadges || [];
+    for (const b of state.earned) {
       if (b.setID) state.ownedSetIDs.add(b.setID);
       const uuid = extractUuid(b.imageURL);
       if (uuid) state.ownedUuids.add(uuid);
@@ -282,6 +401,7 @@ async function checkUser(raw) {
 
 function clearUser() {
   state.user = null;
+  state.earned = [];
   state.ownedSetIDs = new Set();
   state.ownedUuids = new Set();
   if (state.filter === "missing" || state.filter === "owned") state.filter = "all";

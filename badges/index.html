@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="/assets/css/base.css?v=37">
   <link rel="stylesheet" href="/assets/css/components/cards.css?v=30">
   <link rel="stylesheet" href="/assets/css/components/stream.css?v=32">
-  <link rel="stylesheet" href="/assets/css/pages/badges.css?v=32">
+  <link rel="stylesheet" href="/assets/css/pages/badges.css?v=33">
 </head>
 <body>
   <header class="nav">
@@ -67,25 +67,24 @@
 
     <div class="error-box hidden" id="errorBox"></div>
 
-    <!-- User summary (only after a check) -->
-    <div class="user-bar hidden" id="userBar">
-      <img class="user-avatar" id="userAvatar" alt="" width="24" height="24">
-      <span class="user-name" id="userName"></span>
-      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      <span class="mono user-count" id="userCount"></span>
-    </div>
-
-    <!-- Badge rank + estimated cost of the checked user, card from the PotatBotat API (only after a check) -->
-    <section class="potat-box hidden" id="potatBox">
-      <a class="potat-card" id="potatLink" target="_blank" rel="noopener noreferrer" title="Full card on PotatBotat">
-        <img id="potatImg" alt="Badge rank, badge count and estimated cost" width="990" height="320">
-      </a>
-      <div class="potat-side">
-        <h2>Badge rank &amp; cost</h2>
-        <p>Where this account ranks among all Twitch users, how many global badges it has and what the paid ones cost together.</p>
-        <a class="rare-compare" id="potatMore" target="_blank" rel="noopener noreferrer">Full stats on PotatBotat ↗</a>
-        <small class="potat-credit">Rank, cost and card from the <a href="https://potat.app" target="_blank" rel="noopener noreferrer">PotatBotat</a> API</small>
+    <!-- Collection of the checked user (only after a check): totals, estimated cost, live progress, years -->
+    <section class="coll hidden" id="userBar">
+      <div class="coll-head">
+        <img class="coll-avatar" id="userAvatar" alt="" width="40" height="40">
+        <div class="coll-who"><b id="userName"></b><small id="userLogin"></small></div>
       </div>
+      <div class="coll-stats">
+        <div class="coll-stat"><small>Badges</small><b id="cTotal">—</b><span id="cTotalSub"></span></div>
+        <div class="coll-stat"><small>Spent <i>(est.)</i></small><b id="cCost">—</b><span id="cCostSub"></span></div>
+        <div class="coll-stat is-live">
+          <small>Live right now</small><b id="userCount">—</b>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <span id="cLiveSub"></span>
+        </div>
+        <a class="coll-stat coll-top" id="cTop"><small>Priciest badge</small><span class="coll-top-row"><img id="cTopImg" alt="" width="36" height="36"><span><b id="cTopName">—</b><span id="cTopSub"></span></span></span></a>
+      </div>
+      <div class="coll-years" id="cYears"></div>
+      <p class="coll-note">Costs are our estimate: a sub badge counts as one Tier 1 sub ($5.99), gifted subs per sub, donations at their amount. Owner counts from the <a href="https://potat.app" target="_blank" rel="noopener noreferrer">PotatBotat</a> API.</p>
     </section>
 
     <!-- Rarest badges of the checked user + compare (only after a check) -->
@@ -129,6 +128,6 @@
   </footer>
 
 
-  <script type="module" src="/assets/js/pages/badges.js?v=35"></script>
+  <script type="module" src="/assets/js/pages/badges.js?v=36"></script>
 </body>
 </html>
