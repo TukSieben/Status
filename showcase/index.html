@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="/assets/css/base.css?v=37">
   <link rel="stylesheet" href="/assets/css/components/cards.css?v=30">
   <link rel="stylesheet" href="/assets/css/components/stream.css?v=32">
-  <link rel="stylesheet" href="/assets/css/pages/showcase.css?v=1">
+  <link rel="stylesheet" href="/assets/css/pages/showcase.css?v=2">
 </head>
 <body>
   <header class="nav">
@@ -48,7 +48,7 @@
     <header class="page-head">
       <div>
         <h1>Badge showcase</h1>
-        <p class="muted">Enter a Twitch name and get a picture of every badge, ready to share. Nothing is saved.</p>
+        <p class="muted">Enter a Twitch name and get a picture of the collection: badges, estimated cost, rarest badges. Ready to share, nothing is saved.</p>
       </div>
     </header>
 
@@ -58,8 +58,8 @@
         <input type="text" id="scUser" placeholder="your name" spellcheck="false" aria-label="Twitch username">
       </label>
       <div class="sc-mode" role="group" aria-label="Which badges">
-        <button type="button" class="sc-chip is-on" data-mode="all">All badges</button>
-        <button type="button" class="sc-chip" data-mode="rare">Rarest 30</button>
+        <button type="button" class="sc-chip is-on" data-mode="card">Card</button>
+        <button type="button" class="sc-chip" data-mode="all">All badges</button>
       </div>
       <button type="submit" class="btn-white" id="scBtn"><span id="scLabel">Show badges</span><span class="spinner hidden" id="scSpin"></span></button>
     </form>
@@ -87,6 +87,6 @@
   </footer>
 
 
-  <script type="module" src="/assets/js/pages/showcase.js?v=9"></script>
+  <script type="module" src="/assets/js/pages/showcase.js?v=10"></script>
 </body>
 </html>

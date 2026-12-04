@@ -12,5 +12,5 @@
 .sc-buttons { display: flex; gap: 8px; }
 .sc-ghost { font: inherit; font-size: 13px; font-weight: 600; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 0 14px; height: 38px; cursor: pointer; }
 .sc-ghost:hover { border-color: var(--line-2); }
-.sc-preview { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #0d0a19; }
+.sc-preview { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #09090b; max-width: 1200px; }
 .sc-preview img { display: block; width: 100%; height: auto; }
