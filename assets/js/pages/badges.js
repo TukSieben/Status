@@ -84,7 +84,14 @@ function badgeYear(b) {
   return null;
 }
 
-/** The checked user's badges matched to our data: one entry per badge (set + version) */
+/** Badges that belong to one channel (roles, sub months, channel campaigns), not counted as global badges */
+const CHANNEL_SETS = new Set([
+  "broadcaster", "subscriber", "founder", "moderator", "lead_moderator", "vip", "partner", "sub-gifter", "bits",
+  "bits-leader", "sub-gift-leader", "clips-leader", "social-sharing", "moments", "predictions", "artist-badge", "hype-train",
+]);
+const isChannelBadge = (setID) => CHANNEL_SETS.has(setID) || /^campaign-\d+-/.test(setID);
+
+/** The checked user's global badges: { key, b } per badge (set + version), b = our data for it (or null) */
 function ownedEntries() {
   const byUuid = new Map();
   const bySet = new Map();
@@ -98,11 +105,27 @@ function ownedEntries() {
   const out = [];
   for (const e of state.earned) {
     const key = `${e.setID}/${e.version}`;
-    if (seen.has(key)) continue;
+    if (seen.has(key) || isChannelBadge(e.setID)) continue;
     seen.add(key);
-    out.push(byUuid.get(extractUuid(e.imageURL)) || bySet.get(key) || bySet.get(e.setID) || null);
+    out.push({ key, setID: e.setID, b: byUuid.get(extractUuid(e.imageURL)) || bySet.get(key) || bySet.get(e.setID) || null });
   }
   return out;
+}
+
+/** PotatBotat's price table (data/prices.json, refreshed by the sync): "set/version" -> { cost, priceUsd } */
+let pricesP = null;
+const getPrices = () =>
+  (pricesP ||= fetch("/data/prices.json", { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((d) => d.prices || {})
+    .catch(() => ({})));
+
+/** cost ("free" | "paid" | null = unknown) and price (USD, null = no price) of one owned badge */
+function priceOf(item, table) {
+  const t = table[item.key] || table[`${item.setID}/1`];
+  if (t) return { cost: t.cost ?? null, usd: t.cost === "paid" && typeof t.priceUsd === "number" ? t.priceUsd : null };
+  if (!item.b) return { cost: null, usd: null };
+  return { cost: item.b.cost === "paid" ? "paid" : "free", usd: priceUsd(item.b) };
 }
 
 function money() {
@@ -136,29 +159,33 @@ function usdRate(currency) {
 
 async function renderCollection(active, owned) {
   if (!state.user) return;
+  const login = state.user.login;
+  const table = await getPrices();
+  if (state.user?.login !== login) return;
   const list = ownedEntries();
   const total = list.length;
-  const known = list.filter(Boolean);
-  const free = known.filter((b) => b.cost !== "paid").length;
-  const paid = known.filter((b) => b.cost === "paid");
-  const priced = paid.map((b) => [b, priceUsd(b)]).filter(([, p]) => p !== null);
+  const rows = list.map((item) => ({ ...item, ...priceOf(item, table) }));
+  const free = rows.filter((r) => r.cost === "free").length;
+  const paid = rows.filter((r) => r.cost === "paid");
+  const unknown = total - free - paid.length;
+  const priced = paid.filter((r) => r.usd !== null).map((r) => [r.b || { setID: r.setID, title: r.setID }, r.usd]);
   const usd = priced.reduce((sum, [, p]) => sum + p, 0);
   const unpriced = paid.length - priced.length;
 
   $("userLogin").textContent = `@${state.user.login} · checked just now`;
   $("cTotal").textContent = total.toLocaleString("en-US");
-  $("cTotalSub").textContent = `${free} free · ${paid.length} paid${total - known.length ? ` · ${total - known.length} other` : ""}`;
+  $("cTotalSub").textContent = `${free} free · ${paid.length} paid${unknown ? ` · ${unknown} unknown` : ""}`;
   const left = active.length - owned.length;
   $("cLiveSub").textContent = left ? `${left} still to get` : "You have all of them";
 
   // priciest
-  const top = priced.slice().sort((a, b) => b[1] - a[1] || (a[0].userCount || 0) - (b[0].userCount || 0))[0];
+  const top = priced.filter(([b]) => b.image2x || b.image4x).sort((a, b) => b[1] - a[1] || (a[0].userCount || 0) - (b[0].userCount || 0))[0];
   const topBox = $("cTop");
   topBox.classList.toggle("hidden", !top);
 
   // years: stacked bar, newest first
   const years = new Map();
-  for (const b of list) {
+  for (const { b } of list) {
     const now = new Date().getFullYear();
     const y = b ? Math.min(badgeYear(b) || 0, now) : 0;
     const k = y >= now - 2 ? String(y) : "Older";
@@ -183,7 +210,7 @@ async function renderCollection(active, owned) {
 
   // money last (may wait for the exchange rate)
   const { lang, currency } = money();
-  const fmt = (v, cur) => new Intl.NumberFormat(lang, { style: "currency", currency: cur, maximumFractionDigits: v >= 1000 ? 0 : 2 }).format(v);
+  const fmt = (v, cur) => new Intl.NumberFormat(lang, { style: "currency", currency: cur, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
   const show = (rate) => {
     const cur = rate ? currency : "USD";
     const k = rate || 1;
@@ -199,7 +226,6 @@ async function renderCollection(active, owned) {
     }
   };
   show(currency === "USD" ? 1 : null);
-  const login = state.user.login;
   const rate = await usdRate(currency);
   if (rate && state.user?.login === login) show(rate);
 }

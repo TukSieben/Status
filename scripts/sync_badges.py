@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import json
 import re
+import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -45,6 +47,7 @@ DATA_DIR = ROOT_DIR / "data"
 BADGES_PATH = DATA_DIR / "badges.json"
 CHANGELOG_PATH = DATA_DIR / "changelog.json"
 EMOTES_PATH = DATA_DIR / "emotes.json"
+PRICES_PATH = DATA_DIR / "prices.json"
 COLLECTION_TEMPLATE = ROOT_DIR / "collection" / "index.html"
 COLLECTIONS_DIR = ROOT_DIR / "c"
 
@@ -676,6 +679,70 @@ def sync_emotes(now_iso: str) -> None:
     print(f"Emotes: {len(out)} global emotes saved")
 
 
+# Badge prices for the "Spent (est.)" stat on the badges page: PotatBotat enters them by hand and shows them on each
+# user's badge card. Their API only answers potat.app in browsers, so we read the cards of the top collectors here
+# (they own nearly every badge) and keep a price per badge in data/prices.json. Twice a day is plenty.
+POTAT_CARD_URL = "https://api.potat.app/badges/card?platform=twitch&user={}"
+POTAT_COLLECTORS_URL = "https://potat.app/badges/__data.json"
+PRICE_USERS = ["necroniks", "baja26", "wuestenigel", "marc", "ryanpotat", "fringuant", "8hvdes", "tuk7"]
+
+
+def potat_collectors() -> list[str]:
+    """Top collectors listed on potat.app/badges (SvelteKit page data: a flat list with index references)."""
+    try:
+        doc = fetch_json(POTAT_COLLECTORS_URL, timeout=20)
+        for node in doc.get("nodes") or []:
+            data = (node or {}).get("data")
+            if not isinstance(data, list) or not data or not isinstance(data[0], dict) or "collectors" not in data[0]:
+                continue
+            out = []
+            for i in data[data[0]["collectors"]]:
+                c = data[i] if isinstance(i, int) else None
+                login = data[c["login"]] if isinstance(c, dict) and isinstance(c.get("login"), int) else None
+                if isinstance(login, str):
+                    out.append(login.lower())
+            return out
+    except Exception as exc:
+        print(f"Prices: collector list skipped ({exc})")
+    return []
+
+
+def sync_prices(now_dt: datetime) -> None:
+    exists = PRICES_PATH.exists()
+    if exists and not (now_dt.hour % 12 == 3 and now_dt.minute < 15):  # ~03:00 and ~15:00 UTC
+        return
+    prev = load_json(PRICES_PATH, {})
+    users = list(dict.fromkeys(potat_collectors() + PRICE_USERS))[:12]
+    found: dict[str, dict[str, Any]] = {}
+    for user in users:
+        try:
+            doc = fetch_json(POTAT_CARD_URL.format(urllib.parse.quote(user)), timeout=25)
+            card = ((doc or {}).get("data") or [None])[0] or {}
+            for b in card.get("badges") or []:
+                key = f"{b.get('badge')}/{b.get('version')}"
+                if not b.get("badge") or key in found:
+                    continue
+                price = b.get("priceUsd")
+                found[key] = {"cost": b.get("cost"), "priceUsd": round(float(price), 2) if isinstance(price, (int, float)) else None}
+        except Exception as exc:
+            print(f"Prices: {user} skipped ({exc})")
+        time.sleep(1)
+    if len(found) < 100:  # a broken answer must never wipe the table
+        print(f"Prices: only {len(found)} badges found, keeping the old table")
+        return
+    prices = {**(prev.get("prices") or {}), **found}  # badges no collector holds any more keep their last price
+    prices = dict(sorted(prices.items()))
+    if prices == prev.get("prices"):
+        print(f"Prices: {len(prices)} badges, no changes")
+        return
+    with PRICES_PATH.open("w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"updatedAt": now_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   "source": "PotatBotat API (api.potat.app). Prices are set by PotatBotat.",
+                   "prices": prices}, fh, ensure_ascii=False, indent=0, separators=(",", ":"))
+        fh.write("\n")
+    print(f"Prices: {len(prices)} badges saved")
+
+
 def main() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     now_dt = datetime.now(timezone.utc)
@@ -808,6 +875,7 @@ def main() -> None:
             fh.write("\n")
 
     sync_emotes(now_iso)
+    sync_prices(now_dt)
     write_collection_pages(next_badges)
     write_badge_pages(next_badges)
     write_sitemap(next_badges)
