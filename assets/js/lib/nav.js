@@ -10,6 +10,27 @@ const PRO = true;
 document.documentElement.classList.add("pro");
 export const isNewDesign = () => PRO;
 
+/* ---------- page switches: Chrome / Edge get the page behind a link ready while the pointer rests on it, so the
+   click shows it at once; with the fade in pro.css (@view-transition) the site feels like one app. ---------- */
+try {
+  if (HTMLScriptElement.supports?.("speculationrules") && !document.querySelector('script[type="speculationrules"]')) {
+    const rules = document.createElement("script");
+    rules.type = "speculationrules";
+    rules.textContent = JSON.stringify({
+      prerender: [{
+        source: "document",
+        eagerness: "moderate",
+        where: { and: [
+          { href_matches: "/*" },
+          { not: { href_matches: ["/overlay/*", "/data/*", "/assets/*", "/*.json", "/*.png", "/*.svg"] } },
+          { not: { selector_matches: "[target=_blank], [download]" } },
+        ] },
+      }],
+    });
+    document.head.append(rules);
+  }
+} catch {}
+
 /** pro skin: every page once more in the footer, quiet and in one line */
 function proFooter() {
   const inner = document.querySelector("footer.footer .footer-inner");
@@ -107,66 +128,44 @@ const BRAND_ICON = {
   discord: "M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.7 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2a13 13 0 0 1-1.9-.9l.4-.3a14.2 14.2 0 0 0 12.1 0l.4.3a12.3 12.3 0 0 1-1.9.9l1.2 2a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.4-13.7zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z",
   x: "M18.2 2.3h3.3l-7.2 8.3 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.3 2.3h6.8l4.7 6.2zm-1.1 17.5h1.8L7.1 4.1h-2z",
 };
-function proSide(sideBtn) {
+/** The sidebar itself is drawn by side.js (a plain script right after <body>, so it is there before the first paint).
+    Here: the ☰ button, counts, next drop, live dot. Pages without side.js load it now. */
+function ensureSide() {
+  if (document.querySelector(".pro-side")) return Promise.resolve();
+  return new Promise((resolve) => {
+    const s = document.createElement("script");
+    s.src = "/assets/js/lib/side.js?v=1";
+    s.onload = s.onerror = () => resolve();
+    document.head.append(s);
+  });
+}
+
+async function proSide(sideBtn) {
   const root = document.documentElement;
-  const side = el("aside", "pro-side");
-  side.setAttribute("aria-label", "Pages");
-  const nav = el("nav", "pro-side-nav");
-  const tab = (label, href, ic, active) => {
-    const a = el("a", "pro-side-tab");
-    a.href = href;
-    a.append(icon(ic, 18), el("span", "", label));
-    if (active) { a.classList.add("is-active"); a.setAttribute("aria-current", "page"); }
-    a.dataset.count = href;
-    return a;
-  };
-  const ext = (label, href, ic) => {
-    const a = el("a", "pro-side-tab is-ext");
-    a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
-    a.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="is-fill"><path d="${BRAND_ICON[ic]}"/></svg>`;
-    a.append(el("span", "", label));
-    return a;
-  };
-  const label = (text) => el("div", "pro-side-label", text);
-  const on = (...paths) => paths.some((x) => PATH.startsWith(x));
-  const stream = ext("Our stream", TWITCH, "twitch");
-  stream.setAttribute("data-live-indicator", "");
-  stream.append(el("span", "pro-side-dot"));
-  nav.append(
-    tab("Home", "/", "home", PATH === "/"),
-    tab("Schedule", "/#schedule", "schedule", false),
-    label("Badges"),
-    tab("All badges", "/badges/", "badge", on("/badges/", "/badge/", "/c/")),
-    tab("Archive", "/archive/", "archive", on("/archive/")),
-    tab("Compare", "/compare/", "compare", on("/compare/")),
-    tab("Showcase", "/showcase/", "showcase", on("/showcase/")),
-    label("Twitch"),
-    tab("Emotes", "/emotes/", "emote", on("/emotes/")),
-    tab("Updates", "/updates/", "updates", on("/updates/")),
-    label("Community"),
-    stream,
-    ext("Discord", DISCORD, "discord"),
-    ext("X / Twitter", X, "x"),
-  );
-  const next = el("a", "pro-side-next hidden");
-  side.append(nav, next, el("p", "pro-side-note", "Fan project, not affiliated with Twitch."));
+  await ensureSide();
+  const side = document.querySelector(".pro-side");
+  if (!side) return;
+  const nav = side.querySelector(".pro-side-nav");
+  const next = side.querySelector(".pro-side-next");
+  const shade = document.querySelector(".pro-side-shade");
   sideData(nav, next);
-  const shade = el("div", "pro-side-shade");
-  document.body.append(side, shade);
-  root.classList.add("has-side");
 
   const phone = () => matchMedia("(max-width: 900px)").matches;
-  try { if (localStorage.getItem("bs-side") === "closed") root.classList.add("side-closed"); } catch {}
   const closePhone = () => root.classList.remove("side-open");
   sideBtn.addEventListener("click", () => {
     if (phone()) { root.classList.toggle("side-open"); return; }
+    root.classList.add("side-anim"); // slide only when the button is used, never on page load
     const closed = root.classList.toggle("side-closed");
     try { closed ? localStorage.setItem("bs-side", "closed") : localStorage.removeItem("bs-side"); } catch {}
+    clearTimeout(proSide.t);
+    proSide.t = setTimeout(() => root.classList.remove("side-anim"), 260);
   });
-  shade.addEventListener("click", closePhone);
+  shade?.addEventListener("click", closePhone);
+  side.addEventListener("click", (e) => { if (phone() && e.target.closest("a")) closePhone(); });
   addEventListener("keydown", (e) => e.key === "Escape" && closePhone());
   // live dot on "Our stream"
-  liveState(stream, true);
+  const stream = side.querySelector("[data-live-indicator]");
+  if (stream) liveState(stream, true);
 }
 
 

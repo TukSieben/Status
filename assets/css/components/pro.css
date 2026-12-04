@@ -241,8 +241,8 @@ html.pro #footerSync { margin-left: auto; }
 
 /* ---------- sidebar tabs on the left (nav.js proSide) ---------- */
 html.pro.has-side { --side: 236px; }
-html.pro.has-side body { padding-left: var(--side); transition: padding-left .2s ease; }
-html.pro.has-side header.nav.nv { margin-left: calc(-1 * var(--side)); transition: margin-left .2s ease; }
+html.pro.has-side body { padding-left: var(--side); }
+html.pro.has-side header.nav { margin-left: calc(-1 * var(--side)); }
 html.pro.has-side .nv-bar { max-width: none; padding: 0 16px 0 10px; }
 html.pro.has-side .nv-shell { gap: 10px; }
 html.pro.has-side .nv-menu-btn { display: none !important; }
@@ -251,7 +251,6 @@ html.pro .pro-side {
   position: fixed; z-index: 58; top: 56px; bottom: 0; left: 0; width: var(--side);
   display: flex; flex-direction: column; padding: 12px 10px 14px; overflow-y: auto; overscroll-behavior: contain;
   background: var(--bg); border-right: 1px solid var(--line); scrollbar-width: thin;
-  transition: transform .2s ease;
 }
 html.pro .pro-side-nav { display: flex; flex-direction: column; gap: 2px; }
 html.pro .pro-side-label { margin: 18px 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
@@ -272,12 +271,12 @@ html.pro .pro-side-note { margin-top: auto; padding: 18px 10px 0; font-size: 11.
 html.pro .pro-side-shade { display: none; }
 /* folded away on desktop */
 html.pro.has-side.side-closed body { padding-left: 0; }
-html.pro.has-side.side-closed header.nav.nv { margin-left: 0; }
+html.pro.has-side.side-closed header.nav { margin-left: 0; }
 html.pro.side-closed .pro-side { transform: translateX(-100%); }
 /* phones: slides in over the page */
 @media (max-width: 900px) {
   html.pro.has-side body, html.pro.has-side.side-closed body { padding-left: 0; }
-  html.pro.has-side header.nav.nv { margin-left: 0; }
+  html.pro.has-side header.nav { margin-left: 0; }
   html.pro .pro-side { width: min(280px, 84vw); transform: translateX(-100%); box-shadow: none; }
   html.pro.side-open .pro-side { transform: none; box-shadow: 20px 0 60px rgba(0, 0, 0, .6); }
   html.pro .pro-side-shade { display: block; position: fixed; inset: 56px 0 0; z-index: 57; background: rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity .2s; }
@@ -354,3 +353,23 @@ html.pro .hero-stream { align-self: center; }
   html.pro .hero { padding: 20px 16px; }
 }
 
+
+/* sliding only when the ☰ button is used (nav.js adds .side-anim for a moment), never on page load */
+html.pro.side-anim body { transition: padding-left .2s ease; }
+html.pro.side-anim header.nav { transition: margin-left .2s ease; }
+html.pro.side-anim .pro-side, html.pro.side-open .pro-side, html.pro .pro-side-shade { transition: transform .2s ease, opacity .2s; }
+@media (max-width: 900px) { html.pro .pro-side { transition: transform .2s ease; } }
+
+/* the top bar before nav.js fills it: same height, logo where it ends up */
+html.pro header.nav:not(.nv) { position: sticky; top: 0; z-index: 60; height: 56px; background: var(--bg); border-bottom: 1px solid var(--line); }
+html.pro header.nav:not(.nv) .nav-inner { max-width: none; height: 56px; padding: 0 16px 0 52px; }
+html.pro header.nav:not(.nv) .nav-links { display: none; }
+html.pro header.nav:not(.nv) .brand { gap: 9px; font-size: 14px; font-weight: 650; }
+html.pro header.nav:not(.nv) .brand img { width: 24px; height: 24px; }
+
+/* page switches: a short fade instead of a blank flash; the top bar stays where it is (Chrome, Edge, Safari) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

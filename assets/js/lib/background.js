@@ -1,4 +1,4 @@
-import "./nav.js?v=6";
+import "./nav.js?v=7";
 import "./fx.js?v=3";
 import "./seasonal.js?v=1";
 // Clean solid background — WebGL glow veil intentionally disabled for a calm, readable interface.
