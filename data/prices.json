@@ -1,5 +1,5 @@
 {
-"updatedAt":"2026-12-04T00:14:24Z",
+"updatedAt":"2026-12-04T15:01:00Z",
 "source":"PotatBotat API (api.potat.app). Prices are set by PotatBotat.",
 "prices":{
 "007-gun-barrel/1":{
@@ -23,6 +23,10 @@
 "priceUsd":5.99
 },
 "ace-combat-8-tasha/1":{
+"cost":"paid",
+"priceUsd":5.99
+},
+"aion-2/1":{
 "cost":"paid",
 "priceUsd":5.99
 },
@@ -614,6 +618,10 @@
 "cost":"free",
 "priceUsd":null
 },
+"jeff-pool/1":{
+"cost":"paid",
+"priceUsd":5.99
+},
 "jeff-the-land-shark/1":{
 "cost":"paid",
 "priceUsd":5.99
@@ -1067,6 +1075,10 @@
 "priceUsd":5.99
 },
 "squirtle/1":{
+"cost":"paid",
+"priceUsd":5.99
+},
+"st-trina/1":{
 "cost":"paid",
 "priceUsd":5.99
 },
