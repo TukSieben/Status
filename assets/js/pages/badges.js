@@ -41,7 +41,7 @@ export function shareText(b) {
 }
 
 /** The user's 3 rarest badges (exact version owned, owner count known) */
-function rarestOwned() {
+function rarestOwned(n = 3) {
   const seen = new Set();
   return state.badges
     .filter((b) => {
@@ -52,7 +52,7 @@ function rarestOwned() {
       return true;
     })
     .sort((a, b) => a.userCount - b.userCount)
-    .slice(0, 3);
+    .slice(0, n);
 }
 
 /* ---------- collection: totals, estimated cost, years (all from Twitch + our badge data) ---------- */
@@ -226,9 +226,170 @@ async function renderCollection(active, owned) {
     }
   };
   show(currency === "USD" ? 1 : null);
+  shareData = { login, name: state.user.displayName || login, avatar: state.user.profileImageURL, total, free, paid: paid.length, unknown,
+    live: `${owned.length}/${active.length}`, left, top, years: order.map((k) => [k, years.get(k)]), fmt, usd, rate: 1, currency: "USD" };
   const rate = await usdRate(currency);
-  if (rate && state.user?.login === login) show(rate);
+  if (rate && state.user?.login === login) {
+    show(rate);
+    Object.assign(shareData, { rate, currency });
+  }
 }
+
+/* ---------- share: link + picture of the collection (drawn here, nothing is uploaded) ---------- */
+let shareData = null;
+
+function loadImage(src) {
+  return new Promise((resolve) => {
+    if (!src) return resolve(null);
+    const i = new Image();
+    i.crossOrigin = "anonymous";
+    i.onload = () => resolve(i);
+    i.onerror = () => resolve(null);
+    i.src = src;
+  });
+}
+
+function rounded(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function fitText(ctx, text, max) {
+  if (ctx.measureText(text).width <= max) return text;
+  let t = text;
+  while (t.length > 1 && ctx.measureText(`${t}…`).width > max) t = t.slice(0, -1);
+  return `${t.trimEnd()}…`;
+}
+
+async function drawShare(d) {
+  const W = 1200, H = 630, P = 56;
+  const F = `Inter, ui-sans-serif, system-ui, sans-serif`;
+  const M = `"JetBrains Mono", ui-monospace, monospace`;
+  const rare = rarestOwned(8);
+  const [avatar, logo, topImg, ...icons] = await Promise.all([
+    loadImage(d.avatar), loadImage("/assets/img/logo.png"), loadImage(d.top ? img(d.top[0], 2) : ""), ...rare.map((b) => loadImage(img(b, 2))),
+  ]);
+  await Promise.all([document.fonts.load(`700 48px Inter`), document.fonts.load(`600 14px "JetBrains Mono"`)]).catch(() => {});
+
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  // background: near black, soft light at the top, dot grid fading out
+  x.fillStyle = "#09090b"; x.fillRect(0, 0, W, H);
+  let g = x.createRadialGradient(W / 2, -120, 0, W / 2, -120, 620);
+  g.addColorStop(0, "rgba(255,255,255,0.10)"); g.addColorStop(1, "rgba(255,255,255,0)");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  for (let yy = 14; yy < H; yy += 22) {
+    const a = Math.max(0, 0.11 - yy / 3200);
+    if (a <= 0) break;
+    x.fillStyle = `rgba(255,255,255,${a})`;
+    for (let xx = 14; xx < W; xx += 22) x.fillRect(xx, yy, 1.6, 1.6);
+  }
+
+  // header
+  const AS = 84;
+  x.save(); x.beginPath(); x.arc(P + AS / 2, P + AS / 2, AS / 2, 0, Math.PI * 2); x.clip();
+  if (avatar) x.drawImage(avatar, P, P, AS, AS); else { x.fillStyle = "#18181b"; x.fillRect(P, P, AS, AS); }
+  x.restore();
+  x.strokeStyle = "#2c2c33"; x.lineWidth = 2; x.beginPath(); x.arc(P + AS / 2, P + AS / 2, AS / 2 + 3, 0, Math.PI * 2); x.stroke();
+  x.textBaseline = "alphabetic";
+  x.fillStyle = "#ededf0"; x.font = `700 44px ${F}`;
+  x.fillText(fitText(x, d.name, 640), P + AS + 26, P + 46);
+  x.fillStyle = "#6e6e78"; x.font = `500 20px ${F}`;
+  x.fillText(`@${d.login} · Twitch badge collection`, P + AS + 26, P + 78);
+  if (logo) x.drawImage(logo, W - P - 196, P + 14, 30, 30);
+  x.fillStyle = "#ededf0"; x.font = `650 22px ${F}`;
+  x.fillText("BadgeStatus", W - P - 156, P + 37);
+
+  // four stat tiles
+  const whole = (v, c) => new Intl.NumberFormat(navigator.language || "en-US", { style: "currency", currency: c, maximumFractionDigits: v >= 1000 ? 0 : 2 }).format(v);
+  const cur = (v) => whole(v * d.rate, d.currency);
+  const tiles = [
+    ["BADGES", d.total.toLocaleString("en-US"), `${d.free} free · ${d.paid} paid${d.unknown ? ` · ${d.unknown} unknown` : ""}`, "#ededf0"],
+    ["SPENT (EST.)", d.usd ? cur(d.usd) : "—", d.currency !== "USD" ? whole(d.usd, "USD") : "on paid badges", "#ededf0"],
+    ["LIVE RIGHT NOW", d.live, d.left ? `${d.left} still to get` : "All of them", "#4ade80"],
+    ["PRICIEST", d.top ? cur(d.top[1]) : "—", d.top ? d.top[0].title : "", "#f2b544"],
+  ];
+  const TY = 196, TH = 150, GAP = 16, TW = (W - P * 2 - GAP * 3) / 4;
+  tiles.forEach(([label, value, sub, color], i) => {
+    const tx = P + i * (TW + GAP);
+    rounded(x, tx, TY, TW, TH, 14); x.fillStyle = "#111114"; x.fill();
+    x.strokeStyle = "#1f1f24"; x.lineWidth = 1.5; x.stroke();
+    x.fillStyle = "#6e6e78"; x.font = `600 13px ${F}`;
+    x.fillText(label.split("").join(String.fromCharCode(8202)), tx + 22, TY + 36);
+    let vx = tx + 22;
+    if (i === 3 && topImg) { x.drawImage(topImg, vx, TY + 54, 40, 40); vx += 50; }
+    x.fillStyle = color; x.font = `700 ${i === 3 ? 34 : 44}px ${F}`;
+    x.fillText(fitText(x, value, TW - (vx - tx) - 18), vx, TY + (i === 3 ? 88 : 94));
+    x.fillStyle = "#8b8b95"; x.font = `500 15px ${F}`;
+    x.fillText(fitText(x, sub, TW - 40), tx + 22, TY + 126);
+  });
+
+  // rarest badges
+  const RY = 392;
+  x.fillStyle = "#6e6e78"; x.font = `600 13px ${F}`;
+  x.fillText("RAREST BADGES".split("").join(String.fromCharCode(8202)), P, RY);
+  const RG = 14, RS = (W - P * 2 - RG * 7) / 8;
+  rare.forEach((b, i) => {
+    const rx = P + i * (RS + RG), ry = RY + 16;
+    rounded(x, rx, ry, RS, 134, 12); x.fillStyle = "#111114"; x.fill();
+    x.strokeStyle = "#1f1f24"; x.lineWidth = 1.5; x.stroke();
+    if (icons[i]) x.drawImage(icons[i], rx + (RS - 56) / 2, ry + 18, 56, 56);
+    x.fillStyle = "#ededf0"; x.font = `600 14px ${M}`; x.textAlign = "center";
+    x.fillText(b.userCount.toLocaleString("en-US"), rx + RS / 2, ry + 100);
+    x.fillStyle = "#6e6e78"; x.font = `500 12px ${F}`;
+    x.fillText("owners", rx + RS / 2, ry + 118);
+    x.textAlign = "left";
+  });
+
+  // footer
+  x.fillStyle = "#1f1f24"; x.fillRect(P, H - 64, W - P * 2, 1);
+  x.fillStyle = "#ededf0"; x.font = `600 17px ${F}`;
+  x.fillText("badgestatus.net", P, H - 30);
+  x.fillStyle = "#6e6e78"; x.font = `500 14px ${F}`; x.textAlign = "right";
+  x.fillText(`Prices and owner counts: PotatBotat API · ${new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`, W - P, H - 31);
+  x.textAlign = "left";
+  return c;
+}
+
+$("cPng").addEventListener("click", async () => {
+  if (!shareData) return;
+  const btn = $("cPng");
+  btn.disabled = true;
+  btn.textContent = "Drawing…";
+  try {
+    const canvas = await drawShare(shareData);
+    const blob = await new Promise((r) => { try { canvas.toBlob(r, "image/png"); } catch { r(null); } });
+    if (!blob) throw new Error("blocked");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${shareData.login}-twitch-badges.png`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    btn.textContent = "Downloaded";
+  } catch {
+    btn.textContent = "Not possible here";
+  } finally {
+    btn.disabled = false;
+    setTimeout(() => (btn.textContent = "Download picture"), 2000);
+  }
+});
+
+$("cCopy").addEventListener("click", async () => {
+  if (!state.user) return;
+  try {
+    await navigator.clipboard.writeText(`${location.origin}/badges/?user=${encodeURIComponent(state.user.login)}`);
+    $("cCopy").textContent = "Link copied";
+  } catch {
+    $("cCopy").textContent = "Copy failed";
+  }
+  setTimeout(() => ($("cCopy").textContent = "Copy link"), 1800);
+});
 
 function renderRarest() {
   const list = state.user ? rarestOwned() : [];

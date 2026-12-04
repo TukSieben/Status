@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="/assets/css/base.css?v=37">
   <link rel="stylesheet" href="/assets/css/components/cards.css?v=30">
   <link rel="stylesheet" href="/assets/css/components/stream.css?v=32">
-  <link rel="stylesheet" href="/assets/css/pages/badges.css?v=33">
+  <link rel="stylesheet" href="/assets/css/pages/badges.css?v=34">
 </head>
 <body>
   <header class="nav">
@@ -72,6 +72,10 @@
       <div class="coll-head">
         <img class="coll-avatar" id="userAvatar" alt="" width="40" height="40">
         <div class="coll-who"><b id="userName"></b><small id="userLogin"></small></div>
+        <div class="coll-share">
+          <button type="button" class="coll-btn" id="cCopy">Copy link</button>
+          <button type="button" class="coll-btn is-main" id="cPng">Download picture</button>
+        </div>
       </div>
       <div class="coll-stats">
         <div class="coll-stat"><small>Badges</small><b id="cTotal">—</b><span id="cTotalSub"></span></div>
@@ -128,6 +132,6 @@
   </footer>
 
 
-  <script type="module" src="/assets/js/pages/badges.js?v=37"></script>
+  <script type="module" src="/assets/js/pages/badges.js?v=38"></script>
 </body>
 </html>

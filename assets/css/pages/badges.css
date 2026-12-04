@@ -83,3 +83,10 @@
 .coll-note a:hover { color: var(--text); }
 @media (max-width: 960px) { .coll-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 420px) { .coll { padding: 14px; } .coll-stat { padding: 12px; } .coll-stat > b { font-size: 24px; } }
+.coll-share { display: flex; gap: 8px; margin-left: auto; }
+.coll-btn { height: 34px; padding: 0 13px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text-2); font: 550 13px/1 var(--sans); cursor: pointer; transition: color .14s, border-color .14s, background .14s; white-space: nowrap; }
+.coll-btn:hover { color: var(--text); border-color: var(--line-2); }
+.coll-btn.is-main { background: #ededf0; border-color: #ededf0; color: #09090b; }
+.coll-btn.is-main:hover { background: #fff; color: #000; }
+.coll-btn:disabled { opacity: .7; cursor: default; }
+@media (max-width: 560px) { .coll-head { flex-wrap: wrap; } .coll-share { width: 100%; margin-left: 0; } .coll-btn { flex: 1; } }
