@@ -1,8 +1,6 @@
 // Sidebar tabs, drawn before the page shows (a plain script right after <body>), so switching pages never jumps.
 // nav.js adds the counts, the next drop, the live dot and the ☰ button later.
 (function () {
-  // remember whether the browser faded from the last page (for checking it works; nothing is sent anywhere)
-  addEventListener("pagereveal", function (e) { window.__bsFade = e.viewTransition ? "fade" : "none"; });
   if (document.querySelector(".pro-side")) return;
   var root = document.documentElement;
   var path = location.pathname.replace(/index\.html$/, "");
