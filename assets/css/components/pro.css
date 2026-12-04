@@ -368,7 +368,6 @@ html.pro header.nav:not(.nv) .brand { gap: 9px; font-size: 14px; font-weight: 65
 html.pro header.nav:not(.nv) .brand img { width: 24px; height: 24px; }
 
 /* page switches: a short fade instead of a blank flash; the top bar stays where it is (Chrome, Edge, Safari) */
-@view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
