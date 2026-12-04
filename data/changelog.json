@@ -1,6 +1,50 @@
 {
-  "updatedAt": "2026-12-03T16:22:37Z",
+  "updatedAt": "2026-12-04T20:15:51Z",
   "events": [
+    {
+      "type": "added",
+      "timestamp": "2026-12-04T20:15:51Z",
+      "setID": "brysko",
+      "version": "1",
+      "title": "Brysko",
+      "description": "This badge was earned by subscribing or gifting a sub to a Warframe streamer during the launch of Warframe: Tau.",
+      "category": "Paid / Sub",
+      "cost": "paid",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/9d82910c-9391-42b5-b60b-de4f243e1c48/2"
+    },
+    {
+      "type": "added",
+      "timestamp": "2026-12-04T20:15:51Z",
+      "setID": "dnd-mimic",
+      "version": "1",
+      "title": "D&D Mimic",
+      "description": "This badge was earned by subscribing or gifting a sub to a Dungeons & Dragons creator during the launch of D&D Dungeon Masters: Heroes of Baldur's Gate!",
+      "category": "Paid / Sub",
+      "cost": "paid",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/f98071e7-39cd-40d0-9379-38af48edcb3b/2"
+    },
+    {
+      "type": "added",
+      "timestamp": "2026-12-04T20:15:51Z",
+      "setID": "dnd-red-dragon",
+      "version": "1",
+      "title": "D&D Red Dragon",
+      "description": "This badge was earned by watching 30 minutes on the /dnd channel during D&D Dungeon Masters: Heroes of Baldur's Gate!",
+      "category": "Free / Watch",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/8efc70c8-63d7-440a-924a-a0dd8324a0e0/2"
+    },
+    {
+      "type": "added",
+      "timestamp": "2026-12-04T20:15:51Z",
+      "setID": "xenoflora",
+      "version": "1",
+      "title": "Xenoflora",
+      "description": "This badge was earned by watching 30 minutes of a Warframe streamer during the launch of Warframe: Tau.",
+      "category": "Free / Watch",
+      "cost": "free",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/e3e12ac0-d534-4f72-ac3c-b97bf10e075e/2"
+    },
     {
       "type": "added",
       "timestamp": "2026-12-03T16:22:37Z",
