@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-05T07:46:02Z",
+  "syncedAt": "2026-12-05T08:15:51Z",
   "totalBadges": 633,
   "uniqueSets": 503,
   "trackedOwners": 420,
-  "activeNow": 29,
-  "upcoming": 1,
+  "activeNow": 30,
+  "upcoming": 0,
   "badges": [
     {
       "setID": "007-gun-barrel",
@@ -11017,7 +11017,7 @@
       "alwaysAvailable": true,
       "year": null,
       "userCount": 21472076,
-      "percentage": 13.5134,
+      "percentage": 13.5133,
       "startAt": null,
       "endAt": null,
       "eventName": null,
