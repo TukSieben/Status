@@ -1,5 +1,5 @@
 {
-"updatedAt":"2026-12-04T15:01:00Z",
+"updatedAt":"2026-12-05T03:00:51Z",
 "source":"PotatBotat API (api.potat.app). Prices are set by PotatBotat.",
 "prices":{
 "007-gun-barrel/1":{
@@ -410,6 +410,10 @@
 "cost":"paid",
 "priceUsd":5.99
 },
+"fast53/1":{
+"cost":"free",
+"priceUsd":null
+},
 "final-fantasy-xiv-fan-festival-2026-eu---content-unlock-quest-chat/1":{
 "cost":"free",
 "priceUsd":null
@@ -500,11 +504,11 @@
 },
 "givinger/1":{
 "cost":"paid",
-"priceUsd":50.0
+"priceUsd":45.0
 },
 "givingest/1":{
 "cost":"paid",
-"priceUsd":100.0
+"priceUsd":50.0
 },
 "glhf-pledge/1":{
 "cost":null,
@@ -733,6 +737,10 @@
 "meccha-chameleon/1":{
 "cost":"paid",
 "priceUsd":5.99
+},
+"mega-man/1":{
+"cost":"paid",
+"priceUsd":null
 },
 "mel/1":{
 "cost":"paid",
