@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-05T00:15:53Z",
+  "syncedAt": "2026-12-05T00:30:51Z",
   "totalBadges": 633,
   "uniqueSets": 503,
   "trackedOwners": 419,
-  "activeNow": 28,
+  "activeNow": 29,
   "upcoming": 0,
   "badges": [
     {
@@ -8237,11 +8237,11 @@
       "year": 2026,
       "userCount": null,
       "percentage": null,
-      "startAt": null,
-      "endAt": null,
+      "startAt": "2026-12-04T08:00:00Z",
+      "endAt": "2026-12-19T07:59:00Z",
       "eventName": "Capcom",
-      "game": "RESIDENT EVIL: requiem, Street Fighter 6 (+1 categories)",
-      "objective": "Subscribe (Tier 1) or Gift 1 Tier 1 Sub in RESIDENT EVIL: requiem, Street Fighter 6 (+1 categories)",
+      "game": "Street Fighter 6",
+      "objective": "Subscribe (Tier 1) or Gift 1 Tier 1 Sub in Street Fighter 6",
       "channels": [],
       "image1x": "https://static-cdn.jtvnw.net/badges/v1/a26e8324-4b69-47ae-9624-71c6e8d639ee/1",
       "image2x": "https://static-cdn.jtvnw.net/badges/v1/a26e8324-4b69-47ae-9624-71c6e8d639ee/2",
@@ -8251,7 +8251,7 @@
       "firstSeen": "2026-12-03T05:20:57.152Z",
       "lastUpdated": "2026-12-03T05:22:30Z",
       "isInitialSeed": false,
-      "color": null
+      "color": "#356add"
     },
     {
       "setID": "mel",
@@ -9856,7 +9856,7 @@
       "alwaysAvailable": false,
       "year": null,
       "userCount": 2186295,
-      "percentage": 1.3761,
+      "percentage": 1.376,
       "startAt": "2026-08-24T17:00:00Z",
       "endAt": "2026-11-01T07:00:00Z",
       "eventName": null,
@@ -11017,7 +11017,7 @@
       "alwaysAvailable": true,
       "year": null,
       "userCount": 21418446,
-      "percentage": 13.4808,
+      "percentage": 13.4807,
       "startAt": null,
       "endAt": null,
       "eventName": null,
