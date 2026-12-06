@@ -3,7 +3,7 @@
 import "../lib/background.js?v=34";
 import { $, el, extractUuid, img, loadBadges, gql, normalizeLogin, formatDate, splitBadges } from "../lib/utils.js";
 import { paintLiveIndicators, fetchChannel } from "../lib/twitch.js";
-import { getPrices, summarize, money, usdRate, drawCard, toPng } from "../lib/collection.js?v=1";
+import { getPrices, summarize, money, usdRate, drawCard, toPng } from "../lib/collection.js?v=2";
 
 let badges = [];
 let mode = "card"; // "card" (1200x630, rarest 8) | "all" (every badge)
@@ -41,7 +41,8 @@ function setLoading(on) {
 
 async function render() {
   if (!last) return;
-  const blob = await toPng(await drawCard(last, { grid: mode === "all" }));
+  // showcase = the collection itself: badges in order (newest first), nothing about what is still missing
+  const blob = await toPng(await drawCard(last, { grid: mode === "all", order: "newest", live: false }));
   if (!blob) throw new Error("Your browser blocked the picture. Try another browser.");
   if (blobUrl) URL.revokeObjectURL(blobUrl);
   blobUrl = URL.createObjectURL(blob);

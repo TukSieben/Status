@@ -23,6 +23,14 @@ export function priceUsd(b) {
 }
 
 /** Year a badge came out: its start date, a year in its name/text, or when we first saw it */
+/** When a badge came out, as a number to sort by (0 = unknown, ends up last) */
+export function badgeDate(b) {
+  const t = Date.parse(b.startAt || (!b.isInitialSeed && b.firstSeen) || "");
+  if (!Number.isNaN(t)) return t;
+  const y = badgeYear(b);
+  return y ? Date.UTC(y, 0, 1) : 0;
+}
+
 export function badgeYear(b) {
   if (b.startAt) return Number(b.startAt.slice(0, 4));
   const m = `${b.title} ${b.description || ""}`.match(/\b(201[1-9]|202\d)\b/);
@@ -130,6 +138,7 @@ export function summarize({ earned, badges, table, active = [], isOwned = () => 
     priced, unpriced: paidRows.length - priced.length, usd: priced.reduce((s, [, p]) => s + p, 0), top,
     years: order.map((k) => [k, years.get(k)]), live: `${owned}/${active.length}`, left: active.length - owned,
     rarest, known,
+    newest: known.map((b) => [b, badgeDate(b)]).sort((a, b) => b[1] - a[1]).map(([b]) => b),
   };
 }
 
@@ -164,19 +173,21 @@ function fitText(ctx, text, max) {
 
 /** Picture of a collection (1200 wide). d = summarize() + { login, name, avatar, currency, rate }.
     grid: false = the 8 rarest badges (1200x630, good for sharing), true = every badge below the numbers. */
-export async function drawCard(d, { grid = false } = {}) {
+export async function drawCard(d, { grid = false, order = "rarest", live = true } = {}) {
   const W = 1200, P = 56;
   const F = `Inter, ui-sans-serif, system-ui, sans-serif`;
   const M = `"JetBrains Mono", ui-monospace, monospace`;
-  const rare = d.rarest.slice(0, 8);
-  const all = grid ? [...d.rarest, ...d.known.filter((b) => !(typeof b.userCount === "number" && b.userCount > 0))] : [];
+  const rare = (order === "newest" ? d.newest : d.rarest).slice(0, 8);
+  const all = !grid ? [] : order === "newest" ? d.newest
+    : [...d.rarest, ...d.known.filter((b) => !(typeof b.userCount === "number" && b.userCount > 0))];
+  const rarest1 = d.rarest[0] || null;
   const GS = 72, GG = 10, cols = Math.floor((W - P * 2 + GG) / (GS + GG));
   const gridW = cols * (GS + GG) - GG;
   const rows = Math.ceil(all.length / cols);
   const H = grid ? 392 + 20 + Math.max(1, rows) * (GS + GG) - GG + 110 : 630;
 
-  const [avatar, logo, topImg, ...icons] = await Promise.all([
-    loadImage(d.avatar), loadImage("/assets/img/logo.png"), loadImage(d.top ? img(d.top[0], 2) : ""),
+  const [avatar, logo, topImg, newImg, ...icons] = await Promise.all([
+    loadImage(d.avatar), loadImage("/assets/img/logo.png"), loadImage(d.top ? img(d.top[0], 2) : ""), loadImage(!live && rarest1 ? img(rarest1, 2) : ""),
     ...(grid ? all : rare).map((b) => loadImage(img(b, 2))),
   ]);
   await Promise.all([document.fonts.load(`700 48px Inter`), document.fonts.load(`600 14px "JetBrains Mono"`)]).catch(() => {});
@@ -215,23 +226,27 @@ export async function drawCard(d, { grid = false } = {}) {
   // four stat tiles
   const whole = (v, cur) => new Intl.NumberFormat(navigator.language || "en-US", { style: "currency", currency: cur, maximumFractionDigits: v >= 1000 ? 0 : 2 }).format(v);
   const money = (v) => whole(v * (d.rate || 1), d.currency || "USD");
+  const short = (b) => { const t = badgeDate(b); return t ? new Date(t).toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "older"; };
   const tiles = [
-    ["BADGES", d.total.toLocaleString("en-US"), `${d.free} free · ${d.paid} paid${d.unknown ? ` · ${d.unknown} unknown` : ""}`, "#ededf0"],
-    ["SPENT (EST.)", d.usd ? money(d.usd) : "—", d.currency && d.currency !== "USD" ? whole(d.usd, "USD") : "on paid badges", "#ededf0"],
-    ["LIVE RIGHT NOW", d.live, d.left ? `${d.left} still to get` : "All of them", "#4ade80"],
-    ["PRICIEST", d.top ? money(d.top[1]) : "—", d.top ? d.top[0].title : "", "#f2b544"],
+    ["BADGES", d.total.toLocaleString("en-US"), `${d.free} free · ${d.paid} paid${d.unknown ? ` · ${d.unknown} unknown` : ""}`, "#ededf0", null],
+    ["SPENT (EST.)", d.usd ? money(d.usd) : "—", d.currency && d.currency !== "USD" ? whole(d.usd, "USD") : "on paid badges", "#ededf0", null],
+    live ? ["LIVE RIGHT NOW", d.live, d.left ? `${d.left} still to get` : "All of them", "#4ade80", null]
+      : ["RAREST", rarest1 ? rarest1.title : "—", rarest1 ? `${rarest1.userCount.toLocaleString("en-US")} owner${rarest1.userCount === 1 ? "" : "s"}` : "", "#ededf0", newImg],
+    ["PRICIEST", d.top ? money(d.top[1]) : "—", d.top ? d.top[0].title : "", "#f2b544", topImg],
   ];
+
   const TY = 196, TH = 150, GAP = 16, TW = (W - P * 2 - GAP * 3) / 4;
-  tiles.forEach(([label, value, sub, color], i) => {
+  tiles.forEach(([label, value, sub, color, pic], i) => {
     const tx = P + i * (TW + GAP);
     rounded(x, tx, TY, TW, TH, 14); x.fillStyle = "#111114"; x.fill();
     x.strokeStyle = "#1f1f24"; x.lineWidth = 1.5; x.stroke();
     x.fillStyle = "#6e6e78"; x.font = `600 13px ${F}`;
     x.fillText(caps(label), tx + 22, TY + 36);
     let vx = tx + 22;
-    if (i === 3 && topImg) { x.drawImage(topImg, vx, TY + 54, 40, 40); vx += 50; }
-    x.fillStyle = color; x.font = `700 ${i === 3 ? 34 : 44}px ${F}`;
-    x.fillText(fitText(x, value, TW - (vx - tx) - 18), vx, TY + (i === 3 ? 88 : 94));
+    const small = !!pic || (i === 2 && !live);
+    if (pic) { x.drawImage(pic, vx, TY + 54, 40, 40); vx += 50; }
+    x.fillStyle = color; x.font = `700 ${small ? (i === 3 ? 34 : 24) : 44}px ${F}`;
+    x.fillText(fitText(x, value, TW - (vx - tx) - 18), vx, TY + (small ? (i === 3 ? 88 : 83) : 94));
     x.fillStyle = "#8b8b95"; x.font = `500 15px ${F}`;
     x.fillText(fitText(x, sub, TW - 40), tx + 22, TY + 126);
   });
@@ -240,7 +255,7 @@ export async function drawCard(d, { grid = false } = {}) {
   x.fillStyle = "#6e6e78"; x.font = `600 13px ${F}`;
   if (!grid) {
     // the 8 rarest badges with owner counts
-    x.fillText(caps("RAREST BADGES"), P, RY);
+    x.fillText(caps(order === "newest" ? "NEWEST BADGES" : "RAREST BADGES"), P, RY);
     const RG = 14, RS = (W - P * 2 - RG * 7) / 8;
     rare.forEach((b, i) => {
       const rx = P + i * (RS + RG), ry = RY + 16;
@@ -248,14 +263,21 @@ export async function drawCard(d, { grid = false } = {}) {
       x.strokeStyle = "#1f1f24"; x.lineWidth = 1.5; x.stroke();
       if (icons[i]) x.drawImage(icons[i], rx + (RS - 56) / 2, ry + 18, 56, 56);
       x.fillStyle = "#ededf0"; x.font = `600 14px ${M}`; x.textAlign = "center";
-      x.fillText(b.userCount.toLocaleString("en-US"), rx + RS / 2, ry + 100);
-      x.fillStyle = "#6e6e78"; x.font = `500 12px ${F}`;
-      x.fillText("owners", rx + RS / 2, ry + 118);
+      if (order === "newest") {
+        const [mon, yr] = short(b).split(" ");
+        x.fillText(mon, rx + RS / 2, ry + 100);
+        x.fillStyle = "#6e6e78"; x.font = `500 12px ${F}`;
+        x.fillText(yr || "", rx + RS / 2, ry + 118);
+      } else {
+        x.fillText(b.userCount.toLocaleString("en-US"), rx + RS / 2, ry + 100);
+        x.fillStyle = "#6e6e78"; x.font = `500 12px ${F}`;
+        x.fillText("owners", rx + RS / 2, ry + 118);
+      }
       x.textAlign = "left";
     });
   } else {
     // every badge, rarest first
-    x.fillText(caps(`ALL BADGES · RAREST FIRST (${all.length})`), P, RY);
+    x.fillText(caps(`ALL BADGES · ${order === "newest" ? "NEWEST" : "RAREST"} FIRST (${all.length})`), P, RY);
     const gx = P + (W - P * 2 - gridW) / 2;
     all.forEach((b, i) => {
       const bx = gx + (i % cols) * (GS + GG), by = RY + 20 + Math.floor(i / cols) * (GS + GG);

@@ -19,7 +19,7 @@ import {
   URGENT_MS,
 } from "../lib/utils.js";
 import { fetchChannel, earnableOnStream, paintLiveIndicators } from "../lib/twitch.js";
-import { getPrices, summarize, money, usdRate, drawCard, toPng } from "../lib/collection.js?v=1";
+import { getPrices, summarize, money, usdRate, drawCard, toPng } from "../lib/collection.js?v=2";
 
 const state = {
   badges: [],
