@@ -204,12 +204,13 @@
 .gt-stage.has-meme .gt-tick.is-major { stroke-width: 6; }
 .gt-stage.has-meme .gt-needle line { stroke-width: 8; }
 .gt-stage.has-meme .gt-needle line.is-shadow { stroke-width: 15; }
-.gt-stage.has-meme .gt-hero-img { width: 128px; height: 128px; }
+.gt-stage.has-meme .gt-hero-img { width: 196px; height: 196px; }
 .gt-stage.has-meme .gt-seal { position: static; transform: skewX(-10deg); font-size: 11px; padding: 3px 9px 2px; letter-spacing: .16em; }
 .gt-stage.has-meme .gt-tags { justify-content: center; }
 .gt-stage.has-meme .gt-tag { font-size: 13px; padding: 4px 12px 3px; }
-.gt-stage.has-meme .gt-tag:not(.is-main), .gt-stage.has-meme .gt-hero-k, .gt-stage.has-meme .gt-hero-how, .gt-stage.has-meme .gt-meta { display: none; }
-.gt-stage.has-meme .gt-hero-name { margin-top: 4px; font-size: 44px; }
+/* sidebar card: just the badge and its name */
+.gt-stage.has-meme .gt-seal, .gt-stage.has-meme .gt-tags, .gt-stage.has-meme .gt-hero-k, .gt-stage.has-meme .gt-hero-how, .gt-stage.has-meme .gt-meta, .gt-stage.has-meme .gt-hero-line { display: none !important; }
+.gt-stage.has-meme .gt-hero-name { margin-top: 2px; font-size: 46px; }
 .gt-stage.has-meme .gt-hero-line { display: block; margin-top: 4px; font-size: 15px; color: var(--soft); }
 .gt-stage.has-meme .gt-hero.is-grid { padding: 12px 14px; }
 .gt-stage.has-meme .gt-cards { gap: 6px; }
