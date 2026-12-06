@@ -1,5 +1,5 @@
 {
-"updatedAt":"2026-12-05T15:00:51Z",
+"updatedAt":"2026-12-06T03:00:53Z",
 "source":"PotatBotat API (api.potat.app). Prices are set by PotatBotat.",
 "prices":{
 "007-gun-barrel/1":{
@@ -259,11 +259,11 @@
 "priceUsd":11.98
 },
 "destiny-2-final-shape-raid-race/1":{
-"cost":null,
+"cost":"free",
 "priceUsd":0.0
 },
 "destiny-2-the-final-shape-streamer/1":{
-"cost":null,
+"cost":"free",
 "priceUsd":0.0
 },
 "detroit-android-triangle/1":{
@@ -1243,7 +1243,7 @@
 "priceUsd":0.0
 },
 "twitch-recap-2025/1":{
-"cost":"paid",
+"cost":"free",
 "priceUsd":null
 },
 "twitchcon-2024---rotterdam/1":{
