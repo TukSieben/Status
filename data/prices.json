@@ -1,5 +1,5 @@
 {
-"updatedAt":"2026-12-06T03:00:53Z",
+"updatedAt":"2026-12-06T15:00:51Z",
 "source":"PotatBotat API (api.potat.app). Prices are set by PotatBotat.",
 "prices":{
 "007-gun-barrel/1":{
@@ -12,7 +12,7 @@
 },
 "2026-gtws-finals---skyline/1":{
 "cost":"paid",
-"priceUsd":null
+"priceUsd":5.99
 },
 "2026-worlds-costumed-pikachu/1":{
 "cost":"free",
@@ -744,7 +744,7 @@
 },
 "mega-man/1":{
 "cost":"paid",
-"priceUsd":null
+"priceUsd":5.99
 },
 "mel/1":{
 "cost":"paid",
@@ -1239,7 +1239,7 @@
 "priceUsd":0.0
 },
 "twitch-recap-2024/1":{
-"cost":"paid",
+"cost":"free",
 "priceUsd":0.0
 },
 "twitch-recap-2025/1":{
@@ -1316,7 +1316,7 @@
 },
 "two-point-dino/1":{
 "cost":"paid",
-"priceUsd":null
+"priceUsd":5.99
 },
 "two-point-museum/1":{
 "cost":"paid",
