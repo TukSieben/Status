@@ -1,7 +1,7 @@
 // Badge rarity: every global badge ranked by how many people own it (owner counts from PotatBotat, via the sync).
 import "../lib/background.js?v=34";
 import { $, el, badgeImg, badgeHref, formatDate, loadBadges, watchBadges, statusOf as scheduleOf, countdown } from "../lib/utils.js";
-import { getPrices, money, usdRate, badgeDate, isChannelBadge } from "../lib/collection.js?v=2";
+import { getPrices, money, usdRate, badgeDate, isChannelBadge } from "../lib/collection.js?v=3";
 
 const PAGE_SIZE = 100;
 

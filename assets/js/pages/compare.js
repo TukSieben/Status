@@ -2,6 +2,7 @@
 import "../lib/background.js?v=34";
 import { $, el, badgeImg, badgeHref, extractUuid, img, loadBadges, gql, normalizeLogin, splitBadges, formatDate } from "../lib/utils.js";
 import { paintLiveIndicators, fetchChannel } from "../lib/twitch.js";
+import { globalEarned } from "../lib/collection.js?v=3";
 
 let badges = [];
 let byUuid = new Map();
@@ -25,7 +26,8 @@ async function fetchUser(login) {
   );
   if (!data?.user?.id) throw new Error(`Twitch user "${login}" was not found.`);
   const uuids = new Set();
-  for (const b of data.channelViewer?.earnedBadges || []) {
+  // global badges only: sub months, roles, clip/gift leaderboards and channel campaigns don't count
+  for (const b of globalEarned(data.channelViewer?.earnedBadges)) {
     const u = extractUuid(b.imageURL);
     if (u) uuids.add(u);
   }

@@ -19,7 +19,7 @@ import {
   URGENT_MS,
 } from "../lib/utils.js";
 import { fetchChannel, earnableOnStream, paintLiveIndicators } from "../lib/twitch.js";
-import { getPrices, summarize, money, usdRate, drawCard, toPng } from "../lib/collection.js?v=2";
+import { getPrices, summarize, money, usdRate, drawCard, toPng, globalEarned } from "../lib/collection.js?v=3";
 
 const state = {
   badges: [],
@@ -320,7 +320,7 @@ async function checkUser(raw) {
     state.user = data.user;
     state.ownedSetIDs = new Set();
     state.ownedUuids = new Set();
-    state.earned = data.channelViewer?.earnedBadges || [];
+    state.earned = globalEarned(data.channelViewer?.earnedBadges); // channel-only badges (sub months, leaderboards…) don't count
     for (const b of state.earned) {
       if (b.setID) state.ownedSetIDs.add(b.setID);
       const uuid = extractUuid(b.imageURL);

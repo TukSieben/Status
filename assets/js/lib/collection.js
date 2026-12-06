@@ -43,8 +43,11 @@ export function badgeYear(b) {
 const CHANNEL_SETS = new Set([
   "broadcaster", "subscriber", "founder", "moderator", "lead_moderator", "vip", "partner", "sub-gifter", "bits",
   "bits-leader", "sub-gift-leader", "clips-leader", "social-sharing", "moments", "predictions", "artist-badge", "hype-train",
+  "pinata-breaker", "pinata-mvp", "bot-badge", "twitchbot", "default-creator-campaign-reward",
 ]);
 export const isChannelBadge = (setID) => CHANNEL_SETS.has(setID) || /^campaign-\d+-/.test(setID);
+/** Only the global badges of a user's earned list (drops sub months, roles, leaderboards, channel campaigns) */
+export const globalEarned = (earned) => (earned || []).filter((e) => e?.setID && !isChannelBadge(e.setID));
 
 /** The checked user's global badges: { key, b } per badge (set + version), b = our data for it (or null) */
 export function ownedEntries(earned, badges) {

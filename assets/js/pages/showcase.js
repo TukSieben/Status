@@ -3,7 +3,7 @@
 import "../lib/background.js?v=34";
 import { $, el, extractUuid, img, loadBadges, gql, normalizeLogin, formatDate, splitBadges } from "../lib/utils.js";
 import { paintLiveIndicators, fetchChannel } from "../lib/twitch.js";
-import { getPrices, summarize, money, usdRate, drawCard, toPng } from "../lib/collection.js?v=2";
+import { getPrices, summarize, money, usdRate, drawCard, toPng, globalEarned } from "../lib/collection.js?v=3";
 
 let badges = [];
 let mode = "card"; // "card" (1200x630, rarest 8) | "all" (every badge)
@@ -19,7 +19,7 @@ async function fetchUser(login) {
     { login }
   );
   if (!data?.user?.id) throw new Error(`Twitch user "${login}" was not found.`);
-  const earned = data.channelViewer?.earnedBadges || [];
+  const earned = globalEarned(data.channelViewer?.earnedBadges); // global badges only
   const sets = new Set(earned.map((b) => b.setID));
   const uuids = new Set(earned.map((b) => extractUuid(b.imageURL)).filter(Boolean));
   const isOwned = (b) => sets.has(b.setID) || uuids.has(extractUuid(img(b)));
