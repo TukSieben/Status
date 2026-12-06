@@ -1046,7 +1046,7 @@ def write_badge_pages(badges: list[dict[str, Any]]) -> None:
 
 def write_sitemap(badges: list[dict[str, Any]]) -> None:
     root = BADGE_TEMPLATE.parent.parent
-    urls = ["/", "/badges/", "/archive/", "/compare/", "/showcase/", "/updates/", "/emotes/"]
+    urls = ["/", "/badges/", "/archive/", "/rarity/", "/compare/", "/showcase/", "/updates/", "/emotes/"]
     if COLLECTIONS_DIR.exists():
         urls += [f"/c/{d.name}/" for d in sorted(COLLECTIONS_DIR.iterdir()) if d.is_dir()]
     urls += [f"/badge/{sid}/" for sid in sorted(newest_per_set(badges)) if SAFE_ID.match(sid)]

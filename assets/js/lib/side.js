@@ -11,6 +11,7 @@
     updates: "M12 8v5l3 2M21 12a9 9 0 1 1-3-6.7M21 4v5h-5",
     compare: "M8 3v18M16 3v18M3 8h5M16 16h5",
     showcase: "M4 5h16v12H4zM8 21h8M12 17v4",
+    rarity: "M6.5 4h11l3.5 5-9 11L3 9zM3 9h18M10 4l-1 5 3 11 3-11-1-5",
     emote: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01",
     schedule: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
   };
@@ -46,6 +47,7 @@
     label("Badges") +
     tab("All badges", "/badges/", "badge", on("/badges/", "/badge/", "/c/")) +
     tab("Archive", "/archive/", "archive", on("/archive/")) +
+    tab("Rarity", "/rarity/", "rarity", on("/rarity/")) +
     tab("Compare", "/compare/", "compare", on("/compare/")) +
     tab("Showcase", "/showcase/", "showcase", on("/showcase/")) +
     label("Twitch") +
