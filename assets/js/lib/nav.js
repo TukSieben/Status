@@ -2,6 +2,7 @@
 // a ⌘K command palette that finds any page, badge or emote, a live pill with viewers, and a mobile sheet.
 // The static <nav> in every page stays as the no-JS / search engine fallback; this replaces it on load.
 import { el, badgeHref, statusOf } from "./utils.js";
+import { initSoftNav, softGo } from "./softnav.js?v=1";
 
 /* ---------- design: the "pro" skin is the site's design (html.pro + pro.css). The old preview switch is gone;
    remove what it left in browsers. ---------- */
@@ -10,26 +11,8 @@ const PRO = true;
 document.documentElement.classList.add("pro");
 export const isNewDesign = () => PRO;
 
-/* ---------- page switches: Chrome / Edge get the page behind a link ready while the pointer rests on it, so the
-   click shows it at once; with the fade in pro.css (@view-transition) the site feels like one app. ---------- */
-try {
-  if (HTMLScriptElement.supports?.("speculationrules") && !document.querySelector('script[type="speculationrules"]')) {
-    const rules = document.createElement("script");
-    rules.type = "speculationrules";
-    rules.textContent = JSON.stringify({
-      prerender: [{
-        source: "document",
-        eagerness: "moderate",
-        where: { and: [
-          { href_matches: "/*" },
-          { not: { href_matches: ["/overlay/*", "/data/*", "/assets/*", "/*.json", "/*.png", "/*.svg"] } },
-          { not: { selector_matches: "[target=_blank], [download]" } },
-        ] },
-      }],
-    });
-    document.head.append(rules);
-  }
-} catch {}
+/* ---------- page switches: links inside the site only swap the page content (lib/softnav.js), so the sidebar and
+   the bar stay put and the site feels like one page. Full page loads still fade (@view-transition in every page). ---------- */
 
 /** pro skin: every page once more in the footer, quiet and in one line */
 function proFooter() {
@@ -564,7 +547,7 @@ const palette = (() => {
       return;
     }
     close();
-    location.href = it.href;
+    softGo(it.href);
   }
 
   function make() {
@@ -650,3 +633,20 @@ function sheet() {
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
 else build();
+
+/** after a soft page switch: mark the new page in the sidebar / menu, footer links, home extras */
+function markActive(path) {
+  const on = (href) => href === "/" ? path === "/" : href === "/badges/" ? /^\/(badges|badge|c)\//.test(path) : href !== "/#schedule" && path.startsWith(href);
+  for (const t of document.querySelectorAll(".pro-side-tab:not(.is-ext), .nv-tile")) {
+    const yes = on(t.getAttribute("href") || "");
+    t.classList.toggle("is-active", yes);
+    if (t.classList.contains("pro-side-tab")) yes ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current");
+  }
+}
+initSoftNav({
+  afterSwap(path) {
+    markActive(path);
+    proFooter();
+    if (path === "/") proHome();
+  },
+});

@@ -372,3 +372,8 @@ html.pro header.nav:not(.nv) .brand img { width: 24px; height: 24px; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* soft page switch still loading (slow network): thin moving line under the bar */
+html.soft-loading { cursor: progress; }
+html.soft-loading header.nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, transparent, rgba(237, 237, 240, .85), transparent); animation: soft-bar 0.9s linear infinite; pointer-events: none; z-index: 5; }
+@keyframes soft-bar { from { transform: translateX(-60%); } to { transform: translateX(60%); } }

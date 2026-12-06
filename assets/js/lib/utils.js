@@ -168,16 +168,23 @@ export function compactNumber(n) {
 
 /* ---------- Data ---------- */
 
-/** Loads the synced badge snapshot. Returns { badges, syncedAt }. */
+/** Loads the synced badge snapshot. Returns { badges, syncedAt }.
+    Kept for 30 s, so switching pages shows the next page at once (the sync runs every few minutes anyway). */
+let snapshot = null; // { t, p }
 export async function loadBadges() {
+  if (!snapshot || Date.now() - snapshot.t > 30_000) {
+    const p = fetch(DATA_URL, { cache: "no-cache" })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+      .then((doc) => ({ badges: doc.badges || [], syncedAt: doc.syncedAt || null }));
+    snapshot = { t: Date.now(), p };
+    p.catch(() => { if (snapshot?.p === p) snapshot = null; });
+  }
   try {
-    const res = await fetch(DATA_URL, { cache: "no-cache" });
-    if (res.ok) {
-      const doc = await res.json();
-      return { badges: doc.badges || [], syncedAt: doc.syncedAt || null };
-    }
-  } catch {}
-  return { badges: [], syncedAt: null };
+    const d = await snapshot.p;
+    return { badges: d.badges.slice(), syncedAt: d.syncedAt };
+  } catch {
+    return { badges: [], syncedAt: null };
+  }
 }
 
 export async function gql(query, variables = {}) {
