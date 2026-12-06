@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Gran Turismo 7 badges — BadgeStatus</title>
+  <!--
+    Full-screen stream view for the Gran Turismo 7 badges in a calm race-broadcast look (1920 × 1080).
+    Options: ?game=<category> · ?paid=0 (hide sub badges) · ?motion=0
+    Meme: MEME_GT7=<file> in the server's .env — the clip gets the big slot, the badge moves into the sidebar.
+  -->
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css?v=24">
+  <link rel="stylesheet" href="/assets/css/pages/granturismo.css?v=1">
+</head>
+<body class="gt-body">
+  <div class="gt-stage" id="stage">
+    <div class="gt-track" aria-hidden="true"></div>
+
+    <header class="gt-top">
+      <div class="gt-head">
+        <div class="gt-kicker"><i class="gt-kerb"></i><span>Twitch badge</span><span id="gtState">Live now</span></div>
+        <h1 class="gt-title" id="gtTitle">GRAN TURISMO 7</h1>
+        <div class="gt-sub" id="gtSub">World Series Finals</div>
+      </div>
+      <div class="gt-clock gt-panel">
+        <div class="gt-label" id="gtClockLabel">Ends in</div>
+        <div class="gt-clock-time" id="gtClock">--</div>
+        <div class="gt-clock-date" id="gtDate"></div>
+      </div>
+    </header>
+
+    <main class="gt-main" id="gtMain">
+      <div class="gt-meme" id="gtMeme" hidden></div>
+      <section class="gt-panel gt-hero" id="gtHero"></section>
+      <div class="gt-side">
+        <section class="gt-panel" id="gtStepsPanel">
+          <h2 class="gt-h2"><span>How to earn it</span></h2>
+          <ol class="gt-steps" id="gtSteps"></ol>
+        </section>
+        <section class="gt-panel gt-rare" id="gtRare"></section>
+      </div>
+    </main>
+
+    <footer class="gt-foot gt-panel">
+      <div id="gtCmd"></div>
+      <div class="gt-hunters" id="gtHunters"></div>
+      <div class="gt-goal" id="gtGoal"></div>
+      <div class="gt-brand"><img src="/assets/img/logo.png" alt="" width="32" height="32"><span>badgestatus.net</span></div>
+    </footer>
+  </div>
+  <script type="module" src="/assets/js/pages/granturismo.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+/* Gran Turismo 7 badge view — calm race-broadcast look: asphalt navy, white condensed italic type, one GT-blue
+   accent, red/white kerb details, the badge inside a rev counter, steps as a timing tower, rarity in sector colours.
+   No glow effects. Fixed 1920×1080 stage. */
+.gt-body { margin: 0; overflow: hidden; min-height: 100vh; background: #080a10; }
+.gt-stage {
+  --blue: #3f7dff; --blue-2: #8fb3ff; --red: #e4322b; --text: #f2f4f8; --soft: #c9d0dc; --muted: #8e98aa; --dim: #5c6577;
+  --panel: rgba(13, 17, 26, .92); --line: rgba(255, 255, 255, .09); --line-2: rgba(255, 255, 255, .2);
+  --cond: "Barlow Condensed", "Arial Narrow", sans-serif; --sans2: "Barlow", "Inter", sans-serif;
+  --kerb: repeating-linear-gradient(135deg, var(--red) 0 10px, #f4f4f6 10px 20px);
+  --sec-y: #f2c230; --sec-g: #2fd27a; --sec-p: #a463ff;
+  position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden;
+  display: grid; grid-template-rows: 184px minmax(0, 1fr) 86px; padding: 0 64px; box-sizing: border-box;
+  color: var(--text); font-family: var(--sans2);
+  background:
+    radial-gradient(ellipse 60% 50% at 100% 0%, rgba(63, 125, 255, .09), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 0% 100%, rgba(63, 125, 255, .05), transparent 70%),
+    linear-gradient(180deg, #0a0d15 0%, #0c1019 55%, #080a10 100%);
+}
+.gt-stage.has-livemark { grid-template-rows: 184px minmax(0, 1fr) 86px 52px; }
+
+/* faint circuit drawing + carbon weave in the background, kerb line under the header */
+.gt-track { position: absolute; inset: 0; pointer-events: none; }
+.gt-track::before { content: ""; position: absolute; right: -120px; top: 120px; width: 1180px; height: 900px; opacity: .55;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1180 900'%3E%3Cpath d='M140 640 C 90 520 150 420 270 400 L 520 360 C 610 345 640 280 610 210 C 580 140 640 90 720 110 L 980 180 C 1080 210 1110 300 1060 380 L 930 590 C 880 670 800 700 700 690 L 330 760 C 240 775 175 720 140 640 Z' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='22' stroke-linejoin='round'/%3E%3Cpath d='M140 640 C 90 520 150 420 270 400 L 520 360 C 610 345 640 280 610 210 C 580 140 640 90 720 110 L 980 180 C 1080 210 1110 300 1060 380 L 930 590 C 880 670 800 700 700 690 L 330 760 C 240 775 175 720 140 640 Z' fill='none' stroke='%233f7dff' stroke-opacity='.22' stroke-width='2' stroke-dasharray='2 14'/%3E%3Crect x='256' y='388' width='8' height='24' fill='%23ffffff' fill-opacity='.25' transform='rotate(-10 260 400)'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); }
+.gt-track::after { content: ""; position: absolute; left: 64px; right: 64px; top: 180px; height: 3px; opacity: .55;
+  background: linear-gradient(90deg, var(--blue) 0 180px, transparent 180px 196px, rgba(255, 255, 255, .1) 196px); }
+
+.gt-top, .gt-main, .gt-foot { position: relative; z-index: 1; }
+
+/* ---------- panels: flat, hairline, a blue accent edge on the left ---------- */
+.gt-panel { position: relative; background: var(--panel); border: 1px solid var(--line); box-sizing: border-box; border-radius: 6px; }
+.gt-panel::before { content: ""; position: absolute; left: -1px; top: 16px; bottom: 16px; width: 3px; border-radius: 0 2px 2px 0; background: var(--blue); }
+.gt-foot.gt-panel::before, .gt-clock.gt-panel::before { display: none; }
+
+/* ---------- header ---------- */
+.gt-top { display: flex; align-items: center; justify-content: space-between; padding-top: 6px; }
+.gt-kicker { display: flex; align-items: center; gap: 14px; font: 700 17px/1 var(--cond); letter-spacing: .26em; text-transform: uppercase; color: var(--blue-2); }
+.gt-kerb { width: 46px; height: 12px; border-radius: 2px; background: var(--kerb); }
+.gt-kicker span:last-child { display: inline-flex; align-items: center; gap: 10px; padding-left: 14px; border-left: 1px solid var(--line-2); color: var(--soft); }
+.gt-kicker span:last-child::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--sec-g); }
+.gt-stage.is-soon .gt-kicker span:last-child::before { background: var(--sec-y); }
+.gt-title { margin: 12px 0 0; font: italic 800 100px/.88 var(--cond); letter-spacing: .01em; color: #fff; white-space: nowrap; }
+.gt-title-num { color: var(--blue); }
+.gt-sub { margin-top: 10px; font: italic 600 24px/1 var(--cond); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.gt-sub[hidden] { display: none; }
+
+/* race clock */
+.gt-panel.gt-clock { padding: 14px 20px 13px; text-align: right; border-top: 3px solid var(--blue); }
+.gt-label { font: 700 15px/1 var(--cond); letter-spacing: .26em; text-transform: uppercase; color: var(--blue-2); }
+.gt-clock-time { display: flex; justify-content: flex-end; gap: 6px; margin: 8px 0 7px; }
+.gt-cell { display: flex; flex-direction: column; align-items: center; min-width: 96px; padding: 6px 8px 5px; border-radius: 4px; background: rgba(255, 255, 255, .045); border: 1px solid var(--line); }
+.gt-cell b { font: italic 700 54px/1 var(--cond); color: #fff; font-variant-numeric: tabular-nums; }
+.gt-cell small { margin-top: 3px; font: 700 12px/1 var(--cond); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+.gt-clock-date { font: 500 14px/1 var(--sans2); color: var(--muted); letter-spacing: .03em; }
+
+/* ---------- layout ---------- */
+.gt-main { display: grid; grid-template-columns: minmax(0, 1fr) 600px; gap: 28px; padding: 8px 0 24px; min-height: 0; }
+.gt-side { display: flex; flex-direction: column; gap: 24px; min-height: 0; }
+.gt-panel { padding: 28px 32px; }
+.gt-h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 22px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.gt-h2 span { font: italic 700 34px/1 var(--cond); letter-spacing: .02em; text-transform: uppercase; color: #fff; }
+.gt-h2 small { font: 700 13px/1 var(--cond); letter-spacing: .24em; text-transform: uppercase; color: var(--blue-2); }
+
+/* ---------- hero: badge in a rev counter ---------- */
+.gt-hero { display: flex; align-items: center; gap: 40px; padding: 36px 44px; }
+.gt-dial { position: relative; flex-shrink: 0; width: 420px; height: 420px; display: grid; place-items: center; }
+.gt-gauge { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gt-gauge-bezel { fill: rgba(255, 255, 255, .025); stroke: var(--line-2); stroke-width: 1.5; }
+.gt-gauge-track { fill: none; stroke: rgba(255, 255, 255, .08); stroke-width: 12; }
+.gt-gauge-red { fill: none; stroke: var(--red); stroke-width: 12; opacity: .9; }
+.gt-gauge-fill { fill: none; stroke: var(--blue); stroke-width: 12; stroke-dasharray: 100; stroke-dashoffset: 0; }
+.gt-motion .gt-gauge-fill { animation: gt-rev 1.4s cubic-bezier(.3, .8, .25, 1) .3s both; }
+@keyframes gt-rev { from { stroke-dashoffset: 100; } }
+.gt-tick { stroke: rgba(255, 255, 255, .45); stroke-width: 2; }
+.gt-tick.is-major { stroke: #fff; stroke-width: 3.5; }
+.gt-tick.is-red { stroke: var(--red); }
+.gt-num { fill: #fff; font: italic 700 24px var(--cond); text-anchor: middle; }
+.gt-num.is-red { fill: var(--red); }
+.gt-unit { fill: var(--muted); font: 700 13px var(--cond); letter-spacing: .14em; text-anchor: middle; }
+.gt-needle line { stroke: #fff; stroke-width: 4.5; stroke-linecap: round; }
+.gt-needle line.is-shadow { stroke: #0a0d15; stroke-width: 10; }
+.gt-hero-img { position: relative; width: 168px; height: 168px; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .55)); }
+.gt-seal { position: absolute; left: 50%; top: 290px; transform: translateX(-50%) skewX(-10deg); padding: 6px 16px 5px; border-radius: 3px; font: italic 800 17px/1 var(--cond); letter-spacing: .2em; text-transform: uppercase; color: #fff; background: var(--blue); }
+.gt-stage.is-soon .gt-seal { background: none; color: var(--blue-2); box-shadow: inset 0 0 0 1px var(--blue); }
+
+.gt-hero-info { min-width: 0; }
+.gt-tags { display: flex; gap: 10px; }
+.gt-tag { padding: 7px 16px 6px; border-radius: 3px; font: italic 700 17px/1 var(--cond); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-2); }
+.gt-tag.is-main { color: #fff; border-color: var(--blue); background: rgba(63, 125, 255, .16); }
+.gt-hero-k { margin-top: 30px; font: 700 17px/1 var(--cond); letter-spacing: .24em; text-transform: uppercase; color: var(--blue-2); }
+.gt-hero-name { margin: 8px 0 0; font: italic 800 132px/.9 var(--cond); letter-spacing: .005em; color: #fff; white-space: nowrap; text-transform: uppercase; }
+.gt-hero-how { margin: 22px 0 0; font-size: 25px; line-height: 1.42; color: var(--muted); max-width: 600px; }
+.gt-hero-how b { color: #fff; font-weight: 600; }
+.gt-meta { display: flex; gap: 12px; margin-top: 28px; }
+.gt-meta-chip { display: flex; flex-direction: column; gap: 6px; padding: 10px 18px 11px; border-radius: 4px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); box-shadow: inset 3px 0 0 var(--blue); }
+.gt-meta-chip small { font: 700 12px/1 var(--cond); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.gt-meta-chip b { font: italic 700 30px/1 var(--cond); color: #fff; letter-spacing: .01em; }
+.gt-hero-line { display: none; }
+
+/* several badges */
+.gt-hero.is-grid { display: block; padding: 28px 32px; }
+.gt-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.gt-card { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px; text-align: center; border-radius: 4px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
+.gt-card img { width: 104px; height: 104px; object-fit: contain; }
+.gt-card-name { font: italic 700 28px/1.1 var(--cond); color: #fff; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; }
+.gt-card-how { font-size: 16px; color: var(--muted); }
+.gt-empty { font-size: 30px; color: var(--muted); }
+
+/* ---------- steps: timing tower ---------- */
+.gt-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.gt-steps li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 21px; line-height: 1.36; color: var(--soft); }
+.gt-steps li:last-child { padding-bottom: 0; border-bottom: 0; }
+.gt-steps em { display: grid; place-items: center; height: 40px; border-radius: 3px; font: italic 800 22px/1 var(--cond); font-style: italic; color: #0a0d15; background: #f2f4f8; box-shadow: inset 4px 0 0 var(--blue); }
+.gt-steps li:first-child em { color: #fff; background: var(--blue); box-shadow: none; }
+.gt-steps b { color: #fff; font-weight: 600; }
+
+/* ---------- rarity (sector colours) / drop window ---------- */
+.gt-rare { flex: 1; display: flex; flex-direction: column; }
+.gt-rare-num { margin-top: auto; font: italic 800 116px/1 var(--cond); color: #fff; font-variant-numeric: tabular-nums; }
+.gt-rare-label { font-size: 19px; color: var(--muted); }
+.gt-meter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 24px; }
+.gt-seg { display: flex; flex-direction: column; gap: 8px; }
+.gt-seg i { height: 10px; border-radius: 2px; background: rgba(255, 255, 255, .07); }
+.gt-seg small { font: 700 13px/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.gt-seg.is-on.is-y i { background: var(--sec-y); }
+.gt-seg.is-on.is-g i { background: var(--sec-g); }
+.gt-seg.is-on.is-p i { background: var(--sec-p); }
+.gt-seg.is-on small { color: #fff; }
+.gt-win-row { display: grid; grid-template-columns: 110px 1fr; grid-template-rows: auto auto; column-gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.gt-win-row small { grid-row: span 2; align-self: center; font: 700 13px/1 var(--cond); letter-spacing: .22em; text-transform: uppercase; color: var(--blue-2); }
+.gt-win-row b { font: italic 700 36px/1.05 var(--cond); color: #fff; }
+.gt-win-row span { font-size: 15px; color: var(--muted); }
+.gt-win-note { margin: auto 0 0; padding-top: 18px; font-size: 18px; line-height: 1.4; color: var(--soft); }
+.gt-rare[hidden] { display: none !important; }
+
+/* ---------- footer ---------- */
+.gt-foot { display: flex; align-items: center; justify-content: space-between; align-self: center; height: 60px; padding: 0 26px; font-size: 22px; color: var(--soft); overflow: hidden; }
+.gt-foot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--kerb); opacity: .7; }
+.gt-foot b { color: #fff; font-weight: 700; }
+.gt-hunters { margin-left: auto; --hunt-accent: #5b8cff; --hunt-muted: #8e98aa; }
+.gt-goal { margin-left: 36px; margin-right: 36px; --goal-accent: #5b8cff; --goal-muted: #8e98aa; }
+.gt-goal .goal { min-width: 300px; gap: 6px; }
+.gt-goal .goal-num { font-size: 20px; }
+.gt-goal .goal-label { font-size: 13px; }
+.gt-goal .goal-bar { height: 6px; }
+.gt-brand { display: flex; align-items: center; gap: 12px; font-weight: 600; color: #fff; }
+.gt-brand img { border-radius: 6px; }
+
+/* entrance */
+.gt-motion .gt-top, .gt-motion .gt-panel, .gt-motion .gt-foot { animation: gt-in .6s cubic-bezier(.2, .7, .2, 1) both; }
+.gt-motion .gt-side .gt-panel:nth-child(1) { animation-delay: .1s; }
+.gt-motion .gt-side .gt-panel:nth-child(2) { animation-delay: .2s; }
+.gt-motion .gt-foot { animation-delay: .3s; }
+@keyframes gt-in { from { transform: translateX(-18px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .gt-motion * { animation: none !important; } }
+
+/* =========================================================================================
+   Meme mode — clip 1536 × 864 at stage x 40, y 116 (stream.js MEME_SLOT), drawn by ffmpeg.
+   Nothing sits on the clip; the badge info moves into the 280 px sidebar on the right.
+   ========================================================================================= */
+.gt-meme { display: none; }
+.gt-meme[hidden] { display: none !important; }
+.gt-meme video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gt-stage.has-meme { padding: 0 40px; grid-template-rows: 116px minmax(0, 1fr) 52px; }
+.gt-stage.has-meme.has-livemark { grid-template-rows: 116px minmax(0, 1fr) 52px 44px; }
+.gt-stage.has-meme .gt-track::after { display: none; }
+.gt-stage.has-meme .gt-track::before { opacity: .3; }
+
+.gt-stage.has-meme .gt-top { padding-top: 0; }
+.gt-stage.has-meme .gt-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 24px; }
+.gt-stage.has-meme .gt-kicker { width: 100%; font-size: 13px; gap: 10px; }
+.gt-stage.has-meme .gt-kerb { width: 30px; height: 9px; }
+.gt-stage.has-meme .gt-kicker span:last-child { padding-left: 10px; }
+.gt-stage.has-meme .gt-kicker span:last-child::before { width: 7px; height: 7px; }
+.gt-stage.has-meme .gt-title { margin-top: 12px; font-size: 72px; }
+.gt-stage.has-meme .gt-sub { margin: 0; font-size: 22px; }
+
+.gt-stage.has-meme .gt-panel.gt-clock { position: absolute; left: 1560px; top: 116px; width: 280px; height: 116px; padding: 12px 14px; text-align: left; }
+.gt-stage.has-meme .gt-label { font-size: 12px; }
+.gt-stage.has-meme .gt-clock-time { justify-content: flex-start; gap: 6px; margin: 8px 0 6px; }
+.gt-stage.has-meme .gt-cell { flex: 1; min-width: 0; padding: 4px 4px 4px; }
+.gt-stage.has-meme .gt-cell b { font-size: 34px; }
+.gt-stage.has-meme .gt-cell small { font-size: 10px; letter-spacing: .14em; margin-top: 2px; }
+.gt-stage.has-meme .gt-clock-date { font-size: 11px; }
+
+.gt-stage.has-meme .gt-main { grid-template-columns: 1536px minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr); gap: 16px 24px; padding: 0 0 8px; }
+.gt-stage.has-meme .gt-meme { display: block; position: absolute; left: 0; top: 0; width: 1536px; height: 864px; background: #000; border-radius: 4px; box-shadow: 0 0 0 1px var(--line-2); }
+.gt-stage.has-meme .gt-side { display: contents; }
+.gt-stage.has-meme .gt-panel { padding: 14px 16px; }
+.gt-stage.has-meme .gt-panel::before { top: 10px; bottom: 10px; }
+.gt-stage.has-meme .gt-h2 { margin-bottom: 12px; padding-bottom: 8px; }
+.gt-stage.has-meme .gt-h2 span { font-size: 24px; }
+.gt-stage.has-meme .gt-h2 small { font-size: 11px; letter-spacing: .14em; }
+
+/* hero → stacked badge card */
+.gt-stage.has-meme .gt-hero { grid-column: 2; grid-row: 1; margin-top: 132px; }
+.gt-stage.has-meme .gt-hero:not(.is-grid) { flex-direction: column; text-align: center; gap: 2px; padding: 8px 10px 14px; }
+.gt-stage.has-meme .gt-dial { width: 150px; height: 150px; }
+.gt-stage.has-meme .gt-gauge-track, .gt-stage.has-meme .gt-gauge-red, .gt-stage.has-meme .gt-gauge-fill { stroke-width: 16; }
+.gt-stage.has-meme .gt-num, .gt-stage.has-meme .gt-unit { display: none; }
+.gt-stage.has-meme .gt-tick { stroke-width: 3.5; }
+.gt-stage.has-meme .gt-tick.is-major { stroke-width: 6; }
+.gt-stage.has-meme .gt-needle line { stroke-width: 8; }
+.gt-stage.has-meme .gt-needle line.is-shadow { stroke-width: 15; }
+.gt-stage.has-meme .gt-hero-img { width: 60px; height: 60px; }
+.gt-stage.has-meme .gt-seal { top: 104px; font-size: 10px; padding: 3px 8px 2px; letter-spacing: .14em; }
+.gt-stage.has-meme .gt-tags { justify-content: center; }
+.gt-stage.has-meme .gt-tag { font-size: 13px; padding: 4px 12px 3px; }
+.gt-stage.has-meme .gt-tag:not(.is-main), .gt-stage.has-meme .gt-hero-k, .gt-stage.has-meme .gt-hero-how, .gt-stage.has-meme .gt-meta { display: none; }
+.gt-stage.has-meme .gt-hero-name { margin-top: 4px; font-size: 44px; }
+.gt-stage.has-meme .gt-hero-line { display: block; margin-top: 4px; font-size: 15px; color: var(--soft); }
+.gt-stage.has-meme .gt-hero.is-grid { padding: 12px 14px; }
+.gt-stage.has-meme .gt-cards { gap: 6px; }
+.gt-stage.has-meme .gt-card { padding: 6px 2px; gap: 3px; }
+.gt-stage.has-meme .gt-card img { width: 40px; height: 40px; }
+.gt-stage.has-meme .gt-card-name { display: none; }
+.gt-stage.has-meme .gt-card-how { font-size: 10px; }
+
+/* steps */
+.gt-stage.has-meme #gtStepsPanel { grid-column: 2; grid-row: 2; padding: 14px 16px 16px; }
+.gt-stage.has-meme .gt-steps { gap: 9px; }
+.gt-stage.has-meme .gt-steps li { grid-template-columns: 32px 1fr; gap: 9px; padding-bottom: 0; border-bottom: 0; font-size: 15px; line-height: 1.28; }
+.gt-stage.has-meme .gt-steps em { height: 24px; font-size: 14px; }
+
+/* rarity / drop window */
+.gt-stage.has-meme .gt-rare { grid-column: 2; grid-row: 3; flex: none; align-self: start; }
+.gt-stage.has-meme .gt-rare-num { margin-top: 0; font-size: 48px; }
+.gt-stage.has-meme .gt-rare-label { font-size: 13px; }
+.gt-stage.has-meme .gt-meter { display: none; }
+.gt-stage.has-meme .gt-win-note { display: none; }
+.gt-stage.has-meme .gt-win-row { grid-template-columns: 62px 1fr; column-gap: 8px; padding: 7px 0; }
+.gt-stage.has-meme .gt-win-row small { font-size: 10px; letter-spacing: .14em; }
+.gt-stage.has-meme .gt-win-row b { font-size: 20px; }
+.gt-stage.has-meme .gt-win-row span { font-size: 11px; }
+
+/* footer + alien + chat bubbles */
+.gt-stage.has-meme .gt-foot { height: 44px; padding: 0 18px; font-size: 17px; }
+.gt-stage.has-meme .gt-foot::after { height: 3px; }
+.gt-stage.has-meme .px-alien { left: 1764px !important; top: 888px !important; }
+.gt-stage.has-meme .px-alien .px-bubble { top: auto !important; bottom: calc(100% + 14px); left: auto !important; right: -14px !important; max-width: 266px !important; }
+.gt-stage.has-meme .px-alien .px-bubble::before { top: auto; bottom: -17px; left: auto !important; right: 40px; border-bottom-color: transparent; border-top: 9px solid var(--px-accent, #5b8cff); }
+.gt-stage.has-meme .px-alien.is-left::after { display: none; }
+.gt-stage.has-meme .echo-stack { right: 40px !important; left: auto !important; bottom: 298px !important; width: 280px; align-items: stretch; }
+.gt-stage.has-meme .echo-bubble { font-size: 16px; gap: 9px; padding: 7px 14px 7px 7px; overflow: hidden; }
+.gt-stage.has-meme .echo-bubble:not(:last-child) { display: none; }
+.gt-stage.has-meme .echo-av { width: 30px; height: 30px; font-size: 14px; }
+.gt-stage.has-meme .echo-name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+/* meme mode: the clock already shows the end → drop window only before the drop, and only its first row */
+.gt-stage.has-meme:not(.is-soon) .gt-rare.is-window { display: none !important; }
+.gt-stage.has-meme .gt-rare.is-window .gt-win-row ~ .gt-win-row { display: none; }
