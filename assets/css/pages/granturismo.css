@@ -136,7 +136,6 @@
 
 /* ---------- footer ---------- */
 .gt-foot { display: flex; align-items: center; justify-content: space-between; align-self: center; height: 60px; padding: 0 26px; font-size: 22px; color: var(--soft); overflow: hidden; }
-.gt-foot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--kerb); opacity: .7; }
 .gt-foot b { color: #fff; font-weight: 700; }
 .gt-hunters { margin-left: auto; --hunt-accent: #5b8cff; --hunt-muted: #8e98aa; }
 .gt-goal { margin-left: 36px; margin-right: 36px; --goal-accent: #5b8cff; --goal-muted: #8e98aa; }
@@ -196,15 +195,17 @@
 /* hero → stacked badge card */
 .gt-stage.has-meme .gt-hero { grid-column: 2; grid-row: 1; margin-top: 132px; }
 .gt-stage.has-meme .gt-hero:not(.is-grid) { flex-direction: column; text-align: center; gap: 2px; padding: 8px 10px 14px; }
-.gt-stage.has-meme .gt-dial { width: 150px; height: 150px; }
+/* no rev counter in the sidebar: just the badge, bigger */
+.gt-stage.has-meme .gt-dial { width: auto; height: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 4px 0 6px; }
+.gt-stage.has-meme .gt-gauge { display: none; }
 .gt-stage.has-meme .gt-gauge-track, .gt-stage.has-meme .gt-gauge-red, .gt-stage.has-meme .gt-gauge-fill { stroke-width: 16; }
 .gt-stage.has-meme .gt-num, .gt-stage.has-meme .gt-unit { display: none; }
 .gt-stage.has-meme .gt-tick { stroke-width: 3.5; }
 .gt-stage.has-meme .gt-tick.is-major { stroke-width: 6; }
 .gt-stage.has-meme .gt-needle line { stroke-width: 8; }
 .gt-stage.has-meme .gt-needle line.is-shadow { stroke-width: 15; }
-.gt-stage.has-meme .gt-hero-img { width: 60px; height: 60px; }
-.gt-stage.has-meme .gt-seal { top: 104px; font-size: 10px; padding: 3px 8px 2px; letter-spacing: .14em; }
+.gt-stage.has-meme .gt-hero-img { width: 128px; height: 128px; }
+.gt-stage.has-meme .gt-seal { position: static; transform: skewX(-10deg); font-size: 11px; padding: 3px 9px 2px; letter-spacing: .16em; }
 .gt-stage.has-meme .gt-tags { justify-content: center; }
 .gt-stage.has-meme .gt-tag { font-size: 13px; padding: 4px 12px 3px; }
 .gt-stage.has-meme .gt-tag:not(.is-main), .gt-stage.has-meme .gt-hero-k, .gt-stage.has-meme .gt-hero-how, .gt-stage.has-meme .gt-meta { display: none; }
@@ -236,7 +237,6 @@
 
 /* footer + alien + chat bubbles */
 .gt-stage.has-meme .gt-foot { height: 44px; padding: 0 18px; font-size: 17px; }
-.gt-stage.has-meme .gt-foot::after { height: 3px; }
 .gt-stage.has-meme .px-alien { left: 1764px !important; top: 888px !important; }
 .gt-stage.has-meme .px-alien .px-bubble { top: auto !important; bottom: calc(100% + 14px); left: auto !important; right: -14px !important; max-width: 266px !important; }
 .gt-stage.has-meme .px-alien .px-bubble::before { top: auto; bottom: -17px; left: auto !important; right: 40px; border-bottom-color: transparent; border-top: 9px solid var(--px-accent, #5b8cff); }
