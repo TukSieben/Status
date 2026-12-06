@@ -377,3 +377,8 @@ html.pro header.nav:not(.nv) .brand img { width: 24px; height: 24px; }
 html.soft-loading { cursor: progress; }
 html.soft-loading header.nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, transparent, rgba(237, 237, 240, .85), transparent); animation: soft-bar 0.9s linear infinite; pointer-events: none; z-index: 5; }
 @keyframes soft-bar { from { transform: translateX(-60%); } to { transform: translateX(60%); } }
+
+/* first paint = final look: side.js draws the bar, the static fallback bar never shows; while the page loads its data
+   the footer stays below the fold instead of jumping down */
+html.has-side header.nav:not(.nv) { display: none; }
+html.pro.has-side .main { min-height: calc(100vh - 56px); }

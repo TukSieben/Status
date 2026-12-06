@@ -85,7 +85,7 @@ const isActive = (href) => (href === "/" ? PATH === "/" : PATH.startsWith(href.r
 /* ---------- data (shared, loaded once) ---------- */
 let badgesP = null;
 let emotesP = null;
-const getBadges = () => (badgesP ||= fetch("/data/badges.json").then((r) => r.json()).then((d) => d.badges || []).catch(() => []));
+const getBadges = () => (badgesP ||= (window.__bsSnap || fetch("/data/badges.json").then((r) => r.json())).then((d) => d.badges || []).catch(() => []));
 let emoteDocP = null;
 let changesP = null;
 const getEmoteDoc = () => (emoteDocP ||= fetch("/data/emotes.json").then((r) => r.json()).catch(() => ({})));
@@ -274,7 +274,33 @@ async function proHome() {
 }
 
 /* ---------- bar ---------- */
+/** the bar drawn by side.js before the first paint: only wire it up */
+function wirePre(header) {
+  header.dataset.v2 = "1";
+  for (const h of document.querySelectorAll("header.nav:not([data-pre])")) h.remove(); // static fallback bar
+  proFooter();
+  if (PATH === "/") proHome();
+  proSide(header.querySelector(".nv-side-btn"));
+  const prog = header.querySelector(".nv-progress");
+  const onScroll = () => {
+    header.classList.toggle("is-scrolled", scrollY > 8);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (prog) prog.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  header.querySelector(".nv-search")?.addEventListener("click", () => palette.open());
+  header.querySelector(".nv-menu-btn")?.addEventListener("click", () => sheet(header));
+  const live = header.querySelector(".nv-live");
+  if (live) liveState(live);
+}
+
 function build() {
+  const pre = document.querySelector("header.nav[data-pre]");
+  if (PRO && pre) {
+    if (!pre.dataset.v2) wirePre(pre);
+    return;
+  }
   const header = document.querySelector("header.nav");
   if (!header || header.dataset.v2) return;
   header.dataset.v2 = "1";

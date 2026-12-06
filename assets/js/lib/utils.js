@@ -173,8 +173,9 @@ export function compactNumber(n) {
 let snapshot = null; // { t, p }
 export async function loadBadges() {
   if (!snapshot || Date.now() - snapshot.t > 30_000) {
-    const p = fetch(DATA_URL, { cache: "no-cache" })
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+    const early = !snapshot && typeof window !== "undefined" ? window.__bsSnap : null; // started by side.js
+    const p = (early || fetch(DATA_URL, { cache: "no-cache" })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status))))))
       .then((doc) => ({ badges: doc.badges || [], syncedAt: doc.syncedAt || null }));
     snapshot = { t: Date.now(), p };
     p.catch(() => { if (snapshot?.p === p) snapshot = null; });

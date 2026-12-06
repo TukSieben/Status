@@ -60,10 +60,45 @@
     "</nav>" +
     '<a class="pro-side-next hidden"></a>' +
     '<p class="pro-side-note">Fan project, not affiliated with Twitch.</p>';
+  // The top bar too, finished before the first paint (nav.js only wires it up later); the static <header> in the
+  // page stays as the no-JS fallback and is hidden by pro.css (html.has-side).
+  var TWITCH = "https://www.twitch.tv/badgestatus";
+  var mac = /Mac/.test(navigator.platform || "");
+  var bar = document.createElement("header");
+  bar.className = "nav nv";
+  bar.setAttribute("data-pre", "1");
+  bar.innerHTML =
+    '<div class="nv-bar wrap"><div class="nv-shell">' +
+    '<button type="button" class="nv-icon nv-side-btn" aria-label="Show or hide the menu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
+    '<a class="nv-brand" href="/"><img src="/assets/img/logo.png" alt="" width="24" height="24"><span>BadgeStatus</span></a>' +
+    '<div class="nv-right">' +
+    '<button type="button" class="nv-search"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M10 3a7 7 0 1 0 4.4 12.4L20 21l1-1-5.6-5.6A7 7 0 0 0 10 3z"/></svg>' +
+    '<span class="nv-search-text">Search badges, emotes\u2026</span><kbd>' + (mac ? "\u2318K" : "Ctrl K") + "</kbd></button>" +
+    '<a class="nv-live" href="' + TWITCH + '" target="_blank" rel="noopener noreferrer" data-live-indicator><span class="nv-live-dot"></span><span class="nv-live-label">Stream</span></a>' +
+    '<button type="button" class="nv-icon nv-menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
+    "</div></div><span class=\"nv-progress\"></span></div>";
+
+  // Start loading the shared scripts and the badge data right away instead of one after another
+  // (keep these versions in step with background.js / nav.js imports).
+  var MODS = ["background.js?v=34", "nav.js?v=7", "softnav.js?v=1", "utils.js", "fx.js?v=3", "seasonal.js?v=1", "twitch.js"];
+  for (var m = 0; m < MODS.length; m++) {
+    var l = document.createElement("link");
+    l.rel = "modulepreload";
+    l.href = "/assets/js/lib/" + MODS[m];
+    document.head.appendChild(l);
+  }
+  try {
+    if (window.fetch && !window.__bsSnap) {
+      window.__bsSnap = fetch("/data/badges.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : Promise.reject(new Error(String(r.status))); });
+      window.__bsSnap.catch(function () { window.__bsSnap = null; });
+    }
+  } catch (e) {}
+
   var shade = document.createElement("div");
   shade.className = "pro-side-shade";
   document.body.insertBefore(shade, document.body.firstChild);
   document.body.insertBefore(side, document.body.firstChild);
+  document.body.insertBefore(bar, document.body.firstChild);
   root.classList.add("has-side");
   try { if (localStorage.getItem("bs-side") === "closed") root.classList.add("side-closed"); } catch (e) {}
 })();
