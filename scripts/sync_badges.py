@@ -496,6 +496,10 @@ def load_json(path: Path, default: Any) -> Any:
         return json.load(fh)
 
 
+# Badges whose game StreamDatabase doesn't name yet (no event at first) — same table as the bot's SET_GAMES
+SET_GAMES = {"arc-logo": "ARC Raiders", "arc-duck": "ARC Raiders"}
+
+
 def normalize_badge(
     raw: dict[str, Any],
     prev: dict[str, Any] | None,
@@ -530,6 +534,8 @@ def normalize_badge(
                 channels = channels or prev.get("channels") or []
         except ValueError:
             pass
+
+    game_name = game_name or SET_GAMES.get(sid)
 
     user_count = count_info[0] if count_info else (prev.get("userCount") if prev else None)
     percentage = count_info[1] if count_info else (prev.get("percentage") if prev else None)

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>ARC Raiders badges — BadgeStatus</title>
+  <!--
+    Full-screen stream view for the two ARC Raiders badges (free: ARC Logo, sub: ARC Duck) in a retro field-terminal look (1920 × 1080).
+    Options: ?paid=0 (hide the sub badge) · ?motion=0 · ?cmd=ARC
+    Meme: MEME_ARC=<file> in the server's .env — the clip gets the big slot, both badges move into the sidebar.
+  -->
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css?v=24">
+  <link rel="stylesheet" href="/assets/css/pages/arcraiders.css?v=1">
+</head>
+<body class="ar-body">
+  <div class="ar-stage" id="stage">
+    <div class="ar-bg" aria-hidden="true"></div>
+
+    <header class="ar-top">
+      <div class="ar-head">
+        <div class="ar-kicker"><i class="ar-bars"><b></b><b></b><b></b><b></b></i><span>Twitch badges</span><span class="ar-state" id="arState">Coming soon</span></div>
+        <h1 class="ar-title">ARC RAIDERS</h1>
+        <div class="ar-sub" id="arSub">Two new chat badges · one free, one sub</div>
+      </div>
+      <div class="ar-clock ar-panel">
+        <div class="ar-label" id="arClockLabel">Starts</div>
+        <div class="ar-clock-time" id="arClock">--</div>
+        <div class="ar-clock-date" id="arDate"></div>
+      </div>
+    </header>
+
+    <main class="ar-main">
+      <div class="ar-meme" id="arMeme" hidden></div>
+      <div class="ar-cards" id="arCards"></div>
+      <aside class="ar-side" id="arSide"></aside>
+    </main>
+
+    <footer class="ar-foot ar-panel">
+      <div id="arCmd"></div>
+      <div class="ar-hunters" id="arHunters"></div>
+      <div class="ar-goal" id="arGoal"></div>
+      <div class="ar-brand"><img src="/assets/img/logo.png" alt="" width="32" height="32"><span>badgestatus.net</span></div>
+    </footer>
+  </div>
+  <script type="module" src="/assets/js/pages/arcraiders.js?v=1"></script>
+</body>
+</html>
