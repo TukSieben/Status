@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-07T11:47:01Z",
+  "syncedAt": "2026-12-07T12:17:01Z",
   "totalBadges": 633,
   "uniqueSets": 503,
   "trackedOwners": 421,
   "activeNow": 29,
-  "upcoming": 0,
+  "upcoming": 1,
   "badges": [
     {
       "setID": "007-gun-barrel",
@@ -4322,11 +4322,11 @@
       "year": null,
       "userCount": null,
       "percentage": null,
-      "startAt": null,
-      "endAt": null,
+      "startAt": "2026-12-08T12:00:00Z",
+      "endAt": "2026-12-19T23:59:00Z",
       "eventName": "RuneScape: Dragonwilds",
       "game": "RuneScape: Dragonwilds",
-      "objective": "Watch stream in RuneScape: Dragonwilds",
+      "objective": "Watch 1h in RuneScape: Dragonwilds",
       "channels": [],
       "image1x": "https://static-cdn.jtvnw.net/badges/v1/ab888886-d15d-47d5-925a-69255dbc9fb4/1",
       "image2x": "https://static-cdn.jtvnw.net/badges/v1/ab888886-d15d-47d5-925a-69255dbc9fb4/2",
@@ -4336,7 +4336,7 @@
       "firstSeen": "2026-12-01T11:31:27.356Z",
       "lastUpdated": "2026-12-01T11:43:44Z",
       "isInitialSeed": false,
-      "color": null
+      "color": "#88a790"
     },
     {
       "setID": "dream-beyond",
@@ -6643,7 +6643,7 @@
       "alwaysAvailable": false,
       "year": null,
       "userCount": 139212,
-      "percentage": 0.0875,
+      "percentage": 0.0874,
       "startAt": "2025-10-04T06:00:00Z",
       "endAt": "2025-10-05T21:00:00Z",
       "eventName": null,
@@ -11017,7 +11017,7 @@
       "alwaysAvailable": true,
       "year": null,
       "userCount": 21527431,
-      "percentage": 13.5231,
+      "percentage": 13.523,
       "startAt": null,
       "endAt": null,
       "eventName": null,
