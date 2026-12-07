@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-07T18:09:21Z",
+  "syncedAt": "2026-12-07T18:24:16Z",
   "totalBadges": 636,
   "uniqueSets": 506,
   "trackedOwners": 421,
   "activeNow": 29,
-  "upcoming": 3,
+  "upcoming": 5,
   "badges": [
     {
       "setID": "007-gun-barrel",
@@ -665,8 +665,8 @@
       "year": null,
       "userCount": null,
       "percentage": null,
-      "startAt": null,
-      "endAt": null,
+      "startAt": "2026-12-08T18:00:00Z",
+      "endAt": "2026-12-18T17:59:00Z",
       "eventName": "Apex Legends",
       "game": "Apex Legends",
       "objective": "Watch 30m in Apex Legends",
@@ -679,7 +679,7 @@
       "firstSeen": "2026-12-01T18:23:00.713Z",
       "lastUpdated": "2026-12-01T18:25:48Z",
       "isInitialSeed": false,
-      "color": null
+      "color": "#ff2a25"
     },
     {
       "setID": "arc-duck",
@@ -6427,7 +6427,7 @@
       "alwaysAvailable": false,
       "year": 2020,
       "userCount": 504436,
-      "percentage": 0.3169,
+      "percentage": 0.3168,
       "startAt": null,
       "endAt": null,
       "eventName": null,
@@ -10667,8 +10667,8 @@
       "year": null,
       "userCount": null,
       "percentage": null,
-      "startAt": null,
-      "endAt": null,
+      "startAt": "2026-12-08T18:00:00Z",
+      "endAt": "2026-12-18T17:59:00Z",
       "eventName": "Apex Legends",
       "game": "Apex Legends",
       "objective": "Subscribe (Tier 1) or Gift 1 Tier 1 Sub in Apex Legends",
@@ -10681,7 +10681,7 @@
       "firstSeen": "2026-12-01T18:23:00.713Z",
       "lastUpdated": "2026-12-01T18:25:48Z",
       "isInitialSeed": false,
-      "color": null
+      "color": "#cd2022"
     },
     {
       "setID": "predictions",
