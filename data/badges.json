@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-08T19:39:18Z",
+  "syncedAt": "2026-12-08T19:54:16Z",
   "totalBadges": 636,
   "uniqueSets": 506,
   "trackedOwners": 429,
   "activeNow": 37,
-  "upcoming": 2,
+  "upcoming": 3,
   "badges": [
     {
       "setID": "007-gun-barrel",
@@ -12152,8 +12152,8 @@
       "year": 2026,
       "userCount": null,
       "percentage": null,
-      "startAt": null,
-      "endAt": null,
+      "startAt": "2026-12-09T19:00:00Z",
+      "endAt": "2027-01-03T07:58:00Z",
       "eventName": "RUST",
       "game": "Rust",
       "objective": "Subscribe (Tier 1) or Gift 1 Tier 1 Sub in Rust",
@@ -12166,7 +12166,7 @@
       "firstSeen": "2026-12-01T12:11:31.636Z",
       "lastUpdated": "2026-12-01T12:13:46Z",
       "isInitialSeed": false,
-      "color": null
+      "color": "#5fc3e0"
     },
     {
       "setID": "sajam-slam-badge",
