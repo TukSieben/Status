@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-08T20:09:16Z",
+  "syncedAt": "2026-12-08T20:24:15Z",
   "totalBadges": 636,
   "uniqueSets": 506,
   "trackedOwners": 429,
   "activeNow": 37,
-  "upcoming": 3,
+  "upcoming": 5,
   "badges": [
     {
       "setID": "007-gun-barrel",
@@ -4181,8 +4181,8 @@
       "year": null,
       "userCount": null,
       "percentage": null,
-      "startAt": null,
-      "endAt": null,
+      "startAt": "2026-12-09T20:00:00Z",
+      "endAt": "2026-12-31T07:58:00Z",
       "eventName": "Dungeons & Dragons",
       "game": "Dungeons & Dragons",
       "objective": "Subscribe (Tier 1) or Gift 1 Tier 1 Sub in Dungeons & Dragons",
@@ -4195,7 +4195,7 @@
       "firstSeen": "2026-12-04T20:16:00.714Z",
       "lastUpdated": "2026-12-04T20:15:51Z",
       "isInitialSeed": false,
-      "color": null
+      "color": "#8d512f"
     },
     {
       "setID": "dnd-red-dragon",
@@ -4208,8 +4208,8 @@
       "year": null,
       "userCount": null,
       "percentage": null,
-      "startAt": null,
-      "endAt": null,
+      "startAt": "2026-12-09T20:00:00Z",
+      "endAt": "2026-12-31T07:58:00Z",
       "eventName": "Dungeons & Dragons",
       "game": "Dungeons & Dragons",
       "objective": "Watch 30m in Dungeons & Dragons (1 eligible channels)",
@@ -4228,7 +4228,7 @@
       "firstSeen": "2026-12-04T20:16:00.714Z",
       "lastUpdated": "2026-12-04T20:15:51Z",
       "isInitialSeed": false,
-      "color": null
+      "color": "#d75c44"
     },
     {
       "setID": "doa6lr-kasumi",
@@ -8020,7 +8020,7 @@
       "alwaysAvailable": false,
       "year": 2025,
       "userCount": 42118,
-      "percentage": 0.0265,
+      "percentage": 0.0264,
       "startAt": "2025-07-28T00:00:00Z",
       "endAt": "2025-07-29T23:59:59Z",
       "eventName": null,
@@ -11071,7 +11071,7 @@
       "alwaysAvailable": true,
       "year": null,
       "userCount": 21732986,
-      "percentage": 13.6483,
+      "percentage": 13.6482,
       "startAt": null,
       "endAt": null,
       "eventName": null,
