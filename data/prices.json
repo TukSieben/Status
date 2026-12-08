@@ -1,5 +1,5 @@
 {
-"updatedAt":"2026-12-06T15:00:51Z",
+"updatedAt":"2026-12-08T15:09:16Z",
 "source":"PotatBotat API (api.potat.app). Prices are set by PotatBotat.",
 "prices":{
 "007-gun-barrel/1":{
@@ -49,6 +49,14 @@
 "ampersand/1":{
 "cost":"paid",
 "priceUsd":5.99
+},
+"arc-duck/1":{
+"cost":"paid",
+"priceUsd":null
+},
+"arc-logo/1":{
+"cost":"free",
+"priceUsd":null
 },
 "arc-raiders-launch-2025/1":{
 "cost":"paid",
@@ -313,6 +321,10 @@
 "dragonscimmy/1":{
 "cost":"paid",
 "priceUsd":5.99
+},
+"dragonwilds-prayer-icon/1":{
+"cost":"free",
+"priceUsd":null
 },
 "dream-beyond/1":{
 "cost":"paid",
@@ -1056,6 +1068,10 @@
 },
 "silver-chain/1":{
 "cost":"free",
+"priceUsd":null
+},
+"silver-recap/1":{
+"cost":null,
 "priceUsd":null
 },
 "skulls-10th-anniversary/1":{
