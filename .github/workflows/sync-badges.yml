@@ -20,10 +20,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+        with:
+          # the newest main, not the commit the run was queued on — a queued run would otherwise start
+          # from old data and clash with the snapshot the run before it just pushed
+          ref: main
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -46,6 +50,11 @@ jobs:
           git add -A c/   # collection pages per game (/c/<game>/)
           git add -A badge/ sitemap.xml   # static page per badge (/badge/<id>/) + sitemap for search engines
           git commit -m "Sync Twitch global badges snapshot"
-          # Someone may have pushed site changes meanwhile — rebase onto them, then push
-          git pull --rebase origin main
+          # Someone may have pushed site changes meanwhile — rebase onto them, then push.
+          # If a newer snapshot got there first (same files changed), skip this one: the next run in 15 min is fresh anyway.
+          if ! git pull --rebase origin main; then
+            git rebase --abort
+            echo "::notice::A newer snapshot was pushed meanwhile, skipping this one."
+            exit 0
+          fi
           git push
