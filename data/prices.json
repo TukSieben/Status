@@ -1,5 +1,5 @@
 {
-"updatedAt":"2026-12-09T03:09:17Z",
+"updatedAt":"2026-12-10T03:09:21Z",
 "source":"PotatBotat API (api.potat.app). Prices are set by PotatBotat.",
 "prices":{
 "007-gun-barrel/1":{
@@ -145,6 +145,10 @@
 "bronze-chain/1":{
 "cost":"free",
 "priceUsd":null
+},
+"brysko/1":{
+"cost":"paid",
+"priceUsd":5.99
 },
 "bubsy-4d/1":{
 "cost":"free",
@@ -305,6 +309,14 @@
 "ditto/1":{
 "cost":"paid",
 "priceUsd":5.99
+},
+"dnd-mimic/1":{
+"cost":"paid",
+"priceUsd":5.99
+},
+"dnd-red-dragon/1":{
+"cost":"free",
+"priceUsd":null
 },
 "doa6lr-kasumi/1":{
 "cost":"paid",
@@ -934,6 +946,10 @@
 "cost":"paid",
 "priceUsd":5.0
 },
+"purple-recap/1":{
+"cost":"free",
+"priceUsd":null
+},
 "qsmp2/1":{
 "cost":"free",
 "priceUsd":null
@@ -1035,6 +1051,10 @@
 "priceUsd":5.99
 },
 "rustmas-2025/1":{
+"cost":"paid",
+"priceUsd":5.99
+},
+"rustmas-2026/1":{
 "cost":"paid",
 "priceUsd":5.99
 },
@@ -1461,6 +1481,10 @@
 "wsci-2026/1":{
 "cost":"paid",
 "priceUsd":5.99
+},
+"xenoflora/1":{
+"cost":"free",
+"priceUsd":null
 },
 "yellow-noob/1":{
 "cost":"paid",
