@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Pokémon badges — BadgeStatus</title>
+  <!--
+    Full-screen stream view for the Pokémon badges (1920 × 1080): the Winter Drops Fest evolution lines
+    (Piplup free; Psyduck, Slowpoke, Munchlax via sub) with how to get and evolve them, plus the older lines still evolving.
+    Options: ?paid=0 (only the free line) · ?motion=0 · ?cmd=PKMN · ?meme=preview
+    Meme: MEME_PKMN=<file> in the server's .env — the clip gets the big slot, the badges move into the sidebar.
+  -->
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css?v=24">
+  <link rel="stylesheet" href="/assets/css/pages/pokemon.css?v=1">
+</head>
+<body class="pk-body">
+  <div class="pk-stage" id="stage">
+    <div class="pk-bg" aria-hidden="true"><i class="pk-snow pk-snow-a"></i><i class="pk-snow pk-snow-b"></i></div>
+
+    <header class="pk-top">
+      <div class="pk-head">
+        <div class="pk-kicker"><span>Winter Drops Fest</span><span class="pk-state" id="pkState">Live now</span></div>
+        <h1 class="pk-title">Pokémon <em>Badges</em></h1>
+        <div class="pk-sub" id="pkSub">Catch them free or with a sub, then evolve them</div>
+      </div>
+      <div class="pk-clock pk-panel">
+        <div class="pk-label" id="pkClockLabel">Ends in</div>
+        <div class="pk-clock-time" id="pkClock">--</div>
+        <div class="pk-clock-date" id="pkDate"></div>
+      </div>
+    </header>
+
+    <main class="pk-main">
+      <div class="pk-meme" id="pkMeme" hidden></div>
+      <div class="pk-grid" id="pkGrid"></div>
+      <div class="pk-older pk-panel" id="pkOlder" hidden></div>
+      <aside class="pk-side" id="pkSide"></aside>
+    </main>
+
+    <footer class="pk-foot pk-panel">
+      <div id="pkCmd"></div>
+      <div class="pk-hunters" id="pkHunters"></div>
+      <div class="pk-goal" id="pkGoal"></div>
+      <div class="pk-brand"><img src="/assets/img/logo.png" alt="" width="32" height="32"><span>badgestatus.net</span></div>
+    </footer>
+  </div>
+  <script type="module" src="/assets/js/pages/pokemon.js?v=1"></script>
+</body>
+</html>
