@@ -1,6 +1,28 @@
 {
-  "updatedAt": "2026-12-10T19:09:16Z",
+  "updatedAt": "2026-12-10T19:24:18Z",
   "events": [
+    {
+      "type": "added",
+      "timestamp": "2026-12-10T19:24:18Z",
+      "setID": "epic-gifter-2026",
+      "version": "1",
+      "title": "Epic Gifter 2026",
+      "description": "This badge was earned by reaching Level 1 on a streamer’s Gifting Counter during Bonus Round 2026.",
+      "category": "Paid / Sub",
+      "cost": "paid",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/de5627e4-3d89-4b46-99c0-3109374027be/2"
+    },
+    {
+      "type": "added",
+      "timestamp": "2026-12-10T19:24:18Z",
+      "setID": "ultimate-gifter-2026",
+      "version": "1",
+      "title": "Ultimate Gifter 2026",
+      "description": "This badge was earned by reaching Level 4 on a streamer’s Gifting Counter during Bonus Round 2026.",
+      "category": "Paid / Sub",
+      "cost": "paid",
+      "image2x": "https://static-cdn.jtvnw.net/badges/v1/d56e765a-9c0c-47ef-a8aa-fc375fbc1da0/2"
+    },
     {
       "type": "added",
       "timestamp": "2026-12-10T19:09:16Z",
