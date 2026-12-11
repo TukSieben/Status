@@ -1,5 +1,5 @@
 {
-"updatedAt":"2026-12-11T03:05:10Z",
+"updatedAt":"2026-12-11T15:14:50Z",
 "source":"PotatBotat API (api.potat.app). Prices are set by PotatBotat.",
 "prices":{
 "007-gun-barrel/1":{
@@ -445,6 +445,14 @@
 "fast53/1":{
 "cost":"free",
 "priceUsd":null
+},
+"festive-gift/1":{
+"cost":"paid",
+"priceUsd":5.99
+},
+"festive-skull/1":{
+"cost":"paid",
+"priceUsd":5.99
 },
 "final-fantasy-xiv-fan-festival-2026-eu---content-unlock-quest-chat/1":{
 "cost":"free",
