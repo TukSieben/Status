@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-11T16:44:51Z",
+  "syncedAt": "2026-12-11T16:59:50Z",
   "totalBadges": 639,
   "uniqueSets": 509,
   "trackedOwners": 440,
-  "activeNow": 54,
+  "activeNow": 53,
   "upcoming": 0,
   "badges": [
     {
@@ -6454,7 +6454,7 @@
       "alwaysAvailable": false,
       "year": 2020,
       "userCount": 518377,
-      "percentage": 0.3247,
+      "percentage": 0.3246,
       "startAt": null,
       "endAt": null,
       "eventName": null,
@@ -11098,7 +11098,7 @@
       "alwaysAvailable": true,
       "year": null,
       "userCount": 22060213,
-      "percentage": 13.8161,
+      "percentage": 13.8159,
       "startAt": null,
       "endAt": null,
       "eventName": null,
@@ -15370,7 +15370,7 @@
       "alwaysAvailable": false,
       "year": 2023,
       "userCount": 1908621,
-      "percentage": 1.1954,
+      "percentage": 1.1953,
       "startAt": "2023-12-12T00:00:00Z",
       "endAt": "2023-12-12T23:59:59Z",
       "eventName": null,
