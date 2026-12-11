@@ -1,5 +1,5 @@
 {
-"updatedAt":"2026-12-10T03:09:21Z",
+"updatedAt":"2026-12-11T03:05:10Z",
 "source":"PotatBotat API (api.potat.app). Prices are set by PotatBotat.",
 "prices":{
 "007-gun-barrel/1":{
@@ -1205,6 +1205,10 @@
 "the-blood-of-dawnwalker-supporter/1":{
 "cost":"paid",
 "priceUsd":5.99
+},
+"the-cube/1":{
+"cost":"free",
+"priceUsd":null
 },
 "the-deer/1":{
 "cost":"free",
