@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Sea of Thieves badges — BadgeStatus</title>
+  <!--
+    Full-screen stream view for the two Sea of Thieves "Festival of Giving" badges (Festive Gift: 2 subs, Festive Skull: 3 subs)
+    in a moonlit-sea look with brass compass rings (1920 × 1080).
+    Options: ?motion=0 · ?cmd=SOT · ?meme=preview (meme layout with a placeholder)
+    Meme: MEME_SOT=<file> in the server's .env — the clip gets the big slot, both badges move into the sidebar.
+  -->
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Alegreya+Sans:wght@500;700;800;900&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css?v=24">
+  <link rel="stylesheet" href="/assets/css/pages/seaofthieves.css?v=1">
+</head>
+<body class="st-body">
+  <div class="st-stage" id="stage">
+    <div class="st-bg" aria-hidden="true"></div>
+
+    <header class="st-top">
+      <div class="st-head">
+        <div class="st-kicker"><i class="st-mark"></i><span>Festival of Giving</span><span class="st-state" id="stState">Coming soon</span></div>
+        <h1 class="st-title">Sea of Thieves</h1>
+        <div class="st-sub" id="stSub">Two festive chat badges for subs</div>
+      </div>
+      <div class="st-clock st-panel">
+        <div class="st-label" id="stClockLabel">Starts</div>
+        <div class="st-clock-time" id="stClock">--</div>
+        <div class="st-clock-date" id="stDate"></div>
+      </div>
+    </header>
+
+    <main class="st-main">
+      <div class="st-meme" id="stMeme" hidden></div>
+      <div class="st-cards" id="stCards"></div>
+      <aside class="st-side" id="stSide"></aside>
+    </main>
+
+    <footer class="st-foot st-panel">
+      <div id="stCmd"></div>
+      <div class="st-hunters" id="stHunters"></div>
+      <div class="st-goal" id="stGoal"></div>
+      <div class="st-brand"><img src="/assets/img/logo.png" alt="" width="32" height="32"><span>badgestatus.net</span></div>
+    </footer>
+  </div>
+  <script type="module" src="/assets/js/pages/seaofthieves.js?v=1"></script>
+</body>
+</html>
