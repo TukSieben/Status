@@ -1,5 +1,5 @@
 {
-"updatedAt":"2026-12-11T15:14:50Z",
+"updatedAt":"2026-12-12T03:14:50Z",
 "source":"PotatBotat API (api.potat.app). Prices are set by PotatBotat.",
 "prices":{
 "007-gun-barrel/1":{
@@ -434,6 +434,10 @@
 "cost":"paid",
 "priceUsd":5.99
 },
+"extractionin/1":{
+"cost":"free",
+"priceUsd":null
+},
 "fallout-76-world-pets/1":{
 "cost":"paid",
 "priceUsd":5.99
@@ -569,6 +573,10 @@
 "gold-pixel-heart/1":{
 "cost":"paid",
 "priceUsd":5.0
+},
+"gold-recap/1":{
+"cost":"free",
+"priceUsd":null
 },
 "gold-stamp/1":{
 "cost":"free",
