@@ -1,6 +1,6 @@
 // Full-screen badge view for the World of Tanks "Support a Streamer" sub badge (Holiday Ops) in a winter-armor look:
-// steel plates with rivets, a gun sight around the badge, orders (how to get it), the 7-day badge window and last
-// year's numbers until this year's are in. Same data + meme logic as the other game overlays (acecombat.js).
+// the badge very big inside a gun sight, one short line on how to get it, the 7-day badge window, and last year's
+// owner count until this year's is in. Same data + meme logic as the other game overlays (acecombat.js).
 import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=7";
 import { startPixelAlien } from "../lib/pixel-alien.js?v=7";
 import { startMeme } from "../lib/meme.js?v=2";
@@ -36,6 +36,8 @@ const base = (t) => String(t || "").replace(/\s*\((subscribe|watch|sub)\)\s*$/i,
 const isSub = (b) => /subscri|gift/i.test(b.objective || "") || (!b.objective && b.cost === "paid");
 const watchTime = (b) => String(b.objective || "").match(/^watch\s+(.+?)\s+in\s/i)?.[1] || null;
 const pretty = (t) => (t || "").replace(/^(\d+)h$/, (_, h) => `${h} hour${h === "1" ? "" : "s"}`).replace(/^(\d+)m$/, "$1 min");
+/** "Gift 2 Tier 1 Subs" / "2x Tier 1 Subs" → 2 */
+const subCount = (b) => Number(String(b.objective || "").match(/(\d+)\s*x\s/i)?.[1] || String(b.objective || "").match(/gift\s+(\d+)\s/i)?.[1] || 1);
 
 function rel(ms) {
   const diff = Math.max(0, ms - Date.now());
@@ -71,12 +73,12 @@ function lastYear(currentIds, now = Date.now()) {
 }
 
 function howTo(b) {
-  if (isSub(b)) return "Sub (Tier 1) or gift 1 sub";
+  if (isSub(b)) return subCount(b) > 1 ? `${subCount(b)} subs or gift subs` : "1 sub or 1 gift sub";
   const t = watchTime(b);
   return t ? `Watch ${pretty(t)}` : "Watch to earn";
 }
 
-/* ---------- gun sight around the badge (drawn once per render of the hero) ---------- */
+/* ---------- gun sight around the badge ---------- */
 function svg(tag, attrs = {}, parent) {
   const n = document.createElementNS(NS, tag);
   for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
@@ -86,25 +88,25 @@ function svg(tag, attrs = {}, parent) {
 function sight() {
   const s = svg("svg", { viewBox: "0 0 360 360", class: "wt-sight-svg" });
   const c = 180;
-  svg("circle", { cx: c, cy: c, r: 150, class: "wt-ring" }, s);
-  svg("circle", { cx: c, cy: c, r: 131, class: "wt-ring-spin" }, s);
+  svg("circle", { cx: c, cy: c, r: 168, class: "wt-ring" }, s);
+  svg("circle", { cx: c, cy: c, r: 154, class: "wt-ring-spin" }, s);
   // stadia lines left and right of the ring, with range ticks
   const st = svg("g", { class: "wt-stadia" }, s);
-  for (const [x1, x2] of [[-48, 22], [338, 408]]) {
+  for (const [x1, x2] of [[-40, 6], [354, 400]]) {
     svg("line", { x1, y1: c, x2, y2: c }, st);
-    for (let x = x1 + 8; x < x2; x += 11) {
-      const big = Math.round((x - x1) / 11) % 3 === 0;
-      svg("line", { x1: x, y1: c - (big ? 9 : 5), x2: x, y2: c + (big ? 9 : 5), class: big ? "is-big" : "" }, st);
+    for (let x = x1 + 6; x < x2; x += 9) {
+      const big = Math.round((x - x1) / 9) % 3 === 0;
+      svg("line", { x1: x, y1: c - (big ? 7 : 4), x2: x, y2: c + (big ? 7 : 4), class: big ? "is-big" : "" }, st);
     }
   }
   // bolts on the ring
   for (const a of [45, 135, 225, 315]) {
     const r = (a * Math.PI) / 180;
-    svg("circle", { cx: c + Math.cos(r) * 150, cy: c + Math.sin(r) * 150, r: 7, class: "wt-bolt" }, s);
+    svg("circle", { cx: c + Math.cos(r) * 168, cy: c + Math.sin(r) * 168, r: 5.5, class: "wt-bolt" }, s);
   }
-  // aim mark on top, chevron under the badge
-  svg("path", { d: `M${c - 11} 6 L${c + 11} 6 L${c} 24 Z`, class: "wt-aim" }, s);
-  svg("path", { d: `M${c - 26} 312 L${c} 292 L${c + 26} 312`, class: "wt-chevron" }, s);
+  // aim mark on top, chevron at the bottom
+  svg("path", { d: `M${c - 9} 0 L${c + 9} 0 L${c} 15 Z`, class: "wt-aim" }, s);
+  svg("path", { d: `M${c - 18} 346 L${c} 332 L${c + 18} 346`, class: "wt-chevron" }, s);
   return s;
 }
 
@@ -146,7 +148,7 @@ function render() {
   $("stage").classList.toggle("is-standby", upcoming || !shown.length);
   const order = [...shown.filter((x) => !isSub(x.b)), ...shown.filter((x) => isSub(x.b))];
 
-  // hero: one badge big inside the gun sight, several as a grid
+  // hero: one badge very big inside the gun sight, several as a grid
   const hero = $("wtHero");
   hero.classList.toggle("is-grid", order.length > 1);
   if (!order.length) {
@@ -156,20 +158,26 @@ function render() {
     const b = x.b;
     const sightBox = el("div", "wt-sight");
     sightBox.append(sight(), badgeImg(b, "wt-hero-img", 4), el("span", "wt-lock", upcoming ? "Standby" : "Live"));
+
     const info = el("div", "wt-hero-info");
     const tags = el("div", "wt-tags");
     tags.append(el("span", "wt-tag is-main", isSub(b) ? "Sub badge" : "Free badge"), el("span", "wt-tag", upcoming ? "Coming soon" : "7 days only"));
-    const how = el("p", "wt-hero-how");
-    if (isSub(b)) how.append("Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift one sub"), ` to any ${GAME} streamer.`);
-    else how.append("Watch ", el("b", "", pretty(watchTime(b)) || "any stream"), ` of ${GAME}.`);
-    const meta = el("div", "wt-meta");
-    const chip = (k, v) => { const c = el("span", "wt-meta-chip"); c.append(el("small", "", k), el("b", "", v)); return c; };
-    if (!Number.isNaN(x.start)) meta.append(chip(x.start > now ? "Starts" : "Started", day(x.start)));
-    if (!Number.isNaN(x.end)) meta.append(chip("Ends", day(x.end)));
-    meta.append(chip("Chat", `!${CMD}`));
+
+    // the one line that matters: what to do
+    const big = el("div", "wt-how-big");
+    const small = el("div", "wt-how-small");
+    if (isSub(b)) {
+      const n = subCount(b);
+      big.append(el("b", "", n > 1 ? `${n} Subs` : "1 Sub"), el("span", "", "or"), el("b", "", n > 1 ? `${n} Gift Subs` : "1 Gift Sub"));
+      small.append("in any ", el("b", "", GAME), " stream · Prime doesn't count");
+    } else {
+      big.append(el("b", "", `Watch ${pretty(watchTime(b)) || "a stream"}`));
+      small.append("any ", el("b", "", GAME), " stream · logged in to Twitch");
+    }
+
     const name = el("h2", "wt-hero-name", b.title);
-    name.classList.toggle("is-long", String(b.title).length > 16);
-    info.append(tags, el("div", "wt-hero-k", "Badge"), name, how, meta);
+    info.append(tags, name, big, small);
+
     if (!Number.isNaN(x.start) && !Number.isNaN(x.end)) {
       const days = Math.round((x.end - x.start) / 86_400_000);
       const win = el("div", "wt-window");
@@ -183,73 +191,28 @@ function render() {
       win.append(head, track, ends);
       info.append(win);
     }
-    info.append(el("div", "wt-hero-line", howTo(b)));
+
+    // one small number: this year's owners, or last year's for scale
+    const prev = lastYear(new Set(order.map((o) => o.b.setID)), now);
+    const n = Number(b.userCount);
+    const stat = el("div", "wt-stat");
+    if (n > 0) {
+      const tier = n < 5000 ? "very rare" : n < 50000 ? "rare" : "common";
+      stat.append(el("b", "", n.toLocaleString("en-US")), ` have it so far · ${tier}`);
+    } else if (prev) {
+      stat.append("Last year ", el("b", "", Number(prev.userCount).toLocaleString("en-US")), " viewers got it");
+    }
+    if (stat.childNodes.length) info.append(stat);
     hero.replaceChildren(sightBox, info);
   } else {
     const grid = el("div", "wt-cards");
-    grid.append(...order.map((x) => {
+    grid.append(...order.map((o) => {
       const c = el("div", "wt-card");
-      c.append(badgeImg(x.b, "", 4), el("div", "wt-card-name", x.b.title), el("div", "wt-card-how", howTo(x.b)));
+      c.append(badgeImg(o.b, "", 4), el("div", "wt-card-name", o.b.title), el("div", "wt-card-how", howTo(o.b)));
       return c;
     }));
-    const h = el("h2", "wt-h2");
-    h.append(el("span", "", "Badges"));
-    hero.replaceChildren(h, grid);
+    hero.replaceChildren(grid);
   }
-
-  // orders
-  const lead2 = order[0];
-  const opens = upcoming && lead2 && !Number.isNaN(lead2.start) ? dateText(lead2.start) : "";
-  const steps = !order.length || order.some((x) => isSub(x.b))
-    ? [
-        opens ? ["From ", el("b", "", opens), ", open any ", el("b", "", GAME), " stream on Twitch."] : ["Open any ", el("b", "", GAME), " stream on Twitch."],
-        ["Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift one sub"), " there. ", el("b", "", "Prime subs don't count"), "."],
-        ["The badge unlocks right away. Equip it in your chat badges."],
-      ]
-    : [
-        ["Watch any ", el("b", "", GAME), " stream for ", el("b", "", pretty(watchTime(order[0].b)) || "the required time"), "."],
-        ["Stay logged in to Twitch while you watch."],
-        ["Track your progress at ", el("b", "", "twitch.tv/drops/inventory"), "."],
-      ];
-  $("wtSteps").replaceChildren(...steps.map((parts, i) => {
-    const li = el("li");
-    const span = el("span");
-    span.append(...parts);
-    li.append(el("em", "", String(i + 1).padStart(2, "0")), span);
-    return li;
-  }));
-
-  // rarity (this year's count) or last year's badge for scale
-  const rare = $("wtRare");
-  const counted = order.filter((x) => Number(x.b.userCount) > 0);
-  const prev = lastYear(new Set(order.map((x) => x.b.setID)), now);
-  if (counted.length) {
-    const top = counted.reduce((a, x) => (Number(x.b.userCount) < Number(a.b.userCount) ? x : a));
-    const n = Number(top.b.userCount);
-    const tier = n < 5000 ? "Very rare" : n < 50000 ? "Rare" : "Common";
-    const meter = el("div", "wt-meter");
-    for (const nm of ["Common", "Rare", "Very rare"]) {
-      const seg = el("span", `wt-seg${nm === tier ? " is-on" : ""}`);
-      seg.append(el("i"), el("small", "", nm));
-      meter.append(seg);
-    }
-    const head = el("h2", "wt-h2");
-    head.append(el("span", "", "Rarity"), el("small", "", tier));
-    const extra = prev ? el("div", "wt-rare-prev", `Last year: ${Number(prev.userCount).toLocaleString("en-US")}`) : "";
-    rare.replaceChildren(head, el("div", "wt-rare-num", n.toLocaleString("en-US")), el("div", "wt-rare-label", "viewers have it so far"), meter, extra);
-    rare.classList.remove("is-prev");
-    rare.hidden = false;
-  } else if (prev) {
-    const head = el("h2", "wt-h2");
-    head.append(el("span", "", "Last year"), el("small", "", prev.title.replace(/^support a streamer\s*/i, "") || "Holiday Ops"));
-    const row = el("div", "wt-prev");
-    const txt = el("div", "wt-prev-txt");
-    txt.append(el("div", "wt-rare-num", Number(prev.userCount).toLocaleString("en-US")), el("div", "wt-rare-label", "viewers got last year's badge"));
-    row.append(badgeImg(prev, "wt-prev-img", 4), txt);
-    rare.replaceChildren(head, row, el("div", "wt-rare-note", "This year's count shows up here once the badge is out."));
-    rare.classList.add("is-prev");
-    rare.hidden = false;
-  } else rare.hidden = true;
 
   const foot = el("div");
   foot.append("Type ", el("b", "", `!${CMD}`), " in chat for details");
