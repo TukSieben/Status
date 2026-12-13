@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>World of Tanks badge — BadgeStatus</title>
+  <!--
+    Full-screen stream view for the World of Tanks "Support a Streamer" sub badge (Holiday Ops) in a winter-armor
+    look: steel plates with rivets, a gun sight around the badge, the 7-day badge window (1920 × 1080).
+    Options: ?game=<category> · ?motion=0 · ?cmd=WOT · ?meme=preview (meme layout with a placeholder)
+    Meme: MEME_WOT=<file> in the server's .env — the clip gets the big slot, the badge moves into the sidebar.
+  -->
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira+Condensed:wght@500;600;700;800&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css?v=24">
+  <link rel="stylesheet" href="/assets/css/pages/worldoftanks.css?v=1">
+</head>
+<body class="wt-body">
+  <div class="wt-stage" id="stage">
+    <div class="wt-bg" aria-hidden="true">
+      <div class="wt-snow"></div>
+      <div class="wt-snow is-far"></div>
+      <div class="wt-ground"></div>
+    </div>
+
+    <header class="wt-top">
+      <div class="wt-head">
+        <div class="wt-kicker"><span>Holiday Ops</span><i></i><span id="wtState">Standby</span></div>
+        <h1 class="wt-title" id="wtTitle">World of Tanks</h1>
+        <div class="wt-sub" id="wtSub"><span>Support a Streamer</span><i></i><span>Twitch sub badge</span></div>
+      </div>
+      <div class="wt-clock wt-plate">
+        <div class="wt-label" id="wtClockLabel">Starts in</div>
+        <div class="wt-clock-time" id="wtClock">--</div>
+        <div class="wt-clock-date" id="wtDate"></div>
+      </div>
+    </header>
+
+    <main class="wt-main" id="wtMain">
+      <div class="wt-meme" id="wtMeme" hidden></div>
+      <section class="wt-panel wt-plate wt-hero" id="wtHero"></section>
+      <div class="wt-side">
+        <section class="wt-panel wt-plate" id="wtStepsPanel">
+          <h2 class="wt-h2"><span>Orders</span><small>How to get it</small></h2>
+          <ol class="wt-steps" id="wtSteps"></ol>
+        </section>
+        <section class="wt-panel wt-plate wt-rare" id="wtRare"></section>
+      </div>
+    </main>
+
+    <footer class="wt-foot wt-plate">
+      <div id="wtCmd"></div>
+      <div class="wt-hunters" id="wtHunters"></div>
+      <div class="wt-goal" id="wtGoal"></div>
+      <div class="wt-brand"><img src="/assets/img/logo.png" alt="" width="32" height="32"><span>badgestatus.net</span></div>
+    </footer>
+  </div>
+  <script type="module" src="/assets/js/pages/worldoftanks.js?v=1"></script>
+</body>
+</html>
