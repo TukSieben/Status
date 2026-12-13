@@ -1,5 +1,5 @@
 {
-"updatedAt":"2026-12-12T03:14:50Z",
+"updatedAt":"2026-12-13T03:14:49Z",
 "source":"PotatBotat API (api.potat.app). Prices are set by PotatBotat.",
 "prices":{
 "007-gun-barrel/1":{
@@ -842,6 +842,10 @@
 "cost":"paid",
 "priceUsd":5.99
 },
+"munchlax/1":{
+"cost":"paid",
+"priceUsd":null
+},
 "nahobiho/1":{
 "cost":"paid",
 "priceUsd":5.99
@@ -906,6 +910,10 @@
 "cost":"free",
 "priceUsd":null
 },
+"piplup/1":{
+"cost":"free",
+"priceUsd":null
+},
 "pogchamps-6-7/1":{
 "cost":"paid",
 "priceUsd":5.99
@@ -945,6 +953,10 @@
 "princessdonutpink/1":{
 "cost":"paid",
 "priceUsd":5.99
+},
+"psyduck/1":{
+"cost":"paid",
+"priceUsd":null
 },
 "puacl2026-finals-charizard/1":{
 "cost":"paid",
@@ -1121,6 +1133,10 @@
 "skulls-10th-anniversary/1":{
 "cost":"paid",
 "priceUsd":5.99
+},
+"slowpoke/1":{
+"cost":"paid",
+"priceUsd":null
 },
 "solasta-2-multiplayer/1":{
 "cost":"free",
