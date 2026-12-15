@@ -186,19 +186,27 @@ function render() {
     chip("Chat", partner ? `!${PARTNER.cmd} !${CMD}` : `!${CMD}`),
   );
 
-  // meme sidebar: the three badges stacked with their level + one line on what to do
+  // meme sidebar (the clip covers the rest): step by step how to get all of them, so everyone gets it at a glance
   const mini = el("div", "gf-mini");
+  const stepHead = (n, text) => { const h = el("div", "gf-mini-step-h"); h.append(el("em", "", String(n)), el("span", "", text)); return h; };
+  const note = (text) => el("div", "gf-mini-note", text);
+  mini.append(el("div", "gf-mini-head", `How to get all ${list.length + (partner ? 1 : 0)}`));
   if (partner) {
     const row = el("div", "gf-mini-row is-partner");
-    row.append(badgeImg(partner, "", 4), el("span", "", PARTNER.short), el("b", "", "1 gift"));
-    mini.append(row, el("div", "gf-mini-plus", "+ Gifting Counter"));
+    row.append(badgeImg(partner, "", 4), el("span", "", PARTNER.short), el("b", "", "Badge"));
+    mini.append(stepHead(1, "Gift 1 sub here"), row, note("+ it moves the Gifting Counter up"));
+  } else {
+    mini.append(stepHead(1, "Gift subs here"), note("Every gift sub moves this channel's Gifting Counter up"));
   }
+  mini.append(stepHead(2, "Counter hits a level"));
   list.forEach((t, i) => {
     const row = el("div", `gf-mini-row ${TONES[i]}`);
     row.append(badgeImg(t, "", 4), el("span", "", `Lv ${t.level}`), el("b", "", t.name.replace(/ Gifter$/, "")));
     mini.append(row);
   });
-  mini.append(el("div", "gf-mini-how", partner ? "1 gift here counts for both" : "Gift subs here → the counter levels up"), el("div", "gf-mini-step", "Level reached? 1 gift here still gets it"), el("div", "gf-mini-off", "35% off every gift sub"));
+  mini.append(note("Everyone who gifted here gets that badge"));
+  mini.append(stepHead(3, "Level already reached?"), note("1 gift here still gets it"));
+  mini.append(el("div", "gf-mini-off", partner ? "Prime doesn't count · 35% off gifts" : "35% off every gift sub"));
 
   box.replaceChildren(head, rewards, track, steps, chips, mini);
 
