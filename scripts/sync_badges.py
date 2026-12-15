@@ -197,6 +197,9 @@ def format_minutes(minutes: int) -> str:
     return f"{minutes}m"
 
 
+ANY_CATEGORY = "Any"  # game value for badges you can earn in every category
+
+
 def format_objective(av: dict[str, Any], event_title: str | None) -> tuple[str | None, str | None]:
     """Build clean human-readable unlock objective and category/game string."""
     cats = list(
@@ -210,6 +213,9 @@ def format_objective(av: dict[str, Any], event_title: str | None) -> tuple[str |
         game_name = f"{cats[0]}, {cats[1]} (+{len(cats) - 2} categories)"
     elif cats:
         game_name = ", ".join(cats)
+    elif av.get("scope") == "global" and not av.get("channels") and not av.get("channel_count"):
+        # no category and no channel list: earnable anywhere ("Bonus Round Gifter Badges" is a campaign, not a category)
+        game_name = ANY_CATEGORY
     else:
         game_name = event_title
 
@@ -254,7 +260,9 @@ def format_objective(av: dict[str, Any], event_title: str | None) -> tuple[str |
                 parts.append(joined)
 
     objective = " & ".join(parts) if parts else None
-    if objective and game_name:
+    if objective and game_name == ANY_CATEGORY:
+        objective = f"{objective} in any category"
+    elif objective and game_name:
         objective = f"{objective} in {game_name}"
     ch_count = av.get("channel_count")
     if objective and isinstance(ch_count, int) and ch_count > 0:
@@ -985,7 +993,7 @@ def write_collection_pages(badges: list[dict[str, Any]]) -> None:
         if not end or end < now - timedelta(days=3):
             continue
         game = re.sub(r"\s*\((subscribe|watch|sub)\)\s*$", "", b.get("game") or "", flags=re.I).strip()
-        if not game or "," in game or "(" in game:
+        if not game or "," in game or "(" in game or game == ANY_CATEGORY:
             continue
         counts[game] = counts.get(game, 0) + 1
     wanted = {collection_slug(g): g for g, n in counts.items() if n >= 2}

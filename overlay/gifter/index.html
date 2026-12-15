@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Bonus Round gifter badges — BadgeStatus</title>
+  <!--
+    Full-screen stream view for Twitch's Bonus Round 2026 gifter badges (Epic / Ultra / Ultimate Gifter 2026):
+    the channel's Gifting Counter as a level track with the three badges at Level 1, 6 and 9, and how to get them
+    by gifting right here (1920 × 1080). Any category: the stream can be in any game.
+    Options: ?motion=0 · ?cmd=GIFTER · ?meme=preview (meme layout with a placeholder)
+    Meme: MEME_GIFTER=<file> in the server's .env — the clip gets the big slot, the badges move into the sidebar.
+  -->
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css?v=24">
+  <link rel="stylesheet" href="/assets/css/pages/gifter.css?v=1">
+</head>
+<body class="gf-body">
+  <div class="gf-stage" id="stage">
+    <div class="gf-bg" aria-hidden="true"></div>
+
+    <header class="gf-top">
+      <div class="gf-head">
+        <div class="gf-kicker"><span>Bonus Round 2026</span><i></i><span class="gf-any">Any category</span><span class="gf-state" id="gfState">Coming soon</span></div>
+        <h1 class="gf-title">Gifter Badges</h1>
+        <div class="gf-sub">Gift subs <b>right here</b> · <span class="gf-off">35% off</span> every community gift sub</div>
+      </div>
+      <div class="gf-clock gf-panel">
+        <div class="gf-label" id="gfClockLabel">Starts in</div>
+        <div class="gf-clock-time" id="gfClock">--</div>
+        <div class="gf-clock-date" id="gfDate"></div>
+      </div>
+    </header>
+
+    <main class="gf-main">
+      <div class="gf-meme" id="gfMeme" hidden></div>
+      <section class="gf-panel gf-counter" id="gfCounter"></section>
+    </main>
+
+    <footer class="gf-foot gf-panel">
+      <div id="gfCmd"></div>
+      <div class="gf-hunters" id="gfHunters"></div>
+      <div class="gf-goal" id="gfGoal"></div>
+      <div class="gf-brand"><img src="/assets/img/logo.png" alt="" width="32" height="32"><span>badgestatus.net</span></div>
+    </footer>
+  </div>
+  <script type="module" src="/assets/js/pages/gifter.js?v=1"></script>
+</body>
+</html>

@@ -168,7 +168,7 @@ function renderHero() {
   const myGame = baseGame(badge.game);
   const link = $("bdCollection");
   link.classList.add("hidden");
-  if (myGame && !/[,(]/.test(myGame)) {
+  if (myGame && myGame !== "Any" && !/[,(]/.test(myGame)) {
     const sets = new Set(
       all.filter((b) => baseGame(b.game) === myGame && Date.parse(b.endAt || "") > Date.now() - 3 * 86_400_000).map((b) => b.setID)
     );

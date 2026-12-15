@@ -41,6 +41,7 @@ export function earnableOnStream(badge, channel) {
   if (!channel?.live || !channel.game) return false;
   if (Array.isArray(badge.channels) && badge.channels.length && !badge.channels.some((c) => c.login === CHANNEL)) return false;
   if (/eligible\s+channels?/i.test(badge.objective || "")) return false;
+  if (badge.game === "Any") return true; // earnable in every category, so here too
   const game = channel.game.toLowerCase();
   const text = `${badge.objective || ""}`.toLowerCase();
   if (text.includes("watch")) return text.includes(game);
