@@ -190,21 +190,21 @@ function render() {
   const mini = el("div", "gf-mini");
   const stepHead = (n, text) => { const h = el("div", "gf-mini-step-h"); h.append(el("em", "", String(n)), el("span", "", text)); return h; };
   const note = (text) => el("div", "gf-mini-note", text);
-  mini.append(el("div", "gf-mini-head", `How to get all ${list.length + (partner ? 1 : 0)}`));
+  mini.append(el("div", "gf-mini-head", `1 gift can get you all ${list.length + (partner ? 1 : 0)}`));
   if (partner) {
     const row = el("div", "gf-mini-row is-partner");
     row.append(badgeImg(partner, "", 4), el("span", "", PARTNER.short), el("b", "", "Badge"));
-    mini.append(stepHead(1, "Gift 1 sub here"), row, note("+ it moves the Gifting Counter up"));
+    mini.append(stepHead(1, "Gift 1 sub here"), row, note("+ your gift moves the Gifting Counter up"));
   } else {
-    mini.append(stepHead(1, "Gift subs here"), note("Every gift sub moves this channel's Gifting Counter up"));
+    mini.append(stepHead(1, "Gift 1 sub here"), note("Your gift moves this channel's Gifting Counter up"));
   }
-  mini.append(stepHead(2, "Counter hits a level"));
+  mini.append(stepHead(2, "Chat gifts together"));
   list.forEach((t, i) => {
     const row = el("div", `gf-mini-row ${TONES[i]}`);
     row.append(badgeImg(t, "", 4), el("span", "", `Lv ${t.level}`), el("b", "", t.name.replace(/ Gifter$/, "")));
     mini.append(row);
   });
-  mini.append(note("Everyone who gifted here gets that badge"));
+  mini.append(note("Each level the counter reaches: you get that badge too. No extra gifts needed"));
   mini.append(stepHead(3, "Level already reached?"), note("1 gift here still gets it"));
   mini.append(el("div", "gf-mini-off", partner ? "Prime doesn't count · 35% off gifts" : "35% off every gift sub"));
 
