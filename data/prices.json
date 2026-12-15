@@ -1,5 +1,5 @@
 {
-"updatedAt":"2026-12-15T03:02:44Z",
+"updatedAt":"2026-12-15T15:11:57Z",
 "source":"PotatBotat API (api.potat.app). Prices are set by PotatBotat.",
 "prices":{
 "007-gun-barrel/1":{
@@ -1147,6 +1147,10 @@
 "priceUsd":5.99
 },
 "slowpoke/1":{
+"cost":"paid",
+"priceUsd":null
+},
+"snorlax/1":{
 "cost":"paid",
 "priceUsd":null
 },
