@@ -1,6 +1,6 @@
 {
  "note": "Emotes outside Twitch's global set that viewers can earn. 'groups' is kept by hand (emote set IDs per group, since = when the group started, YYYY-MM or YYYY-MM-DD); 'emotes' is filled by scripts/sync_badges.py from those sets.",
- "syncedAt": null,
+ "syncedAt": "2026-12-15T02:38:03Z",
  "groups": [
   {
    "key": "legendary",
@@ -234,5 +234,2382 @@
    ]
   }
  ],
- "emotes": []
+ "emotes": [
+  {
+   "id": "emotesv2_593b3a5bd2d44d7d99ae2b514f3b2ad2",
+   "name": "WhoaFaceUncommon",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_7d9b976f733e41fab643a746f48b5b90",
+   "name": "WhoaFaceRare",
+   "animated": false,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_4168886a1cf64c2a841c7616d500747f",
+   "name": "WhoaFaceEpic",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_e4379717a7c144d4be68d72d9a862bd5",
+   "name": "WhoaFaceDivine",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_ed8d8abb13fe43bfb4bb40530d795b8e",
+   "name": "KappaUncommon",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_14253cd3d3e74d7ea4025c366c1c1df7",
+   "name": "KappaRare",
+   "animated": false,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_b2f558ef3e3148d9b6c5ef0a12e71b7c",
+   "name": "KappaEpic",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_b4a08d6c12a74388a213d454eacd3626",
+   "name": "KappaDivine",
+   "animated": false,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_88330fc1631548629a01c60ee0446963",
+   "name": "LULUncommon",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_fafc35a31a234c49afa9f366cbc2832b",
+   "name": "LULRare",
+   "animated": false,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_ee8bbd6cde674bb7add3a7cd1366419b",
+   "name": "LULEpic",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_32664d3b16e543d8a2c8fe2cb7011503",
+   "name": "LULDivine",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_95f5135618d04406a6314adf79735c64",
+   "name": "PogChampUncommon",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_437a8a9988544919a751401c7cc4cc49",
+   "name": "PogChampRare",
+   "animated": false,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_51289163f1d1484b92c0ea2dd68a8d3b",
+   "name": "PogChampEpic",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_3aa2f02d0443434e9b0d1f37158ffb07",
+   "name": "PogChampDivine",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_0fc868cc13614c5c98457056938d1562",
+   "name": "YappingDuckUncommon",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_714f26c3392d4b2da953b86fd72fcfe2",
+   "name": "YappingDuckRare",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_cdb98556a8674833bd88b46e2f2f6168",
+   "name": "YappingDuckEpic",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_99cb848624e542b39b5a5d06c8c53d60",
+   "name": "YappingDuckDivine",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_c4832af449b04d17a3bc2bcd972e0520",
+   "name": "ClapHandsUncommon",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_0b77380c437e49618c56d01f4f9a8e77",
+   "name": "CoolCatUncommon",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_bb6d5e6d44c64e83bd237afe0b496daf",
+   "name": "HeyGuysUncommon",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_42c738e41ae04340af3ed453399b5d05",
+   "name": "HeyGuysRare",
+   "animated": false,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_41dbae9f593b49e48367290bdc03c85d",
+   "name": "HmmFaceUncommon",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_79edfd43d1b8468fb8c7a960976a48ea",
+   "name": "HmmFaceRare",
+   "animated": false,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_502daa845b04460ba88b95c04dfbec08",
+   "name": "HmmFaceEpic",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_367d7252e4e4442da50980c00a3500bf",
+   "name": "NotLikeThisUncommon",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_1a07955f05004c27a67022dab10375d4",
+   "name": "FeelingGoated",
+   "animated": true,
+   "group": "pinata",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_a36e5d2fcd5f436c8354fb36f7d6cef1",
+   "name": "PinataDance",
+   "animated": true,
+   "group": "pinata",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_b7e53399c0c54eb6be9880fa519dc4da",
+   "name": "GloatGoat",
+   "animated": true,
+   "group": "pinata",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_fba1756b9e5f443c9725542b78f93b11",
+   "name": "BustedPlz",
+   "animated": true,
+   "group": "gta6-heist",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_a021fa5191714969829fee79badc0756",
+   "name": "DinoBusted",
+   "animated": true,
+   "group": "gta6-heist",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_bcdb69418a044bf982e1fed15c34ce63",
+   "name": "SabaBusted",
+   "animated": true,
+   "group": "gta6-heist",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_bf888b2af57b4abd80653dff26768ae5",
+   "name": "BleedPurpleHD",
+   "animated": true,
+   "group": "ht-level",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_132feb3980ee410e856244931d63fd31",
+   "name": "HeyHeyGuys",
+   "animated": true,
+   "group": "ht-level",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_00659fc4ae6948a6b23585e83f62d477",
+   "name": "PogChomp",
+   "animated": true,
+   "group": "ht-level",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_ae9328d25e4b424c8dd2af714045e538",
+   "name": "KappaInfinite",
+   "animated": true,
+   "group": "ht-level",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_6d23a98b64ad45d9a9c78cb7e48908d6",
+   "name": "DidIBreakIt",
+   "animated": true,
+   "group": "ht-level",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_c3134ab06c334403a7691d3ef58441d1",
+   "name": "EvilJAM",
+   "animated": true,
+   "group": "ht-level",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_16862a2d50724c34b78499f3c094ce47",
+   "name": "NeuroJAM",
+   "animated": true,
+   "group": "ht-level",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_3cef4c51d4aa45be822ee327f97650a0",
+   "name": "ShouldiCelebrate",
+   "animated": true,
+   "group": "ht-level",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_85b54ad597304aef8fc8aeb0c3502cf4",
+   "name": "CarHeist",
+   "animated": true,
+   "group": "ht-heist",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_0283cc1bbab84aefb3b4c3a3462711c4",
+   "name": "BikeHeist",
+   "animated": true,
+   "group": "ht-heist",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_8e79f556823846b69e94bde1bf4c35d2",
+   "name": "BoatHeist",
+   "animated": true,
+   "group": "ht-heist",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_193ccb475c134698b896640b6d896570",
+   "name": "HeliHeist",
+   "animated": true,
+   "group": "ht-heist",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_64972cacafd3435583b5e7cd4d96b7e5",
+   "name": "AirHeist",
+   "animated": true,
+   "group": "ht-heist",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_3193991d70bd4a0e9372933ebc4e960a",
+   "name": "TankHeist",
+   "animated": true,
+   "group": "ht-heist",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_90bda6a8775540ecb8ea349852d070c9",
+   "name": "ZombiePup",
+   "animated": true,
+   "group": "ht-streamoween-2026",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_ea37228fd0104409a8741c2e4dbb10c4",
+   "name": "BooHoo",
+   "animated": true,
+   "group": "ht-streamoween-2026",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_f19c2e92d86040d7b8af5a42e56fe12e",
+   "name": "HereCATCH",
+   "animated": true,
+   "group": "ht-streamoween-2026",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_e3b4b2e84a2749598abc869dca4400ac",
+   "name": "DemonDance",
+   "animated": true,
+   "group": "ht-streamoween-2026",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_7291c0f62b6441e8a2a9aa7d0b2e5eb5",
+   "name": "EyeSeeYou",
+   "animated": true,
+   "group": "ht-streamoween-2026",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_af8346ed03b7412a8f2190a6f3245b67",
+   "name": "EmuLoad",
+   "animated": true,
+   "group": "ht-alveus",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_fdad2a52b6344d4ca34f56757de20ea0",
+   "name": "EndlerLove",
+   "animated": true,
+   "group": "ht-alveus",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_fe033011e785496798e30cef29b1c9d7",
+   "name": "GeorgieMarch",
+   "animated": true,
+   "group": "ht-alveus",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_daa7dff7413c49fba8f5429da76d8e76",
+   "name": "ServalBop",
+   "animated": true,
+   "group": "ht-alveus",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_b052637fefd045fea52a7d7c68bb5d6c",
+   "name": "WinnieHuh",
+   "animated": true,
+   "group": "ht-alveus",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_8b07ae4f1f004a339838a7147ef1f3e2",
+   "name": "EpicClip",
+   "animated": true,
+   "group": "ht-lostalec",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_db69fc51205244758607e286d1894c8c",
+   "name": "HonkShoe",
+   "animated": true,
+   "group": "ht-lostalec",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_cb0e31f9b82742cb8757f64ec756b4e4",
+   "name": "OhWow",
+   "animated": true,
+   "group": "ht-lostalec",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_6f481718579c4314bc47a3321519315a",
+   "name": "RageOut",
+   "animated": true,
+   "group": "ht-lostalec",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_d515e6c3d8064692a706bbdf4662b9a0",
+   "name": "SoCinema",
+   "animated": true,
+   "group": "ht-lostalec",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_13d5639099e1418585e9f875415f06c2",
+   "name": "FrogWow",
+   "animated": true,
+   "group": "ht-tomthinks",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_2f0c7e17b0e54a229c89d8309512bf73",
+   "name": "HiHand",
+   "animated": true,
+   "group": "ht-tomthinks",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_ef45742769dc4bcdbf92d1e11cacf211",
+   "name": "IAmClap",
+   "animated": true,
+   "group": "ht-tomthinks",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_8993e3a680ab4e25b7136cf60e748fc9",
+   "name": "LuvLuvLUV",
+   "animated": true,
+   "group": "ht-tomthinks",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_0e665f51d8214e55a0c4656e4f690480",
+   "name": "MeSweat",
+   "animated": true,
+   "group": "ht-tomthinks",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_bbbf6d16d9964fcbba2d965a7eea942f",
+   "name": "ConfettiHype",
+   "animated": true,
+   "group": "ht-julieee22",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_44b6eb2a20e44887bb8b158869671619",
+   "name": "ImSpiraling",
+   "animated": true,
+   "group": "ht-julieee22",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_6f8b5741535344bf947ae6eea28c56c7",
+   "name": "LilTrickster",
+   "animated": true,
+   "group": "ht-julieee22",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_0b4f05960b5b473c98d61698edc0806a",
+   "name": "PufferPop",
+   "animated": true,
+   "group": "ht-julieee22",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_9c489ffe04e14791b1fc300872605ac1",
+   "name": "ShyGhost",
+   "animated": true,
+   "group": "ht-julieee22",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_1bdaaf7837a44d01ac8420a7aff53f88",
+   "name": "SquadUp",
+   "animated": true,
+   "group": "ht-shared",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_ca5ea9cf987b40eea7689a25c38a0082",
+   "name": "JointSlay",
+   "animated": true,
+   "group": "ht-shared",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_318e9f00d8e84b21928a44e1a6bbf2ad",
+   "name": "GroupHug",
+   "animated": true,
+   "group": "ht-shared",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_fdd2673444124ccb95745918e6946ebc",
+   "name": "WhosThisDiva",
+   "animated": true,
+   "group": "ht-artists-2025",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_71276b021c024affa2a4ffab59d32c56",
+   "name": "ThatsAServe",
+   "animated": true,
+   "group": "ht-artists-2025",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_3f209a93967a4f53909b3e83932eb883",
+   "name": "SpillTheTea",
+   "animated": true,
+   "group": "ht-artists-2025",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_2eb03cdc9a6240d4bf71d44bfbfdcbd3",
+   "name": "HerMind",
+   "animated": true,
+   "group": "ht-artists-2025",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_df29fd5cc4f8436a90c0f782d828b366",
+   "name": "ThatsIconique",
+   "animated": true,
+   "group": "ht-artists-2025",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_8c5bc9cb160640c29423076da8cf692d",
+   "name": "RespectfullyNo",
+   "animated": true,
+   "group": "ht-artists-2025",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_393644bfc50c49498152f75b56f0ce22",
+   "name": "UghMood",
+   "animated": true,
+   "group": "ht-artists-2025",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_33cd123685f84ecb9899838472c55391",
+   "name": "DownBad",
+   "animated": true,
+   "group": "ht-artists-2025",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_9d63f5aa1af3476b86b9c20a6e747dc2",
+   "name": "NoComment",
+   "animated": true,
+   "group": "ht-artists-2025",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_5e4904678f50485aaac4fca44f03b570",
+   "name": "AnActualQueen",
+   "animated": true,
+   "group": "ht-artists-2025",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_2a1863780183434da7beeb7e9a42eb34",
+   "name": "PlotTwist",
+   "animated": true,
+   "group": "ht-artists-2025",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_f47a86e7457e440ab3fff868b2d5186e",
+   "name": "TheyAte",
+   "animated": true,
+   "group": "ht-artists-2025",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_a5df5c36d31640659aba8fe8641e0ba8",
+   "name": "SpitTheTruth",
+   "animated": true,
+   "group": "ht-artists-2025",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_84f6901b23f54c5fbd9cdcc0ba66cb93",
+   "name": "InTheirBag",
+   "animated": true,
+   "group": "ht-artists-2025",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_2789bf0b8a4346a6900f24265733439b",
+   "name": "PackItUp",
+   "animated": true,
+   "group": "ht-artists-2025",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_a3cdcbfcae9b41bb8215b012362eea35",
+   "name": "FrogPonder",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_7fa0ba50748c418d956afa59c2e94883",
+   "name": "ChillGirl",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_92d34a3642744c6bb540b091d3e9e9b0",
+   "name": "ButtonMash",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_bc2ca1d0a58b4731a9fc3432cb175c86",
+   "name": "BatterUp",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_692f743d3e7147068bb1ddf842f9b99d",
+   "name": "GoodOne",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_aa8db3de21e1465dab81bedfa47e29f2",
+   "name": "MegaConsume",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_e7c9f4491c9b44d68e41aff832851872",
+   "name": "AGiftForYou",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_3969f334f5a2425d9fad53daabb06982",
+   "name": "KittyHype",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_da6ee66bc259434085eb866429687941",
+   "name": "DangerDance",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_20a5c29af55240d4a276e0ffd828db3e",
+   "name": "PersonalBest",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_18479de9ad48456aab82a8c9e24e864b",
+   "name": "HenloThere",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_0d9792a1c8d3499cac7c2b517dc0f682",
+   "name": "GimmeDat",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_2a52b54c6fb04a6fbb6b9eb51fa8e0d0",
+   "name": "MegaMlep",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_91b3e913c6484fca894830ab953aa16b",
+   "name": "RawkOut",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_8120b15b9e054b31a200a5cb6cade4c7",
+   "name": "FallDamage",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_a83f8ade02cd4b37b8ae079584407c66",
+   "name": "RedCard",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_c3db311615df4ecb9e3be0c492fbfc8b",
+   "name": "ApplauseBreak",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_871fb6fa55d54fae8e807198c59e082f",
+   "name": "TouchOfSalt",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_3e61175d445245838665fff146bd2bb0",
+   "name": "KittyLove",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_8b79f878cfff4671ae0fb7522c69ea07",
+   "name": "TurnUp",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_1cce76af186d4022821e8e67bb367055",
+   "name": "CatScare",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_e8236afbc65347ebb4938c6507a78012",
+   "name": "LateSave",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_94736686188047bab48c9e2ca9666496",
+   "name": "NoTheyDidNot",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_cef4e35f8d134fbc8172fe622bc51bfe",
+   "name": "BeholdThis",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_1d68d57fa07a4636aa3325e95c85f19a",
+   "name": "RaccoonPop",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_f033a950174e447cb68a3380ed9da914",
+   "name": "GoblinJam",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_b13f48e4ca704d1cb13123631467616e",
+   "name": "YouMissed",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_c7aefc45412147b284273098a518c94b",
+   "name": "GriddyGoose",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_b308322f860543f78e046294a9614c68",
+   "name": "CheersToThat",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_827188949087491ab7d44ecfbfb4e58c",
+   "name": "StirThePot",
+   "animated": true,
+   "group": "ht-categories",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_3a56169d4e0343a2ba72dd07e3aa8fb4",
+   "name": "HypeAwh",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_75fbd37276e14b2da995d1495246a267",
+   "name": "HypeChill",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_ce3c1c5b380746cdbbdbd2915bef3710",
+   "name": "HypeCries",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_d4bdf646930b4169b7d9c34f24a04b98",
+   "name": "HypeCute",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_b520efa278fb4506971914f7d290f3f8",
+   "name": "HypeFist",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_da473526a7ce4c2b9ff5b62f18f561b0",
+   "name": "HypeGGEyes",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_12180d6f923e465b80a9ebc8b68737ef",
+   "name": "HypeHeppi",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_2ac008e6cefc423eb8a72388fe547eda",
+   "name": "HypeHi",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_0ed449060b1042a3886705a71878d95d",
+   "name": "HypeKEKW",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_eb3ae3548224414ea104de573aee4d91",
+   "name": "HypeMelt",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_9f4c19c52e444ef98bc0af5b61f95a2b",
+   "name": "HypeMyHeart",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_5c7d8853101c4f1daf94bae1e6008f72",
+   "name": "HypeNoods",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_922c1f4705fa49d28b7439fac7d0ca03",
+   "name": "HypeNotLikeSnow",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_c280f4f1d638452eb457b245bbdc0626",
+   "name": "HypeOho",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_a002670712f54576acd0ce40e9015a12",
+   "name": "HypePls",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_5c1d7a2705c341ac860915b706d51086",
+   "name": "HypeWarm",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_1de038c78b7b42a6813eec49203a03e9",
+   "name": "HypeYummy",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_0264c8e0fe854a0a9486ffb30a46b1da",
+   "name": "HypeElf",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_5b7686be9f65488e9a5910965ef0ce38",
+   "name": "HypeCocoa",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_15cb5689e3f64777b93c112fba0190ae",
+   "name": "HypeDelight",
+   "animated": false,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_d026a0d9211e434fb153ba249c669d6b",
+   "name": "HypeConfetti",
+   "animated": true,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_47d858d7a1e042a3bf72eab138351415",
+   "name": "HypeLick",
+   "animated": true,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_f721d941d14642e2b30de2e86fa28082",
+   "name": "HypeOhDeer",
+   "animated": true,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_e621ef332af0497f91552c0efbfff0dd",
+   "name": "HypePeek",
+   "animated": true,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_6c99e6a1d90c4e50a9f087ebeb659bbe",
+   "name": "HypeSanta",
+   "animated": true,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_9c5840880c854913867fa2e5ffdc1f17",
+   "name": "HypeUwu",
+   "animated": true,
+   "group": "ht-holiday-2023",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_e7a6e7e24a844e709c4d93c0845422e1",
+   "name": "HypeLUL",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_08abf0cd0e78494a9da8a2315c3648f4",
+   "name": "HypeBLEH",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_663dbd72c3ae48c585ffd61f3c348fa9",
+   "name": "HypeWave",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_dd4f4f9cea1a4039ad3390e20900abe4",
+   "name": "HypeCheer",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_0457808073314f62962554c12ebb6b4d",
+   "name": "HypeHands1",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_8c40cd16027f48c0a70ac7b1fa1c397e",
+   "name": "HypeHands2",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_e2a11d74a4824cbf9a8b28079e5e67dd",
+   "name": "HypeCool",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_ccc146905a694f3b8df390f55e34002a",
+   "name": "HypeApplause",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_e029042dd623498d8b1e74e3ea472bea",
+   "name": "HypeDerp1",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_1630ff0e5ff34a808f4b25320a540ee7",
+   "name": "HypeLurk",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_036fd741be4141198999b2ca4300668e",
+   "name": "HypeLove1",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_0330a84e75ad48c1821c1d29a7dadd4d",
+   "name": "HypeFail",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_4918bd32ff5b476f82bda49f3e958767",
+   "name": "HypeRage",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_271ea48a09ca418baad2ea1f734ab09e",
+   "name": "HypeReading",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_3114c3d12dc44f53810140f632128b54",
+   "name": "HypeSleep",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_e920cae6f2d8401d8e15392b1a292fbb",
+   "name": "HypeHype",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_9b68a8fa2f1d457496ac016b251e06b6",
+   "name": "HypeHai",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_7d01d1cf36b549098434c7a6e50a8828",
+   "name": "HypeMwah",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_1337536bcecf49f4bb9cd1a699341ee2",
+   "name": "HypeShock",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_7b8e74be7bd64601a2608c2ff5f6eb7a",
+   "name": "HypePopcorn",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_7d457ecda087479f98501f80e23b5a04",
+   "name": "HypePat",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_9bcc622c0b2a48b180a159c25a2b8245",
+   "name": "HypeNom",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_43da115e6b6749828f7dee47d17dd315",
+   "name": "HypeHuh",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_8c1d964bd7e14fe1b8bd61d29ee0eb8c",
+   "name": "HypeStress",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_1885b5088372466b800789b02daf7b65",
+   "name": "HypeEvil",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_6d27dcab0df7442b88260a25d60bd807",
+   "name": "HypeCozy1",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_f930e2f43d284c51a3eb02714360a331",
+   "name": "HypeBoop",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_73aba26793314019b5ff7a5643e52749",
+   "name": "HypeSeemsGood",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_cdc7a602ee08462e81fb6cc0e3e8de61",
+   "name": "HypeCry",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_85a13cc47247425fa152b9292c4589a9",
+   "name": "HypeAwww",
+   "animated": false,
+   "group": "ht-animals-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_62199faa2ca34ea8a0f3567990a72a14",
+   "name": "HypeHeh",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_69a7806c6837428f82475e99677d2f78",
+   "name": "HypeDoh",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_a964a0cbae9348e6bd981bc714eec71d",
+   "name": "HypeYum",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_680c3aae688947d8b6067cff1a8bcdbe",
+   "name": "HypeShame",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_6a99bc2baae743099b23ed6ab07bc5c4",
+   "name": "HypeHide",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_d20a5e514e534288a1104b92c4f87834",
+   "name": "HypeWow",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_ea658eb2e9d54833a4518c6dcc196dc6",
+   "name": "HypeTongue",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_811afb48bceb4ccdbd3281c602d3e3cb",
+   "name": "HypePurr",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_994d515930a14e5396fd36d45e785d48",
+   "name": "HypeOoh",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_f045d9aa07d54961ab2ba77174305278",
+   "name": "HypeBeard",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_23f63a570f724822bb976f36572a0785",
+   "name": "HypeEyes",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_50e775355dbe4992a086f24ffaa73676",
+   "name": "HypeHay",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_fa2dad1f526b4c0a843d2cc4d12a7e06",
+   "name": "HypeYesPlease",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_22683be90477418fbc8e76e0cd91a4bd",
+   "name": "HypeDerp",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_164b5a252ea94201b7fcfcb7113fe621",
+   "name": "HypeJudge",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_5ade9654471d406994040073d80c78ac",
+   "name": "HypeEars",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_031719611d64458fb76982679a2d492a",
+   "name": "HypeCozy",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_d8271fc8f0264fdc9b1ac79051f75349",
+   "name": "HypeYas",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_2a3cd0373fe349cf853c058f10fae0be",
+   "name": "HypeWant",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_661e2889e5b0420a8bb0766dd6cf8010",
+   "name": "HypeStahp",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_0f5d26b991a44ffbb88188495a8dd689",
+   "name": "HypeYawn",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_19e3d6baefa5477caeaa238bf1b31fb1",
+   "name": "HypeCreep",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_dc24652ada1e4c84a5e3ceebae4de709",
+   "name": "HypeDisguise",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_f35caa0f5f3243b88cfbd85a3c9e69ff",
+   "name": "HypeAttack",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_a05d626acce9485d83fdfb02b6553826",
+   "name": "HypeScream",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_07dfbc3be2af4edea09217f6f9292b40",
+   "name": "HypeSquawk",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_e0d949b6afb94b01b608fb3ad3e08348",
+   "name": "HypeSus",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_be2e7ac3e077421da3526633fbbb9176",
+   "name": "HypeHeyFriends",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_ebc2e7675cdd4f4f9871557cfed4b28e",
+   "name": "HypeMine",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "emotesv2_d4a50cfaa51f46e99e5228ce8ef953c4",
+   "name": "HypeShy",
+   "animated": false,
+   "group": "ht-animals-1",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304421067",
+   "name": "HypeZzz",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304421062",
+   "name": "HypeWut",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304421058",
+   "name": "HypeWink",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304421049",
+   "name": "HypeWho",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304421042",
+   "name": "HypeTune",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304421037",
+   "name": "HypeTarget",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304421029",
+   "name": "HypeSwipe",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304421025",
+   "name": "HypeSneak",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420932",
+   "name": "HypeSmoke",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420921",
+   "name": "HypeShield",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420909",
+   "name": "HypeRun",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420899",
+   "name": "HypeRogue",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420892",
+   "name": "HypeRock",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420886",
+   "name": "HypeRIP",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420869",
+   "name": "HypeRanger",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420861",
+   "name": "HypePotion",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420830",
+   "name": "HypeMiss",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420826",
+   "name": "HypeMage",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420818",
+   "name": "HypeLol",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420811",
+   "name": "HypeKick",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420806",
+   "name": "HypeJuggle",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420797",
+   "name": "HypeHit",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420791",
+   "name": "HypeHeart",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420784",
+   "name": "HypeGG",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420779",
+   "name": "HypeGems",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420773",
+   "name": "HypeFighter",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420761",
+   "name": "HypeCoin",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420757",
+   "name": "HypeCash",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420732",
+   "name": "HypeBook",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "304420723",
+   "name": "HypeBard",
+   "animated": false,
+   "group": "ht-rpg",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739502",
+   "name": "HypePizza",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739501",
+   "name": "HypeFire",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739499",
+   "name": "HypePunch",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739497",
+   "name": "HypeKO",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739496",
+   "name": "HypePunk",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739495",
+   "name": "HypeLove",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739494",
+   "name": "HypeTeamwork",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739493",
+   "name": "HypeBlob",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739492",
+   "name": "HypeJewel",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739491",
+   "name": "HypeBounce",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739490",
+   "name": "HypeDaze",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739489",
+   "name": "HypeBlock",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739487",
+   "name": "HypeBanana",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739485",
+   "name": "HypeTrophy",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739484",
+   "name": "HypeFirst",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739483",
+   "name": "HypeCar",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739482",
+   "name": "HypeRacer",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739481",
+   "name": "HypeYikes",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739479",
+   "name": "HypeSideeye",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739478",
+   "name": "HypeSign",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739476",
+   "name": "HypeShip",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739475",
+   "name": "HypeZap",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739472",
+   "name": "HypeBrain",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739471",
+   "name": "HypeBug",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739470",
+   "name": "HypePeace",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739468",
+   "name": "HypeCherry",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739466",
+   "name": "HypeFrog",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739465",
+   "name": "HypeChest",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739463",
+   "name": "HypeGhost",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301739462",
+   "name": "HypeChimp",
+   "animated": false,
+   "group": "ht-2020-2",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205749",
+   "name": "HypeUnicorn6",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205745",
+   "name": "HypeUnicorn5",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205432",
+   "name": "HypeUnicorn4",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205431",
+   "name": "HypeUnicorn3",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205430",
+   "name": "HypeUnicorn2",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205429",
+   "name": "HypeUnicorn1",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205427",
+   "name": "HypeOni6",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205426",
+   "name": "HypeOni5",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205424",
+   "name": "HypeOni4",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205423",
+   "name": "HypeOni3",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205422",
+   "name": "HypeOni2",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205421",
+   "name": "HypeOni1",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205419",
+   "name": "HypeGriffin6",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205418",
+   "name": "HypeGriffin5",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205417",
+   "name": "HypeGriffin4",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205416",
+   "name": "HypeGriffin3",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205415",
+   "name": "HypeGriffin2",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205414",
+   "name": "HypeGriffin1",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205413",
+   "name": "HypeDragon6",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205411",
+   "name": "HypeDragon5",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205409",
+   "name": "HypeDragon4",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205406",
+   "name": "HypeDragon3",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205405",
+   "name": "HypeDragon2",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205403",
+   "name": "HypeDragon1",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205402",
+   "name": "HypeBigfoot6",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205401",
+   "name": "HypeBigfoot5",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205400",
+   "name": "HypeBigfoot4",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205399",
+   "name": "HypeBigfoot3",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205398",
+   "name": "HypeBigfoot2",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  },
+  {
+   "id": "301205397",
+   "name": "HypeBigfoot1",
+   "animated": false,
+   "group": "ht-creatures",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true
+  }
+ ]
 }
