@@ -116,13 +116,14 @@ function render() {
   if (key === lastKey) return;
   lastKey = key;
 
-  // header: plain gifter view, or "one gift, two rewards" on the WoT stream
+  // header: plain gifter view, or "1 gift → up to 4 badges" on the WoT stream
   $("gfKicker").textContent = partner ? `${PARTNER.game} + Bonus Round` : "Bonus Round 2026";
   $("gfPill").textContent = partner ? `${PARTNER.short} stream` : "Any category";
-  $("gfTitle").textContent = partner ? "1 Gift · 2 Rewards" : "Gifter Badges";
+  const all = list.length + (partner ? 1 : 0);
+  $("gfTitle").textContent = `1 Gift · up to ${all} badges`;
   const sub = $("gfSub");
-  if (partner) sub.replaceChildren("Gift 1 sub ", el("b", "", "right here"), " → ", el("b", "", `${PARTNER.game} badge`), " + this channel's ", el("b", "", "Gifting Counter"), " goes up");
-  else sub.replaceChildren("Gift subs ", el("b", "", "right here"), " · ", el("span", "gf-off", "35% off"), " every community gift sub");
+  if (partner) sub.replaceChildren("Gift 1 sub ", el("b", "", "right here"), ": ", el("b", "", `${PARTNER.short} badge`), " right away + you're in for ", el("b", "", `all ${list.length} Gifter badges`));
+  else sub.replaceChildren("Gift 1 sub ", el("b", "", "right here"), " and you're in for ", el("b", "", `all ${list.length} Gifter badges`), " · ", el("span", "gf-off", "35% off"), " gift subs");
 
   const card = $("gfPartner");
   card.hidden = !partner;
@@ -146,7 +147,7 @@ function render() {
   // the level track: 0 … 9, rewards at their levels
   const box = $("gfCounter");
   const head = el("div", "gf-counter-head");
-  head.append(el("span", "gf-counter-k", "This channel's Gifting Counter"), el("span", "gf-counter-note", "Every community gift sub here moves it up"));
+  head.append(el("span", "gf-counter-k", "This channel's Gifting Counter"), el("span", "gf-counter-note", "All gifts in chat fill it together"));
 
   const rewards = el("div", "gf-rewards");
   const track = el("div", "gf-track");
@@ -171,10 +172,10 @@ function render() {
   const step = (n, ...parts) => { const li = el("li"); const s = el("span"); s.append(...parts); li.append(el("em", "", String(n)), s); return li; };
   steps.append(
     partner
-      ? step(1, el("b", "", "Every gift sub here"), " pushes this channel's counter up.")
-      : step(1, "Gift subs ", el("b", "", "right here"), ". Every community gift sub pushes this channel's counter up."),
-    step(2, "At ", el("b", "", list.map((t) => t.level).join(", ").replace(/, (\d+)$/, " and $1")), ", ", el("b", "", "everyone who gifted here"), " gets that level's badge."),
-    step(3, "Level already reached? ", el("b", "", "Gift 1 sub"), " here and you get it too."),
+      ? step(1, el("b", "", "Gift 1 sub here"), ` → ${PARTNER.short} badge, and you're on this channel's gifter list.`)
+      : step(1, el("b", "", "Gift 1 sub here"), " → you're on this channel's gifter list."),
+    step(2, el("b", "", "All gifts in chat fill the counter."), ` At Level ${list.map((t) => t.level).join(", ").replace(/, (\d+)$/, " and $1")} everyone on the list gets that badge.`),
+    step(3, el("b", "", "Late?"), " 1 gift still gets you every badge already unlocked. No 2nd gift needed."),
   );
 
   const chips = el("div", "gf-chips");
@@ -190,22 +191,22 @@ function render() {
   const mini = el("div", "gf-mini");
   const stepHead = (n, text) => { const h = el("div", "gf-mini-step-h"); h.append(el("em", "", String(n)), el("span", "", text)); return h; };
   const note = (text) => el("div", "gf-mini-note", text);
-  mini.append(el("div", "gf-mini-head", `1 gift can get you all ${list.length + (partner ? 1 : 0)}`));
+  mini.append(el("div", "gf-mini-head", `1 gift · up to ${all} badges`));
   if (partner) {
     const row = el("div", "gf-mini-row is-partner");
     row.append(badgeImg(partner, "", 4), el("span", "", PARTNER.short), el("b", "", "Badge"));
-    mini.append(stepHead(1, "Gift 1 sub here"), row, note("+ your gift moves the Gifting Counter up"));
+    mini.append(stepHead(1, "Gift 1 sub here"), row, note("You get it right away — and you're on the gifter list now"));
   } else {
-    mini.append(stepHead(1, "Gift 1 sub here"), note("Your gift moves this channel's Gifting Counter up"));
+    mini.append(stepHead(1, "Gift 1 sub here"), note("Now you're on this channel's gifter list"));
   }
-  mini.append(stepHead(2, "Chat gifts together"));
+  mini.append(stepHead(2, "Chat fills the counter"));
   list.forEach((t, i) => {
     const row = el("div", `gf-mini-row ${TONES[i]}`);
     row.append(badgeImg(t, "", 4), el("span", "", `Lv ${t.level}`), el("b", "", t.name.replace(/ Gifter$/, "")));
     mini.append(row);
   });
-  mini.append(note("Each level the counter reaches: you get that badge too. No extra gifts needed"));
-  mini.append(stepHead(3, "Level already reached?"), note("1 gift here still gets it"));
+  mini.append(note("Counter hits a level → everyone on the list gets that badge. No 2nd gift needed"));
+  mini.append(stepHead(3, "Late?"), note("1 gift still gets every badge already unlocked"));
   mini.append(el("div", "gf-mini-off", partner ? "Prime doesn't count · 35% off gifts" : "35% off every gift sub"));
 
   box.replaceChildren(head, rewards, track, steps, chips, mini);
