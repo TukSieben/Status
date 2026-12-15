@@ -142,7 +142,7 @@ function specials(doc, globalIds) {
   return (doc.emotes || []).filter((e) => !globalIds.has(e.id)).map((e) => {
     const g = groups.get(e.group) || { kind: "event", title: "Special", how: "" };
     const rarity = g.kind === "legendary" ? (e.name.match(/(Uncommon|Rare|Epic|Divine)$/) || [])[1] || "" : "";
-    const label = g.kind === "legendary" ? `Legendary · ${rarity || "?"}` : g.kind === "pinata" ? "Piñata · 24h" : g.kind === "hype" ? `Hype Train · ${g.title}` : g.title;
+    const label = g.kind === "legendary" ? `Legendary · ${rarity || "?"}` : g.kind === "pinata" ? ((g.notes || {})[e.name] ? "Piñata · 24h" : "Piñata") : g.kind === "hype" ? `Hype Train · ${g.title}` : g.title;
     return {
       ...e, kind: g.kind, group: g.title, rarity, label, order: -1,
       how: (g.notes || {})[e.name] || g.how || "",

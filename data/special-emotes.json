@@ -44,7 +44,7 @@
    "kind": "pinata",
    "title": "Piñata",
    "since": "2026-12-07",
-   "how": "Piñata reward, usable on all of Twitch for 24 hours.",
+   "how": "From a Piñata.",
    "notes": {
     "FeelingGoated": "Piñata reward: everyone in chat gets it for 24 hours when a Piñata breaks (Twitch's default reward emote)",
     "GloatGoat": "Piñata consolation: everyone who took a swing gets it for 24 hours when a Piñata doesn't break"
