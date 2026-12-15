@@ -2,6 +2,8 @@
 // subs push it up, and at Level 1, 6 and 9 everyone who gifted on that channel gets Epic / Ultra / Ultimate Gifter 2026.
 // Gifting 1 sub also gives the levels the channel already reached (Twitch blog, Dec 14 2026). Any category.
 // Same data + meme logic as the other overlays (worldoftanks.js).
+// ?with=wot: on a World of Tanks stream one gift sub here counts twice — for the WoT sub badge and for the counter.
+// The WoT badge gets its own card next to the counter until it ends; then the page is the plain gifter view again.
 import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=7";
 import { startPixelAlien } from "../lib/pixel-alien.js?v=7";
 import { startMeme } from "../lib/meme.js?v=2";
@@ -15,6 +17,25 @@ const MOTION = params.get("motion") !== "0";
 if (MOTION) document.body.classList.add("gf-motion");
 const CMD = (params.get("cmd") || "GIFTER").replace(/^!/, "").toUpperCase(); // = the bot's alias and the meme key
 let badges = [];
+
+/* Sub badges of a game whose gifts count here too (?with=wot). Real data replaces the known fields. */
+const cdnOf = (id) => ({ image1x: `https://static-cdn.jtvnw.net/badges/v1/${id}/1`, image2x: `https://static-cdn.jtvnw.net/badges/v1/${id}/2`, image4x: `https://static-cdn.jtvnw.net/badges/v1/${id}/3` });
+const PARTNERS = {
+  wot: {
+    game: "World of Tanks", short: "WoT", cmd: "WOT",
+    badge: { setID: "support-a-streamer-2027", version: "1", title: "Support a Streamer 2027", startAt: "2026-12-14T16:00:00Z", endAt: "2026-12-21T15:59:00Z", ...cdnOf("c36a1cee-b233-4e3a-8850-de5c5b87fd6b") },
+  },
+};
+const PARTNER = PARTNERS[(params.get("with") || "").toLowerCase()] || null;
+const MEME_KEY = PARTNER ? PARTNER.cmd : CMD; // the WoT stream keeps its WoT meme (MEME_WOT)
+
+function partnerBadge(now) {
+  if (!PARTNER) return null;
+  const real = badges.filter((b) => b.setID === PARTNER.badge.setID).sort((a, b) => Number(b.version) - Number(a.version))[0] || {};
+  const b = { ...PARTNER.badge, ...Object.fromEntries(Object.entries(real).filter(([, v]) => v != null && v !== "")) };
+  const end = Date.parse(b.endAt || "");
+  return Number.isNaN(end) || end > now ? b : null; // ended → plain gifter view
+}
 
 function fit() {
   $("stage").style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`;
@@ -65,9 +86,13 @@ function render() {
   const end = endOf(list);
   const before = now < PROMO_START;
   const over = now > end;
-  const target = before ? PROMO_START : end;
+  const partner = partnerBadge(now);
+  const partnerEnd = partner ? Date.parse(partner.endAt || "") : NaN;
+  // combo: the clock shows what comes first — Bonus Round start, then the end of the WoT badge
+  const partnerFirst = partner && !before && !Number.isNaN(partnerEnd) && partnerEnd < end;
+  const target = before ? PROMO_START : partnerFirst ? partnerEnd : end;
 
-  $("gfClockLabel").textContent = over ? "Over" : before ? "Starts in" : "Ends in";
+  $("gfClockLabel").textContent = over ? "Over" : before ? (partner ? "Bonus Round in" : "Starts in") : partnerFirst ? `${PARTNER.short} badge ends in` : "Ends in";
   const clock = $("gfClock");
   const text = over ? "—" : rel(target);
   if (clock.dataset.text !== text) {
@@ -85,10 +110,38 @@ function render() {
   $("gfDate").textContent = over ? "Bonus Round is over" : cet(target);
   $("gfState").textContent = over ? "Over" : before ? "Coming soon" : "Live now";
   $("stage").classList.toggle("is-standby", before || over);
+  $("stage").classList.toggle("is-combo", Boolean(partner));
 
-  const key = list.map((t) => `${t.setID}:${t.level}:${t.userCount}`).join(",") + before + over;
+  const key = list.map((t) => `${t.setID}:${t.level}:${t.userCount}`).join(",") + before + over + (partner ? `${partner.userCount}` : "-");
   if (key === lastKey) return;
   lastKey = key;
+
+  // header: plain gifter view, or "one gift, two rewards" on the WoT stream
+  $("gfKicker").textContent = partner ? `${PARTNER.game} + Bonus Round` : "Bonus Round 2026";
+  $("gfPill").textContent = partner ? `${PARTNER.short} stream` : "Any category";
+  $("gfTitle").textContent = partner ? "1 Gift · 2 Rewards" : "Gifter Badges";
+  const sub = $("gfSub");
+  if (partner) sub.replaceChildren("Gift 1 sub ", el("b", "", "right here"), " → ", el("b", "", `${PARTNER.game} badge`), " + this channel's ", el("b", "", "Gifting Counter"), " goes up");
+  else sub.replaceChildren("Gift subs ", el("b", "", "right here"), " · ", el("span", "gf-off", "35% off"), " every community gift sub");
+
+  const card = $("gfPartner");
+  card.hidden = !partner;
+  if (partner) {
+    const n = Number(partner.userCount);
+    const art = el("div", "gf-partner-art");
+    art.append(el("i", "gf-partner-ring"), badgeImg(partner, "gf-partner-img", 4));
+    const how = el("div", "gf-partner-how");
+    how.append(el("b", "", "1 sub or gift"), el("span", "", " right here"));
+    card.replaceChildren(
+      el("span", "gf-partner-tag", PARTNER.game),
+      art,
+      el("div", "gf-partner-name", partner.title),
+      how,
+      el("div", "gf-partner-note", "Prime doesn't count"),
+      el("div", "gf-partner-stat", [`Ends ${day(partnerEnd)}`, n > 0 ? (n < 5000 ? `only ${n.toLocaleString("en-US")} have it` : `${n.toLocaleString("en-US")} have it`) : ""].filter(Boolean).join(" · ")),
+      el("span", "gf-plus", "+"),
+    );
+  }
 
   // the level track: 0 … 9, rewards at their levels
   const box = $("gfCounter");
@@ -117,7 +170,9 @@ function render() {
   const steps = el("ol", "gf-steps");
   const step = (n, ...parts) => { const li = el("li"); const s = el("span"); s.append(...parts); li.append(el("em", "", String(n)), s); return li; };
   steps.append(
-    step(1, "Gift subs ", el("b", "", "right here"), ". Every community gift sub pushes this channel's counter up."),
+    partner
+      ? step(1, el("b", "", "Every gift sub here"), " pushes this channel's counter up.")
+      : step(1, "Gift subs ", el("b", "", "right here"), ". Every community gift sub pushes this channel's counter up."),
     step(2, "At ", el("b", "", list.map((t) => t.level).join(", ").replace(/, (\d+)$/, " and $1")), ", ", el("b", "", "everyone who gifted here"), " gets that level's badge."),
     step(3, "Level already reached? ", el("b", "", "Gift 1 sub"), " here and you get it too."),
   );
@@ -126,24 +181,30 @@ function render() {
   const chip = (k, v, cls = "") => { const c = el("span", `gf-chip ${cls}`.trim()); c.append(el("small", "", k), el("b", "", v)); return c; };
   chips.append(
     chip("Bonus Round", "35% off gift subs", "is-gold"),
-    chip("Category", "Any"),
+    ...(partner ? [] : [chip("Category", "Any")]),
     chip("Window", `${day(PROMO_START)} – ${day(end)}`),
-    chip("Chat", `!${CMD}`),
+    chip("Chat", partner ? `!${PARTNER.cmd} !${CMD}` : `!${CMD}`),
   );
 
   // meme sidebar: the three badges stacked with their level + one line on what to do
   const mini = el("div", "gf-mini");
+  if (partner) {
+    const row = el("div", "gf-mini-row is-partner");
+    row.append(badgeImg(partner, "", 4), el("span", "", PARTNER.short), el("b", "", "1 gift"));
+    mini.append(row, el("div", "gf-mini-plus", "+ Gifting Counter"));
+  }
   list.forEach((t, i) => {
     const row = el("div", `gf-mini-row ${TONES[i]}`);
     row.append(badgeImg(t, "", 4), el("span", "", `Lv ${t.level}`), el("b", "", t.name.replace(/ Gifter$/, "")));
     mini.append(row);
   });
-  mini.append(el("div", "gf-mini-how", "Gift subs here → the counter levels up"), el("div", "gf-mini-step", "Level reached? 1 gift here still gets it"), el("div", "gf-mini-off", "35% off every gift sub"));
+  mini.append(el("div", "gf-mini-how", partner ? "1 gift here counts for both" : "Gift subs here → the counter levels up"), el("div", "gf-mini-step", "Level reached? 1 gift here still gets it"), el("div", "gf-mini-off", "35% off every gift sub"));
 
   box.replaceChildren(head, rewards, track, steps, chips, mini);
 
   const foot = el("div");
-  foot.append("Type ", el("b", "", `!${CMD}`), " in chat for details");
+  if (partner) foot.append("Type ", el("b", "", `!${PARTNER.cmd}`), " or ", el("b", "", `!${CMD}`), " in chat for details");
+  else foot.append("Type ", el("b", "", `!${CMD}`), " in chat for details");
   $("gfCmd").replaceChildren(foot);
 }
 
@@ -164,8 +225,9 @@ const hunters = startHunters($("gfHunters"), { avatarOf });
 const alien = startPixelAlien(stage, { left: 1300, top: 54, size: 96, accent: "#ffc23d", bg: "rgba(14, 18, 48, .97)", text: "#f4f1ff", bubble: "left" });
 function alienCommand(name, cmd) {
   if (!alien) return;
-  const mine = cmd && cmd.slice(1).toUpperCase().startsWith(CMD);
-  alien.hop(mine ? ["Gift here", "→ counter levels up"] : ["Good luck!", name]);
+  const c = cmd ? cmd.slice(1).toUpperCase() : "";
+  const mine = c.startsWith(CMD) || (PARTNER && c.startsWith(PARTNER.cmd));
+  alien.hop(mine ? (PARTNER ? ["1 gift here", "counts twice"] : ["Gift here", "→ counter levels up"]) : ["Good luck!", name]);
 }
 const echo = startChatEcho(stage, {
   position: { right: 76, bottom: 112 },
@@ -177,5 +239,6 @@ goalBox = startFollowGoal($("gfGoal"), { onMilestone: (m) => echo?.celebrate(`${
 
 startLiveTag(stage);
 
-/* Meme clip (MEME_GIFTER in the server's .env): ffmpeg draws it at stage x 40, y 116, 1536 × 864 (stream.js MEME_SLOT) */
-startMeme($("gfMeme"), CMD, (on) => stage.classList.toggle("has-meme", on));
+/* Meme clip (MEME_GIFTER, or MEME_WOT with ?with=wot, in the server's .env): ffmpeg draws it at stage x 40, y 116,
+   1536 × 864 (stream.js MEME_SLOT) */
+startMeme($("gfMeme"), MEME_KEY, (on) => stage.classList.toggle("has-meme", on));

@@ -10,6 +10,8 @@
     the channel's Gifting Counter as a level track with the three badges at Level 1, 6 and 9, and how to get them
     by gifting right here (1920 × 1080). Any category: the stream can be in any game.
     Options: ?motion=0 · ?cmd=GIFTER · ?meme=preview (meme layout with a placeholder)
+    ?with=wot: World of Tanks stream — the WoT sub badge next to the counter (one gift here counts for both);
+               after the WoT badge ends the page turns into the plain gifter view by itself. Meme key then: WOT.
     Meme: MEME_GIFTER=<file> in the server's .env — the clip gets the big slot, the badges move into the sidebar.
   -->
   <link rel="icon" type="image/png" href="/assets/img/logo.png">
@@ -17,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/base.css?v=24">
-  <link rel="stylesheet" href="/assets/css/pages/gifter.css?v=1">
+  <link rel="stylesheet" href="/assets/css/pages/gifter.css?v=2">
 </head>
 <body class="gf-body">
   <div class="gf-stage" id="stage">
@@ -25,9 +27,9 @@
 
     <header class="gf-top">
       <div class="gf-head">
-        <div class="gf-kicker"><span>Bonus Round 2026</span><i></i><span class="gf-any">Any category</span><span class="gf-state" id="gfState">Coming soon</span></div>
-        <h1 class="gf-title">Gifter Badges</h1>
-        <div class="gf-sub">Gift subs <b>right here</b> · <span class="gf-off">35% off</span> every community gift sub</div>
+        <div class="gf-kicker"><span id="gfKicker">Bonus Round 2026</span><i></i><span class="gf-any" id="gfPill">Any category</span><span class="gf-state" id="gfState">Coming soon</span></div>
+        <h1 class="gf-title" id="gfTitle">Gifter Badges</h1>
+        <div class="gf-sub" id="gfSub">Gift subs <b>right here</b> · <span class="gf-off">35% off</span> every community gift sub</div>
       </div>
       <div class="gf-clock gf-panel">
         <div class="gf-label" id="gfClockLabel">Starts in</div>
@@ -38,6 +40,7 @@
 
     <main class="gf-main">
       <div class="gf-meme" id="gfMeme" hidden></div>
+      <section class="gf-panel gf-partner" id="gfPartner" hidden></section>
       <section class="gf-panel gf-counter" id="gfCounter"></section>
     </main>
 
@@ -48,6 +51,6 @@
       <div class="gf-brand"><img src="/assets/img/logo.png" alt="" width="32" height="32"><span>badgestatus.net</span></div>
     </footer>
   </div>
-  <script type="module" src="/assets/js/pages/gifter.js?v=2"></script>
+  <script type="module" src="/assets/js/pages/gifter.js?v=3"></script>
 </body>
 </html>

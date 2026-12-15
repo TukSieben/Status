@@ -90,9 +90,12 @@ function dropsLink(b) {
   return { href: "https://www.twitch.tv/drops/campaigns", label: "Get it on Twitch" };
 }
 
+/** "Any": badges you get in every category (Bonus Round gifter badges) — Twitch has no such category to link */
+const anyCategory = (b) => /^any$/i.test(String(b.game || "").trim());
+
 /** First category of a badge, without "(+18 categories)" and extra names. */
 function firstCategory(b) {
-  if (/eligible\s+channels?/i.test(b.objective || "")) return "";
+  if (anyCategory(b) || /eligible\s+channels?/i.test(b.objective || "")) return "";
   return categoryText(b).replace(/\s*\(.*?\)\s*/g, "").split(",")[0].trim();
 }
 
@@ -243,6 +246,8 @@ function renderHow() {
     value.appendChild(el("span", "bd-cat-name", game?.name || category));
     value.appendChild(el("span", "bd-cat-go", "Drops ↗"));
     facts.push(fact("Category", value));
+  } else if (anyCategory(badge)) {
+    facts.push(fact("Category", "Any"));
   }
   facts.push(fact("Channels", channelsValue()));
   if (typeof badge.userCount === "number") facts.push(fact("Owned by", `${compactNumber(badge.userCount)} users`));

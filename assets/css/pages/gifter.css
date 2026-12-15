@@ -131,6 +131,46 @@
 
 .gf-mini { display: none; }
 
+/* ---------- combo (?with=wot): the WoT sub badge on the left, "+" into the counter ---------- */
+.gf-partner { display: none; }
+.gf-partner[hidden] { display: none !important; }
+.gf-stage.is-combo .gf-main { grid-template-columns: 500px minmax(0, 1fr); gap: 26px; }
+.gf-stage.is-combo .gf-partner {
+  --wot: #d23544; --wot-2: #ff6b7a;
+  display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30px 26px 24px; z-index: 2;
+  border-color: rgba(255, 107, 122, .32); background: linear-gradient(170deg, rgba(62, 28, 56, .93), rgba(24, 16, 42, .95));
+}
+.gf-partner::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; border-radius: 18px 18px 0 0; background: linear-gradient(90deg, transparent, var(--wot) 18%, var(--wot-2) 50%, var(--wot) 82%, transparent); opacity: .85; }
+.gf-partner-tag { margin-bottom: auto; padding: 7px 16px 6px; border-radius: 8px; font: 700 18px/1 var(--px); letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--wot); }
+.gf-partner-art { position: relative; display: grid; place-items: center; width: 320px; height: 320px; margin-top: 18px; }
+.gf-partner-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px dashed rgba(255, 107, 122, .45); background: radial-gradient(circle, rgba(255, 107, 122, .2), transparent 66%); }
+.gf-motion .gf-partner-ring { animation: gf-turn 80s linear infinite; }
+@keyframes gf-turn { to { transform: rotate(360deg); } }
+.gf-partner-img { position: relative; width: 236px; height: 236px; object-fit: contain; filter: drop-shadow(0 14px 20px rgba(0, 0, 0, .55)); }
+.gf-partner-name { margin-top: 18px; font: 400 30px/1.05 var(--title); text-transform: uppercase; color: var(--ink); }
+.gf-partner-how { margin-top: 20px; font-size: 24px; font-weight: 600; color: var(--soft); }
+.gf-partner-how b { display: block; margin-bottom: 6px; font: 400 44px/1 var(--title); text-transform: uppercase; color: var(--wot-2); }
+.gf-partner-note { margin-top: 8px; font-size: 20px; color: var(--muted); }
+.gf-partner-note + .gf-partner-stat { margin-top: auto; }
+.gf-partner-stat { width: 100%; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 19px; font-weight: 600; color: var(--soft); }
+.gf-plus {
+  position: absolute; right: -41px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 56px; height: 56px;
+  border-radius: 50%; font: 400 40px/1 var(--title); color: #120e2a; background: var(--gold); box-shadow: 0 0 0 7px #151038, 0 10px 22px rgba(0, 0, 0, .5);
+}
+/* the counter, a bit tighter next to the WoT card */
+.gf-stage.is-combo .gf-counter { padding: 26px 34px 28px; }
+.gf-stage.is-combo .gf-counter-note { font-size: 18px; }
+.gf-stage.is-combo .gf-rewards { height: 312px; margin: 6px 96px 0; }
+.gf-stage.is-combo .gf-track { margin: 0 96px; }
+.gf-stage.is-combo .gf-reward { width: 250px; }
+.gf-stage.is-combo .gf-reward-img { width: 164px; height: 164px; }
+.gf-stage.is-combo .gf-reward-name { font-size: 25px; }
+.gf-stage.is-combo .gf-steps { gap: 14px; }
+.gf-stage.is-combo .gf-steps li { gap: 12px; padding: 14px 16px; }
+.gf-stage.is-combo .gf-steps em { width: 34px; height: 34px; font-size: 17px; }
+.gf-stage.is-combo .gf-steps span { font-size: 20px; }
+.gf-stage.is-combo .gf-chip b { font-size: 20px; }
+
 /* ---------- footer ---------- */
 .gf-foot { display: flex; align-items: center; justify-content: space-between; align-self: center; height: 62px; padding: 0 30px; font-size: 22px; color: var(--soft); }
 .gf-foot b { color: var(--gold); font-weight: 800; }
@@ -186,6 +226,10 @@
 .gf-mini-row { display: grid; grid-template-columns: 64px auto 1fr; align-items: center; gap: 10px; padding: 6px 10px 6px 6px; border-radius: 10px; background: rgba(8, 6, 26, .45); box-shadow: inset 3px 0 0 var(--tone); }
 .gf-mini-row img { width: 64px; height: 64px; image-rendering: pixelated; filter: drop-shadow(0 0 10px var(--glow)); }
 .gf-mini-row span { white-space: nowrap; padding: 4px 7px 3px; border-radius: 5px; font: 700 13px/1 var(--px); color: #120e2a; background: var(--tone); }
+.gf-mini-row.is-partner { --tone: #ff6b7a; --glow: rgba(255, 107, 122, .4); }
+.gf-mini-row.is-partner img { image-rendering: auto; }
+.gf-mini-plus { margin: -2px 0; font: 700 13px/1 var(--px); letter-spacing: .06em; text-transform: uppercase; color: var(--gold); text-align: center; }
+.gf-stage.has-meme .gf-partner { display: none !important; }
 .gf-mini-row b { font: 400 17px/1 var(--title); white-space: nowrap; text-transform: uppercase; color: var(--ink); }
 .gf-mini-how { margin-top: 4px; font-size: 16px; line-height: 1.3; font-weight: 600; color: var(--ink); text-align: center; }
 .gf-mini-step { font-size: 14px; line-height: 1.3; color: var(--soft); text-align: center; }
