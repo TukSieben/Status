@@ -25,6 +25,8 @@ fit();
 /* The promo window from Twitch's blog: Dec 18, 10:00 AM PT to Dec 31, 11:59 PM PT */
 const PROMO_START = Date.parse("2026-12-18T18:00:00Z");
 const PROMO_END = Date.parse("2027-01-01T07:59:00Z");
+// Twitch's badge data ends the badges a bit earlier (Dec 31, 23:59 UTC): the earlier time is shown, so nobody is late
+const endOf = (list) => Math.min(PROMO_END, ...list.map((t) => Date.parse(t.endAt || "")).filter((t) => !Number.isNaN(t)));
 const MAX_LEVEL = 9;
 
 /* What's known if the snapshot misses them. Real data replaces this field by field (the level comes from the
@@ -59,9 +61,11 @@ const day = (ms) => new Date(ms).toLocaleDateString("en-US", { month: "short", d
 let lastKey = "";
 function render() {
   const now = Date.now();
+  const list = tiers();
+  const end = endOf(list);
   const before = now < PROMO_START;
-  const over = now > PROMO_END;
-  const target = before ? PROMO_START : PROMO_END;
+  const over = now > end;
+  const target = before ? PROMO_START : end;
 
   $("gfClockLabel").textContent = over ? "Over" : before ? "Starts in" : "Ends in";
   const clock = $("gfClock");
@@ -82,7 +86,6 @@ function render() {
   $("gfState").textContent = over ? "Over" : before ? "Coming soon" : "Live now";
   $("stage").classList.toggle("is-standby", before || over);
 
-  const list = tiers();
   const key = list.map((t) => `${t.setID}:${t.level}:${t.userCount}`).join(",") + before + over;
   if (key === lastKey) return;
   lastKey = key;
@@ -124,7 +127,7 @@ function render() {
   chips.append(
     chip("Bonus Round", "35% off gift subs", "is-gold"),
     chip("Category", "Any"),
-    chip("Window", `${day(PROMO_START)} – ${day(PROMO_END - 86_400_000)}`),
+    chip("Window", `${day(PROMO_START)} – ${day(end)}`),
     chip("Chat", `!${CMD}`),
   );
 
