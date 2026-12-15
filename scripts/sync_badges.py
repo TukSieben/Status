@@ -685,6 +685,65 @@ def sync_emotes(now_iso: str) -> None:
     print(f"Emotes: {len(out)} global emotes saved")
 
 
+SPECIAL_EMOTES_PATH = DATA_DIR / "special-emotes.json"
+
+
+def sync_special_emotes(now_iso: str) -> None:
+    """Emotes outside the global set that viewers can earn: Legendary Emotes (chests), Piñata rewards, event emotes
+    and Hype Train collections. The groups and their emote set IDs live by hand in data/special-emotes.json; this
+    reads every set from Twitch and keeps the emote list current (new emotes in a known set get their exact time).
+    An emote that leaves its set stays in the file with goneAt."""
+    doc = load_json(SPECIAL_EMOTES_PATH, {})
+    groups = doc.get("groups") or []
+    sets = [(g["key"], sid) for g in groups for sid in g.get("sets") or []]
+    if not sets:
+        return
+    found: dict[str, list] = {}
+    headers = {"Client-ID": TWITCH_WEB_CLIENT_ID, "Content-Type": "application/json", "User-Agent": "badgestatus-sync/1.0"}
+    for i in range(0, len(sets), 14):  # Twitch allows 15 aliases per query
+        part = sets[i:i + 14]
+        query = "{ " + " ".join(f's{j}: emoteSet(id: "{sid}") {{ id emotes {{ id token assetType }} }}' for j, (_, sid) in enumerate(part)) + " }"
+        try:
+            data = fetch_json(GQL_URL, data=json.dumps({"query": query}).encode("utf-8"), headers=headers, timeout=30) or {}
+        except Exception as exc:
+            print(f"Special emotes: skipped ({exc})")
+            return
+        if data.get("errors"):
+            print(f"Special emotes: skipped ({data['errors'][0].get('message')})")
+            return
+        for j, (_, sid) in enumerate(part):
+            got = ((data.get("data") or {}).get(f"s{j}") or {}).get("emotes")
+            if got is None:  # a broken answer must never wipe the list
+                print(f"Special emotes: set {sid} missing in the answer, keeping the old list")
+                return
+            found[sid] = got
+    old_list = doc.get("emotes") or []
+    prev = {e["id"]: e for e in old_list}
+    seed = not prev
+    out, seen = [], set()
+    for key, sid in sets:
+        for e in found[sid]:
+            if not e.get("id") or not e.get("token") or e["id"] in seen:
+                continue
+            seen.add(e["id"])
+            old = prev.get(e["id"]) or {}
+            item = {"id": e["id"], "name": e["token"], "animated": e.get("assetType") == "ANIMATED", "group": key,
+                    "firstSeen": old.get("firstSeen") or now_iso, "seed": old.get("seed", seed)}
+            out.append(item)
+    for e in old_list:  # gone from Twitch: keep, with the time we noticed
+        if e["id"] not in seen:
+            out.append({**e, "goneAt": e.get("goneAt") or now_iso})
+    if out == old_list and SPECIAL_EMOTES_PATH.exists():
+        print(f"Special emotes: {len(out)}, no changes")
+        return
+    doc["syncedAt"] = now_iso
+    doc["emotes"] = out
+    with SPECIAL_EMOTES_PATH.open("w", encoding="utf-8", newline="\n") as fh:
+        json.dump(doc, fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+    print(f"Special emotes: {len(out)} saved")
+
+
 # Badge prices for the "Spent (est.)" stat on the badges page: PotatBotat enters them by hand and shows them on each
 # user's badge card. Their API only answers potat.app in browsers, so we read the cards of the top collectors here
 # (they own nearly every badge) and keep a price per badge in data/prices.json. Twice a day is plenty.
@@ -881,6 +940,7 @@ def main() -> None:
             fh.write("\n")
 
     sync_emotes(now_iso)
+    sync_special_emotes(now_iso)
     sync_prices(now_dt)
     write_collection_pages(next_badges)
     write_badge_pages(next_badges)

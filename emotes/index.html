@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="/assets/css/base.css?v=37">
   <link rel="stylesheet" href="/assets/css/components/cards.css?v=30">
   <link rel="stylesheet" href="/assets/css/components/stream.css?v=32">
-  <link rel="stylesheet" href="/assets/css/pages/emotes.css?v=3">
+  <link rel="stylesheet" href="/assets/css/pages/emotes.css?v=4">
   <link rel="canonical" href="https://badgestatus.net/emotes/">
 </head>
 <body>
@@ -51,7 +51,7 @@
     <header class="em-hero">
       <p class="em-kicker">Twitch global emotes</p>
       <h1>Every global emote. <span>Click to copy.</span></h1>
-      <p class="muted em-lead">All emotes anyone can use in any Twitch chat, animated ones included. Removed emotes stay here too.</p>
+      <p class="muted em-lead">All emotes anyone can use in any Twitch chat, animated ones included. Plus the ones you can earn: Legendary, Piñata, Hype Train and event emotes. Removed emotes stay here too.</p>
       <div class="em-stats" id="emStats"></div>
     </header>
 
@@ -60,7 +60,10 @@
         <button type="button" class="chip is-active" data-v="all">All</button>
         <button type="button" class="chip" data-v="animated">Animated</button>
         <button type="button" class="chip" data-v="static">Static</button>
+        <button type="button" class="chip" data-v="legendary">Legendary</button>
         <button type="button" class="chip" data-v="pinata">Piñata</button>
+        <button type="button" class="chip" data-v="hype">Hype Train</button>
+        <button type="button" class="chip" data-v="event">Event</button>
         <button type="button" class="chip" data-v="removed">Removed</button>
       </div>
       <div class="chips" role="group" aria-label="Sort" id="emSort">
@@ -93,6 +96,6 @@
   </footer>
 
 
-  <script type="module" src="/assets/js/pages/emotes.js?v=4"></script>
+  <script type="module" src="/assets/js/pages/emotes.js?v=5"></script>
 </body>
 </html>

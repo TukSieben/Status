@@ -1,13 +1,238 @@
 {
- "note": "Emotes that are not in Twitch's global set but anyone can earn for a while. Kept by hand; sync_badges.py does not touch this file. addedAt = launch day (Piñatas went live on all channels Dec 7, 2026; exact time unknown).",
- "emotes": [
+ "note": "Emotes outside Twitch's global set that viewers can earn. 'groups' is kept by hand (emote set IDs per group, since = when the group started, YYYY-MM or YYYY-MM-DD); 'emotes' is filled by scripts/sync_badges.py from those sets.",
+ "syncedAt": null,
+ "groups": [
   {
-   "id": "emotesv2_1a07955f05004c27a67022dab10375d4",
-   "name": "FeelingGoated",
-   "animated": true,
-   "addedAt": "2026-12-07T18:00:00Z",
+   "key": "legendary",
+   "kind": "legendary",
+   "title": "Legendary Emotes",
+   "since": "2026-12-09",
+   "how": "From Emote Chests: subs, gift subs, Prime subs and Watch Streaks. Yours to keep.",
+   "sets": [
+    "0892f282-ae2d-4f74-ab54-378442ba27bd",
+    "8ab70f10-49fe-4e1b-8a7e-b440ec696845",
+    "1476888b-d12c-4cc9-979c-f18cb6527ce7",
+    "6e831ed1-683c-4403-be3a-30326e6a0cb0",
+    "6fc21e36-b6ee-4a34-9fe6-e9ced262d5b2",
+    "10f6ea25-df62-467e-b029-689049968563",
+    "7e76e401-b618-4bfc-b206-52a701315d5a",
+    "41b86800-5111-4549-ba71-c3b6b5780233",
+    "628a26ae-e209-4932-b532-ed4fde54f815",
+    "12627937-e050-46cb-8c14-225b90933eec",
+    "89ca6585-e7c7-49af-9ca9-a42deaee1b4f",
+    "c34bd652-8198-4ce9-af8a-87a1a3c1f908",
+    "548cabec-316b-400d-8308-929c9dd0c7a2",
+    "d013d990-e275-483b-afe8-8039c45800d2",
+    "36b35e73-4b33-4e37-adc2-de8686682a39",
+    "83ccee4f-4d45-4fe7-a4a3-48b57796a83f",
+    "f64f8667-2d31-41ae-9dc7-5b7d5c91a1f3",
+    "6b29860b-8fea-4d8c-a2b3-b2c3520c09b0",
+    "b79d1ccd-5dda-46e5-a83e-1f5abbbbfd6d",
+    "af658f4f-c133-4c00-adb1-0df6e3333011",
+    "247522af-5bad-4f55-8e15-2698759804ce",
+    "26af4df6-6788-4c2e-8d7e-861da432fc50",
+    "33345604-d1cc-4b48-a116-7a24c9789926",
+    "376bc321-5d50-4921-aa09-696c37420f28",
+    "958f1955-2de7-470e-a96c-6c6625a88fa1",
+    "b4885fe4-49e2-4e99-acd4-cb99a90b6dc4",
+    "e4183093-78e0-43d3-ad25-f243c76b60dd",
+    "e997afff-2d53-4e06-8521-e6e581872036"
+   ]
+  },
+  {
+   "key": "pinata",
    "kind": "pinata",
-   "how": "Piñata reward: everyone in chat gets it for 24 hours when a Piñata breaks (Twitch's default reward emote)"
+   "title": "Piñata",
+   "since": "2026-12-07",
+   "how": "Piñata reward, usable on all of Twitch for 24 hours.",
+   "notes": {
+    "FeelingGoated": "Piñata reward: everyone in chat gets it for 24 hours when a Piñata breaks (Twitch's default reward emote)",
+    "GloatGoat": "Piñata consolation: everyone who took a swing gets it for 24 hours when a Piñata doesn't break"
+   },
+   "sets": [
+    "6a978ebd-6f03-487c-9aa6-7cacf3f3a709",
+    "7fbec19e-4be9-41b6-ad7a-88e173672a79"
+   ]
+  },
+  {
+   "key": "gta6-heist",
+   "kind": "event",
+   "title": "GTA VI Heist",
+   "since": "2026-11-18",
+   "how": "GTA VI launch campaign (Nov 18–30, 2026): one emote per new or gift sub in Grand Theft Auto VI.",
+   "sets": [
+    "449390d4-936f-4724-8eab-ee921e44134c"
+   ]
+  },
+  {
+   "key": "ht-level",
+   "kind": "hype",
+   "title": "Level rewards",
+   "since": null,
+   "how": "Hype Train level reward.",
+   "sets": [
+    "003a0964-e60f-4320-8b0e-c8bc36a2dc98",
+    "d5ed30d4-1974-48ea-9bc1-66814cb8d6aa",
+    "45194472-3f04-4107-ad8f-fc1b43e226ae",
+    "6265e87c-d661-491c-bd11-4a28f384ba92"
+   ]
+  },
+  {
+   "key": "ht-heist",
+   "kind": "hype",
+   "title": "Heist Train (GTA VI)",
+   "since": "2026-11",
+   "how": "Hype Train reward.",
+   "sets": [
+    "e15e94f2-f417-46ce-b92e-1bbab48f2e1d"
+   ]
+  },
+  {
+   "key": "ht-streamoween-2026",
+   "kind": "hype",
+   "title": "Stream-o-ween 2026",
+   "since": "2026-10",
+   "how": "Hype Train reward.",
+   "sets": [
+    "a5b6b0e6-7c02-4c12-af8e-61c7dec2554d"
+   ]
+  },
+  {
+   "key": "ht-alveus",
+   "kind": "hype",
+   "title": "Alveus Sanctuary",
+   "since": "2026-05",
+   "how": "Hype Train reward.",
+   "sets": [
+    "aaac222c-8863-48ce-b4b0-735a8b69a2d0"
+   ]
+  },
+  {
+   "key": "ht-lostalec",
+   "kind": "hype",
+   "title": "/lostalec",
+   "since": "2025-12",
+   "how": "Hype Train reward.",
+   "sets": [
+    "a9eb311b-1b05-4f2c-ab79-557fead06396"
+   ]
+  },
+  {
+   "key": "ht-tomthinks",
+   "kind": "hype",
+   "title": "/tomthinks",
+   "since": "2025-09",
+   "how": "Hype Train reward.",
+   "sets": [
+    "5ad7388d-4c36-4372-9463-e3fd70853c91"
+   ]
+  },
+  {
+   "key": "ht-julieee22",
+   "kind": "hype",
+   "title": "/julieee22",
+   "since": "2025-07",
+   "how": "Hype Train reward.",
+   "sets": [
+    "c999183a-25db-4819-aab4-622f20a29e76"
+   ]
+  },
+  {
+   "key": "ht-shared",
+   "kind": "hype",
+   "title": "Shared Hype Train",
+   "since": "2025-05",
+   "how": "Hype Train reward.",
+   "sets": [
+    "8375ef63-72f4-4028-bbe5-b125b6f9f3a2",
+    "713dcdf3-f387-4945-9e9f-36f1dd89ace8"
+   ]
+  },
+  {
+   "key": "ht-artists-2025",
+   "kind": "hype",
+   "title": "Artist collection 2025",
+   "since": "2025-03",
+   "how": "Hype Train reward.",
+   "sets": [
+    "70755eeb-b176-4d57-8504-cde9c67fb1fe",
+    "9cd75302-80f6-4e13-a2bf-0c2d393dcfcd"
+   ]
+  },
+  {
+   "key": "ht-categories",
+   "kind": "hype",
+   "title": "Category collection",
+   "since": "2024-05",
+   "how": "Hype Train reward.",
+   "sets": [
+    "8a3d6e77-b5cd-48dc-84f8-ad880db54e45",
+    "8a15970c-7e72-46d4-b560-1cb4997f4b0a",
+    "db68b384-8eae-470e-9cde-2945ac64fd7d",
+    "2a3ad2cf-0072-474e-87b9-8abf86116202",
+    "0137c100-a3e6-45d8-9674-73bd5c6b8956"
+   ]
+  },
+  {
+   "key": "ht-holiday-2023",
+   "kind": "hype",
+   "title": "Holiday",
+   "since": "2023-12",
+   "how": "Hype Train reward.",
+   "sets": [
+    "49ab2cac-e183-4ddb-b740-c2c1466a2ed0"
+   ]
+  },
+  {
+   "key": "ht-animals-2",
+   "kind": "hype",
+   "title": "Animals 2021–2023",
+   "since": "2021-11",
+   "how": "Hype Train reward.",
+   "sets": [
+    "1a8f0108-5aee-4125-8067-d39e983e934b"
+   ]
+  },
+  {
+   "key": "ht-animals-1",
+   "kind": "hype",
+   "title": "Animals 2021",
+   "since": "2021-05",
+   "how": "Hype Train reward.",
+   "sets": [
+    "c9f00977-83ce-4391-bef1-525ae806b16f"
+   ]
+  },
+  {
+   "key": "ht-rpg",
+   "kind": "hype",
+   "title": "RPG party",
+   "since": "2020-11",
+   "how": "Hype Train reward.",
+   "sets": [
+    "302689476"
+   ]
+  },
+  {
+   "key": "ht-2020-2",
+   "kind": "hype",
+   "title": "2020 II",
+   "since": "2020-04",
+   "how": "Hype Train reward.",
+   "sets": [
+    "301040478"
+   ]
+  },
+  {
+   "key": "ht-creatures",
+   "kind": "hype",
+   "title": "Creatures 2020",
+   "since": "2020-01",
+   "how": "Hype Train reward.",
+   "sets": [
+    "300695050"
+   ]
   }
- ]
+ ],
+ "emotes": []
 }

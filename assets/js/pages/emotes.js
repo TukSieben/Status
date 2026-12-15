@@ -1,10 +1,12 @@
 // Global emotes: every Twitch global emote as a grid, click to copy its name. Data: data/emotes.json (sync_badges.py)
-// plus data/special-emotes.json (Piñata reward emotes, kept by hand).
+// plus data/special-emotes.json: emotes viewers can earn (Legendary, Piñata, event, Hype Train), also kept by the sync.
 import "../lib/background.js?v=34";
 import { $, el, formatDate } from "../lib/utils.js";
 import { paintLiveIndicators, fetchChannel } from "../lib/twitch.js";
 
 const DAY = 86_400_000;
+/** tag text per kind of special emote (filter chips use the same keys) */
+const KIND_TAG = { legendary: (e) => (e.rarity || "Legendary").toUpperCase(), pinata: () => "PIÑATA", hype: () => "HYPE TRAIN", event: () => "EVENT" };
 const NEW_DAYS = 14;
 const state = { emotes: [], removed: [], kind: "all", sort: "new", q: "" };
 
@@ -54,11 +56,11 @@ function tile(e) {
   pic.append(i);
   const name = el("span", "em-name", e.name);
   const tags = el("span", "em-tags");
-  if (e.kind === "pinata") tags.append(el("span", "em-tag is-pinata", "PIÑATA"));
-  if (e.animated) tags.append(el("span", "em-tag is-gif", "GIF"));
+  if (e.kind) tags.append(el("span", `em-tag is-${e.kind}${e.rarity ? ` is-r-${e.rarity.toLowerCase()}` : ""}`, KIND_TAG[e.kind](e)));
+  if (e.animated && !e.kind) tags.append(el("span", "em-tag is-gif", "GIF"));
   if (isNew(e)) tags.append(el("span", "em-tag is-new", "NEW"));
   const added = addedMs(e);
-  const meta = el("span", "em-meta", e.removedAt ? `Removed ${day(e.removedAt)}` : e.kind === "pinata" ? "Piñata reward · 24h" : Number.isNaN(added) ? "" : `Added ${day(new Date(added).toISOString())}`);
+  const meta = el("span", "em-meta", e.removedAt ? `Removed ${day(e.removedAt)}` : e.kind ? e.label : Number.isNaN(added) ? "" : `Added ${day(new Date(added).toISOString())}`);
   if (e.how) t.title = `${e.name} — ${e.how} — click to copy`;
   if (e.removedAt && !Number.isNaN(added)) t.title = `${e.name} — added ${day(new Date(added).toISOString())}, removed ${day(e.removedAt)} — click to copy`;
   t.append(tags, pic, name, meta);
@@ -70,7 +72,8 @@ function render() {
   const q = state.q.trim().toLowerCase();
   const base = state.kind === "removed" ? state.removed : state.emotes;
   let list = base.filter((e) =>
-    (state.kind === "animated" ? e.animated : state.kind === "static" ? !e.animated : state.kind === "pinata" ? e.kind === "pinata" : true) && (!q || e.name.toLowerCase().includes(q)));
+    (state.kind === "animated" ? e.animated : state.kind === "static" ? !e.animated : KIND_TAG[state.kind] ? e.kind === state.kind : true) &&
+    (!q || e.name.toLowerCase().includes(q) || (e.group || "").toLowerCase().includes(q)));
   // newest: brand-new emotes (exact time) first, then Twitch's own order (it lists the newest first)
   // removed tab: by removal date; otherwise by the real added date, emotes without one after them in Twitch's order
   const key = (e) => (state.kind === "removed" ? Date.parse(e.removedAt || "") : addedMs(e));
@@ -94,6 +97,7 @@ function stats(doc) {
   const fresh = state.emotes.filter((e) => Date.now() - addedMs(e) < 30 * DAY).length;
   box.replaceChildren(
     stat(state.emotes.filter((e) => !e.kind).length, "global emotes"),
+    stat(state.emotes.filter((e) => e.kind).length, "to earn"),
     stat(state.emotes.filter((e) => e.animated).length, "animated"),
     stat(fresh, "new in 30 days"),
     stat(state.removed.length, "removed"),
@@ -129,12 +133,30 @@ $("emSearch").addEventListener("input", (ev) => {
 });
 
 const getJson = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-// special emotes (Piñata rewards …) are not in Twitch's global set: kept by hand in data/special-emotes.json
+
+/** special emotes -> grid entries: group label, how to get it, rarity, and a date (the group's start, or the exact
+    time the sync first saw an emote that joined a known set later) */
+function specials(doc, globalIds) {
+  const groups = new Map((doc.groups || []).map((g) => [g.key, g]));
+  const since = (s) => (!s ? null : s.length === 7 ? `${s}-01T00:00:00Z` : `${s}T00:00:00Z`);
+  return (doc.emotes || []).filter((e) => !globalIds.has(e.id)).map((e) => {
+    const g = groups.get(e.group) || { kind: "event", title: "Special", how: "" };
+    const rarity = g.kind === "legendary" ? (e.name.match(/(Uncommon|Rare|Epic|Divine)$/) || [])[1] || "" : "";
+    const label = g.kind === "legendary" ? `Legendary · ${rarity || "?"}` : g.kind === "pinata" ? "Piñata · 24h" : g.kind === "hype" ? `Hype Train · ${g.title}` : g.title;
+    return {
+      ...e, kind: g.kind, group: g.title, rarity, label, order: -1,
+      how: (g.notes || {})[e.name] || g.how || "",
+      addedAt: e.seed === false ? e.firstSeen : since(g.since),
+      removedAt: e.goneAt || undefined,
+    };
+  });
+}
+
 Promise.all([getJson("/data/emotes.json"), getJson("/data/special-emotes.json")])
   .then(([doc, special]) => {
-    const extra = (special.emotes || []).filter((x) => !(doc.emotes || []).some((e) => e.id === x.id)).map((x) => ({ ...x, order: -1, seed: false }));
-    state.emotes = [...extra, ...(doc.emotes || [])];
-    state.removed = doc.removed || [];
+    const extra = specials(special, new Set((doc.emotes || []).map((e) => e.id)));
+    state.emotes = [...extra.filter((e) => !e.removedAt), ...(doc.emotes || [])];
+    state.removed = [...(doc.removed || []), ...extra.filter((e) => e.removedAt)];
     stats(doc);
     render();
   });
