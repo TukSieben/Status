@@ -113,13 +113,13 @@ const chip = (k, v, cls = "") => { const c = el("div", `st-chip ${cls}`.trim());
 function steps(x) {
   const n = subsNeeded(x.b);
   return [
-    ["Open any ", el("b", "", GAME), " stream on Twitch."],
-    ["Sub or gift ", el("b", "", `${n} Tier 1 subs`), " in total. ", el("b", "", "Prime doesn't count"), "."],
+    ["You're in the right place: this stream is in ", el("b", "", GAME), "."],
+    ["Sub or gift ", el("b", "", `${n} Tier 1 subs`), " right here. ", el("b", "", "Prime doesn't count"), "."],
     [`Your subs add up: sub #${n} unlocks it. Then equip it in your chat badges.`],
   ];
 }
-const howBig = (x) => `${subsNeeded(x.b)} subs or gifts`;
-const howLine = () => "Tier 1 subs or gift subs · Prime doesn't count";
+const howBig = (x) => `${subsNeeded(x.b)} subs or gifts here`;
+const howLine = () => "Tier 1 or gift subs · Prime doesn't count";
 
 function when(x) {
   const startTxt = !Number.isNaN(x.start) ? day(x.start) : x.days?.start || "TBA";

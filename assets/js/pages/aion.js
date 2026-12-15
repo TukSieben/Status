@@ -57,9 +57,9 @@ function gameBadges(now = Date.now()) {
 }
 
 function howTo(b) {
-  if (isSub(b)) return "Sub (Tier 1) or gift 1 sub";
+  if (isSub(b)) return "Sub or gift 1 sub here";
   const t = watchTime(b);
-  return t ? `Watch ${pretty(t)}` : "Watch to earn";
+  return t ? `Watch ${pretty(t)} here` : "Watch here to earn";
 }
 
 /* ---------- winged halo around the badge (drawn once) ---------- */
@@ -153,7 +153,7 @@ function render() {
     const tags = el("div", "ai-tags");
     tags.append(el("span", "ai-tag is-main", isSub(b) ? "Sub badge" : "Free badge"), el("span", "ai-tag", upcoming ? "Coming soon" : "Limited"));
     const how = el("p", "ai-hero-how");
-    if (isSub(b)) how.append("Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift one sub"), ` to any ${GAME} streamer.`);
+    if (isSub(b)) how.append("Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift one sub"), " right here — this stream counts.");
     else how.append("Watch ", el("b", "", pretty(watchTime(b)) || "any stream"), ` of ${GAME}.`);
     const meta = el("div", "ai-meta");
     const chip = (k, v) => { const c = el("span", "ai-meta-chip"); c.append(el("small", "", k), el("b", "", v)); return c; };
@@ -177,8 +177,8 @@ function render() {
 
   // steps
   const subSteps = [
-    ["Open any ", el("b", "", GAME), " stream on Twitch."],
-    ["Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift one sub"), " there. ", el("b", "", "Prime subs don't count"), "."],
+    ["You're in the right place: this stream is in ", el("b", "", GAME), "."],
+    ["Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift one sub"), " right here. ", el("b", "", "Prime subs don't count"), "."],
     [upcoming ? "Works from the moment it drops. It unlocks right away." : "The badge unlocks right away."],
   ];
   const t = [...new Set(free.map((x) => watchTime(x.b)).filter(Boolean))];

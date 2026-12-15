@@ -65,9 +65,9 @@ function gameBadges(now = Date.now()) {
 
 /** "Subscribe (Tier 1) or Gift 1 Tier 1 Sub in DOOM: …" → short how-to line */
 function howTo(b) {
-  if (isSub(b)) return "Sub (Tier 1) or gift 1 sub";
+  if (isSub(b)) return "Sub or gift 1 sub here";
   const t = watchTime(b);
-  return t ? `Watch ${pretty(t)}` : "Watch to earn";
+  return t ? `Watch ${pretty(t)} here` : "Watch here to earn";
 }
 
 /** The badge's own name — or, when it is just the game's name, what it celebrates ("…launch of Slaughter Mode" → Slaughter Mode) */
@@ -158,7 +158,7 @@ function render() {
     const tag = el("div", "fo-tags");
     tag.append(el("span", isSub(b) ? "fo-tag is-sub" : "fo-tag is-free", isSub(b) ? "Sub badge" : "Free badge"), el("span", "fo-tag", upcoming ? "Coming soon" : "Limited"));
     const how = el("p", "fo-hero-how");
-    how.append(isSub(b) ? "Subscribe " : "Watch ", el("b", "", isSub(b) ? "Tier 1" : pretty(watchTime(b)) || "any stream"), isSub(b) ? " or " : "", ...(isSub(b) ? [el("b", "", "gift one sub"), ` to any ${GAME} streamer.`] : [` of ${GAME}.`]));
+    how.append(isSub(b) ? "Subscribe " : "Watch ", el("b", "", isSub(b) ? "Tier 1" : pretty(watchTime(b)) || "any stream"), isSub(b) ? " or " : "", ...(isSub(b) ? [el("b", "", "gift one sub"), " right here — this stream counts."] : [` of ${GAME}.`]));
     const meta = el("div", "fo-meta");
     const chip = (k, v) => { const c = el("span", "fo-meta-chip"); c.append(el("small", "", k), el("b", "", v)); return c; };
     const day = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
@@ -181,8 +181,8 @@ function render() {
 
   // steps
   const subSteps = [
-    ["Open any ", el("b", "", GAME), " stream on Twitch."],
-    ["Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift one sub"), " there — ", el("b", "", "Prime subs don't count"), "."],
+    ["You're in the right place: this stream is in ", el("b", "", GAME), "."],
+    ["Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift one sub"), " right here — ", el("b", "", "Prime subs don't count"), "."],
     ["The badge unlocks right away."],
   ];
   const t = [...new Set(free.map((x) => watchTime(x.b)).filter(Boolean))];

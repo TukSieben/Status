@@ -110,19 +110,19 @@ const chip = (k, v, cls = "") => { const c = el("div", `ar-chip ${cls}`.trim());
 
 function steps(x) {
   if (x.sub) return [
-    ["Open any ", el("b", "", GAME), " stream on Twitch."],
-    ["Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift 1 sub"), ". ", el("b", "", "Prime & renewals don't count"), "."],
+    ["You're in the right place: this stream is in ", el("b", "", GAME), "."],
+    ["Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift 1 sub"), " right here. ", el("b", "", "Prime & renewals don't count"), "."],
     ["It unlocks right away. Equip it in your chat badges."],
   ];
   const t = pretty(watchTime(x.b)) || "30 minutes";
   return [
-    ["Open any ", el("b", "", GAME), " stream on Twitch."],
+    ["You're in the right place: this stream is in ", el("b", "", GAME), "."],
     ["Watch for ", el("b", "", t), " while logged in."],
     ["Claim it at ", el("b", "", "twitch.tv/drops/inventory"), ", then equip it."],
   ];
 }
-const howBig = (x) => (x.sub ? "Sub or gift 1 sub" : `Watch ${short(watchTime(x.b)) || "30 min"}`);
-const howLine = (x) => (x.sub ? "Tier 1 sub or gift sub · Prime doesn't count" : "Any ARC Raiders stream · free");
+const howBig = (x) => (x.sub ? "Sub or gift 1 sub here" : `Watch ${short(watchTime(x.b)) || "30 min"} here`);
+const howLine = (x) => (x.sub ? "Tier 1 or gift · Prime doesn't count" : "Free · this stream counts");
 
 function when(x) {
   const startTxt = !Number.isNaN(x.start) ? day(x.start) : x.days?.start || "TBA";

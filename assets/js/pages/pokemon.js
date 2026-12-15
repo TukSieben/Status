@@ -104,7 +104,7 @@ function freeCard(now) {
   chain.append(node(base, "Watch 20 min on 3 days"), arrow("evolve"), node(mid, `Evolves from ${base.b.title}`), arrow("evolve"), node(top, `Evolves from ${mid.b.title}`));
   const ol = el("ol", "pk-steps");
   const steps = [
-    ["Watch any stream in ", el("b", "", CATEGORIES), "."],
+    ["Watch ", el("b", "", "right here"), " (any stream in ", el("b", "", CATEGORIES), " counts)."],
     [el("b", "", "20 minutes a day on 3 different days"), " and ", el("b", "", base.b.title), " is yours."],
     [el("b", "", `Equip ${base.b.title}`), " and keep watching. It evolves into ", el("b", "", mid.b.title), ", then ", el("b", "", top.b.title), "."],
   ];
@@ -121,7 +121,7 @@ function subPanel(now) {
   head.append(el("span", "pk-tag", "Sub"), el("span", "pk-card-k", "1 sub or gift sub · random"));
   const title = el("h2", "pk-card-title", "Great Ball");
   const how = el("p", "pk-subs-how");
-  how.append("Sub or gift 1 sub to a stream in these categories, then ", el("b", "", "watch 20 min on 3 days"), " to open it. You get ", el("b", "", "one of these"), ":");
+  how.append("Sub or gift 1 sub ", el("b", "", "right here"), " (any stream in these categories works), then ", el("b", "", "watch 20 min on 3 days"), " to open it. You get ", el("b", "", "one of these"), ":");
   const rows = el("div", "pk-lines");
   for (const [baseId, evoId] of SUB_LINES) {
     const base = pick(baseId), evo = pick(evoId);
@@ -155,7 +155,7 @@ function side(now) {
   const free = el("div", "pk-mini pk-panel is-free");
   const fc = el("div", "pk-mini-chain");
   FREE_LINE.map(pick).forEach((x, i) => { if (i) fc.append(el("i", "pk-mini-arrow")); fc.append(badgeImg(x.b, "pk-mini-img", 4)); });
-  free.append(el("span", "pk-tag", "Free"), fc, el("div", "pk-mini-how", "Watch 20 min on 3 days"));
+  free.append(el("span", "pk-tag", "Free"), fc, el("div", "pk-mini-how", "Watch here · 20 min, 3 days"));
   const parts = [free];
   if (SHOW_PAID) {
     const sub = el("div", "pk-mini pk-panel is-sub");
@@ -165,7 +165,7 @@ function side(now) {
       r.append(badgeImg(pick(a).b, "pk-mini-img", 4), el("i", "pk-mini-arrow"), badgeImg(pick(c).b, "pk-mini-img", 4));
       rows.append(r);
     }
-    sub.append(el("span", "pk-tag", "Sub"), rows, el("div", "pk-mini-how", "1 sub → Great Ball, random"));
+    sub.append(el("span", "pk-tag", "Sub"), rows, el("div", "pk-mini-how", "1 sub here → Great Ball"));
     parts.push(sub);
   }
   s.replaceChildren(...parts);

@@ -130,7 +130,7 @@ function render() {
   const t = time.length === 1 ? pretty(time[0]) : "the required time";
   $("rsFreePanel").hidden = !free.length;
   $("rsFreeHead").textContent = free.length > 1 ? "Free badges" : "Free badge";
-  $("rsFreePill").textContent = time.length === 1 ? `Watch ${pretty(time[0])}${daily ? " a day" : ""}` : "Watch to earn";
+  $("rsFreePill").textContent = time.length === 1 ? `Watch ${pretty(time[0])}${daily ? " a day" : ""} here` : "Watch here to earn";
   badgeBlock(free, {
     id: "rsFree",
     line: (x) => {
@@ -153,8 +153,8 @@ function render() {
   badgeBlock(paid, { id: "rsPaid", line: () => (n > 1 ? "1 sub each" : "") });
   steps("rsPaidSteps", [
     n > 1
-      ? ["Each new sub or gift sub to a ", el("b", "", name), " streamer unlocks one — ", el("b", "", `${n} subs for all ${n}`), "."]
-      : ["Subscribe or gift a sub to ", el("b", "", `any ${name} streamer`), "."],
+      ? ["Each new sub or gift sub ", el("b", "", "right here"), " unlocks one — ", el("b", "", `${n} subs for all ${n}`), "."]
+      : ["Subscribe or gift a sub ", el("b", "", "right here"), "."],
     ["Tier 1 is enough, ", el("b", "", "Prime doesn't count"), "."],
   ]);
 

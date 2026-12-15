@@ -64,9 +64,9 @@ function gameBadges(now = Date.now()) {
 
 /** "Subscribe (Tier 1) or Gift 1 Tier 1 Sub in DOOM: …" → short how-to line */
 function howTo(b) {
-  if (isSub(b)) return "Sub (Tier 1) or gift 1 sub";
+  if (isSub(b)) return "Sub or gift 1 sub here";
   const t = watchTime(b);
-  return t ? `Watch ${pretty(t)}` : "Watch to earn";
+  return t ? `Watch ${pretty(t)} here` : "Watch here to earn";
 }
 
 /** The badge's own name — or, when it is just the game's name, what it celebrates ("…launch of Slaughter Mode" → Slaughter Mode) */
@@ -118,7 +118,7 @@ function render() {
     const tag = el("div", "dm-tags");
     tag.append(el("span", isSub(b) ? "dm-tag is-sub" : "dm-tag is-free", isSub(b) ? "Sub badge" : "Free badge"), el("span", "dm-tag", "Limited"));
     const how = el("p", "dm-hero-how");
-    how.append(isSub(b) ? "Subscribe " : "Watch ", el("b", "", isSub(b) ? "Tier 1" : pretty(watchTime(b)) || "any stream"), isSub(b) ? " or " : "", ...(isSub(b) ? [el("b", "", "gift one sub"), ` to any ${GAME} streamer.`] : [` of ${GAME}.`]));
+    how.append(isSub(b) ? "Subscribe " : "Watch ", el("b", "", isSub(b) ? "Tier 1" : pretty(watchTime(b)) || "any stream"), isSub(b) ? " or " : "", ...(isSub(b) ? [el("b", "", "gift one sub"), " right here — this stream counts."] : [` of ${GAME}.`]));
     info.append(tag, el("h2", "dm-hero-name", heroName(b)), how, el("div", "dm-hero-line", howTo(b)));
     hero.replaceChildren(sigil, info);
   } else {
@@ -135,8 +135,8 @@ function render() {
 
   // steps
   const subSteps = [
-    ["Open any ", el("b", "", GAME), " stream on Twitch."],
-    ["Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift one sub"), " there — ", el("b", "", "Prime subs don't count"), "."],
+    ["You're in the right place: this stream is in ", el("b", "", GAME), "."],
+    ["Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift one sub"), " right here — ", el("b", "", "Prime subs don't count"), "."],
     ["The badge unlocks right away."],
   ];
   const t = [...new Set(free.map((x) => watchTime(x.b)).filter(Boolean))];

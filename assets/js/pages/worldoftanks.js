@@ -73,9 +73,9 @@ function lastYear(currentIds, now = Date.now()) {
 }
 
 function howTo(b) {
-  if (isSub(b)) return subCount(b) > 1 ? `${subCount(b)} subs or gift subs` : "1 sub or 1 gift sub";
+  if (isSub(b)) return subCount(b) > 1 ? `${subCount(b)} subs or gift subs here` : "1 sub or 1 gift sub here";
   const t = watchTime(b);
-  return t ? `Watch ${pretty(t)}` : "Watch to earn";
+  return t ? `Watch ${pretty(t)} here` : "Watch here to earn";
 }
 
 /* ---------- gun sight around the badge ---------- */
@@ -169,10 +169,10 @@ function render() {
     if (isSub(b)) {
       const n = subCount(b);
       big.append(el("b", "", n > 1 ? `${n} Subs` : "1 Sub"), el("span", "", "or"), el("b", "", n > 1 ? `${n} Gift Subs` : "1 Gift Sub"));
-      small.append("in any ", el("b", "", GAME), " stream · Prime doesn't count");
+      small.append(el("b", "", "Right here"), ": this stream counts · Prime doesn't count");
     } else {
       big.append(el("b", "", `Watch ${pretty(watchTime(b)) || "a stream"}`));
-      small.append("any ", el("b", "", GAME), " stream · logged in to Twitch");
+      small.append(el("b", "", "Right here"), ": just keep watching, logged in");
     }
 
     const name = el("h2", "wt-hero-name", b.title);
@@ -198,7 +198,7 @@ function render() {
     const stat = el("div", "wt-stat");
     if (n > 0) {
       const tier = n < 5000 ? "very rare" : n < 50000 ? "rare" : "common";
-      stat.append(el("b", "", n.toLocaleString("en-US")), ` have it so far · ${tier}`);
+      stat.append(n < 5000 ? "Only " : "", el("b", "", n.toLocaleString("en-US")), ` have it so far · ${tier}`);
     } else if (prev) {
       stat.append("Last year ", el("b", "", Number(prev.userCount).toLocaleString("en-US")), " viewers got it");
     }

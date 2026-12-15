@@ -58,9 +58,9 @@ function gameBadges(now = Date.now()) {
 }
 
 function howTo(b) {
-  if (isSub(b)) return "Sub (Tier 1) or gift 1 sub";
+  if (isSub(b)) return "Sub or gift 1 sub here";
   const t = watchTime(b);
-  return t ? `Watch ${pretty(t)}` : "Watch to earn";
+  return t ? `Watch ${pretty(t)} here` : "Watch here to earn";
 }
 
 /** "ACE COMBAT 8 Tasha" → "Tasha" (the game's name in front is already the page title) */
@@ -165,7 +165,7 @@ function render() {
     const tags = el("div", "ac-tags");
     tags.append(el("span", "ac-tag is-main", isSub(b) ? "Sub badge" : "Free badge"), el("span", "ac-tag", upcoming ? "Coming soon" : "Limited"));
     const how = el("p", "ac-hero-how");
-    if (isSub(b)) how.append("Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift one sub"), ` to any ${SHORT} streamer.`);
+    if (isSub(b)) how.append("Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift one sub"), " right here — this stream counts.");
     else how.append("Watch ", el("b", "", pretty(watchTime(b)) || "any stream"), ` of ${SHORT}.`);
     const meta = el("div", "ac-meta");
     const chip = (k, v) => { const c = el("span", "ac-meta-chip"); c.append(el("small", "", k), el("b", "", v)); return c; };
@@ -189,8 +189,8 @@ function render() {
 
   // briefing
   const subSteps = [
-    ["Open any ", el("b", "", SHORT), " stream on Twitch."],
-    ["Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift one sub"), " there. ", el("b", "", "Prime subs don't count"), "."],
+    ["You're in the right place: this stream is in ", el("b", "", SHORT), "."],
+    ["Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift one sub"), " right here. ", el("b", "", "Prime subs don't count"), "."],
     ["The badge unlocks right away."],
   ];
   const t = [...new Set(free.map((x) => watchTime(x.b)).filter(Boolean))];

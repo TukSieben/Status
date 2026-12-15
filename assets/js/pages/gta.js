@@ -94,7 +94,7 @@ function render() {
   const time = [...new Set(free.map((x) => watchTime(x.b)).filter(Boolean))];
   const daily = free.some((x) => days(x.b) > 0);
   $("vcFreeHead").textContent = free.length ? "Free badges" : "No free badges";
-  $("vcFreePill").textContent = time.length === 1 ? `Watch ${pretty(time[0])}${daily ? " a day" : ""}` : "Watch to earn";
+  $("vcFreePill").textContent = time.length === 1 ? `Watch ${pretty(time[0])}${daily ? " a day" : ""} here` : "Watch here to earn";
   $("vcFreePill").hidden = !free.length;
 
   $("vcCards").replaceChildren(
@@ -146,8 +146,8 @@ function render() {
     const n = subs.length;
     const how =
       n > 1
-        ? `Each new sub or gift sub to a ${GAME} streamer unlocks one — ${n} subs for all ${n}. Prime doesn't count.`
-        : `Subscribe or gift a sub to a ${GAME} streamer. Prime doesn't count.`;
+        ? `Each new sub or gift sub right here unlocks one — ${n} subs for all ${n}. Prime doesn't count.`
+        : `Subscribe or gift a sub right here. Prime doesn't count.`;
     text.append(el("b", "", subs.map((x) => x.b.title).join(", ")), how);
     const row = el("div", "vc-paid-row");
     row.append(icons, text);

@@ -65,9 +65,9 @@ function gameBadges(now = Date.now()) {
 
 /** "Subscribe (Tier 1) or Gift 1 Tier 1 Sub in DOOM: …" → short how-to line */
 function howTo(b) {
-  if (isSub(b)) return "Sub (Tier 1) or gift 1 sub";
+  if (isSub(b)) return "Sub or gift 1 sub here";
   const t = watchTime(b);
-  return t ? `Watch ${pretty(t)}` : "Watch to earn";
+  return t ? `Watch ${pretty(t)} here` : "Watch here to earn";
 }
 
 /** The badge's own name — or, when it is just the game's name, what it celebrates ("…launch of Slaughter Mode" → Slaughter Mode) */
@@ -123,7 +123,7 @@ function render() {
     const tag = el("div", "tp-tags");
     tag.append(el("span", isSub(b) ? "tp-tag is-sub" : "tp-tag is-free", isSub(b) ? "Sub badge" : "Free badge"), el("span", "tp-tag", upcoming ? "Coming soon" : "Limited"));
     const how = el("p", "tp-hero-how");
-    how.append(isSub(b) ? "Subscribe " : "Watch ", el("b", "", isSub(b) ? "Tier 1" : pretty(watchTime(b)) || "any stream"), isSub(b) ? " or " : "", ...(isSub(b) ? [el("b", "", "gift one sub"), ` to any ${GAME} streamer.`] : [` of ${GAME}.`]));
+    how.append(isSub(b) ? "Subscribe " : "Watch ", el("b", "", isSub(b) ? "Tier 1" : pretty(watchTime(b)) || "any stream"), isSub(b) ? " or " : "", ...(isSub(b) ? [el("b", "", "gift one sub"), " right here — this stream counts."] : [` of ${GAME}.`]));
     info.append(tag, el("h2", "tp-hero-name", heroName(b)), how, el("div", "tp-hero-line", howTo(b)));
     hero.replaceChildren(sigil, info);
   } else {
@@ -140,8 +140,8 @@ function render() {
 
   // steps
   const subSteps = [
-    ["Open any ", el("b", "", GAME), " stream on Twitch."],
-    ["Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift one sub"), " there."],
+    ["You're in the right place: this stream is in ", el("b", "", GAME), "."],
+    ["Subscribe ", el("b", "", "Tier 1"), " or ", el("b", "", "gift one sub"), " right here."],
     ["The badge unlocks right away — ", el("b", "", "Prime doesn't count"), "."],
   ];
   const t = [...new Set(free.map((x) => watchTime(x.b)).filter(Boolean))];
