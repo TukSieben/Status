@@ -1,0 +1,13 @@
+{
+ "note": "Emotes that are not in Twitch's global set but anyone can earn for a while. Kept by hand; sync_badges.py does not touch this file. addedAt = launch day (Piñatas went live on all channels Dec 7, 2026; exact time unknown).",
+ "emotes": [
+  {
+   "id": "emotesv2_1a07955f05004c27a67022dab10375d4",
+   "name": "FeelingGoated",
+   "animated": true,
+   "addedAt": "2026-12-07T18:00:00Z",
+   "kind": "pinata",
+   "how": "Piñata reward: everyone in chat gets it for 24 hours when a Piñata breaks (Twitch's default reward emote)"
+  }
+ ]
+}

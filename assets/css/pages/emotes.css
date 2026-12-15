@@ -38,6 +38,7 @@
 .em-tag { font-size: 10px; font-weight: 700; letter-spacing: .05em; padding: 2px 6px; border-radius: 999px; border: 1px solid; }
 .em-tag.is-gif { color: #c4b5fd; background: rgba(167, 139, 250, .1); border-color: rgba(167, 139, 250, .3); }
 .em-tag.is-new { color: var(--green); background: var(--green-bg); border-color: var(--green-line); }
+.em-tag.is-pinata { color: #f9a8d4; background: rgba(244, 114, 182, .12); border-color: rgba(244, 114, 182, .35); }
 .em-tile.is-removed .em-pic img { filter: grayscale(1); opacity: .5; }
 .em-tile.is-removed .em-name { color: var(--text-2); text-decoration: line-through; text-decoration-color: var(--red-line); }
 .em-tile.is-removed .em-meta { color: var(--red); }
