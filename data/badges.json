@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-16T09:11:56Z",
+  "syncedAt": "2026-12-16T09:26:48Z",
   "totalBadges": 640,
   "uniqueSets": 510,
   "trackedOwners": 450,
   "activeNow": 47,
-  "upcoming": 3,
+  "upcoming": 4,
   "badges": [
     {
       "setID": "007-gun-barrel",
@@ -3014,8 +3014,8 @@
       "year": null,
       "userCount": null,
       "percentage": null,
-      "startAt": null,
-      "endAt": null,
+      "startAt": "2026-12-17T05:00:00Z",
+      "endAt": "2026-12-31T07:58:00Z",
       "eventName": "Nioh 3",
       "game": "Nioh 3",
       "objective": "Subscribe (Tier 1) or Gift 1 Tier 1 Sub in Nioh 3",
@@ -3028,7 +3028,7 @@
       "firstSeen": "2026-12-03T02:10:22.570Z",
       "lastUpdated": "2026-12-03T02:22:30Z",
       "isInitialSeed": false,
-      "color": null
+      "color": "#165c83"
     },
     {
       "setID": "civ-vii---test-of-time",
@@ -6421,7 +6421,7 @@
       "alwaysAvailable": false,
       "year": null,
       "userCount": 815200,
-      "percentage": 0.5083,
+      "percentage": 0.5082,
       "startAt": null,
       "endAt": null,
       "eventName": null,
@@ -11092,7 +11092,7 @@
       "alwaysAvailable": true,
       "year": null,
       "userCount": 21732908,
-      "percentage": 13.5498,
+      "percentage": 13.5497,
       "startAt": null,
       "endAt": null,
       "eventName": null,
