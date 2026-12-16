@@ -1,5 +1,5 @@
 {
-"updatedAt":"2026-12-15T15:11:57Z",
+"updatedAt":"2026-12-16T03:11:48Z",
 "source":"PotatBotat API (api.potat.app). Prices are set by PotatBotat.",
 "prices":{
 "007-gun-barrel/1":{
@@ -1145,6 +1145,10 @@
 "skulls-10th-anniversary/1":{
 "cost":"paid",
 "priceUsd":5.99
+},
+"slowbro/1":{
+"cost":"paid",
+"priceUsd":null
 },
 "slowpoke/1":{
 "cost":"paid",
