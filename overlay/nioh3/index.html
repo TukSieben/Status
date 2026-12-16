@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Nioh 3 badge — BadgeStatus</title>
+  <!--
+    Full-screen stream view for the Nioh 3 sub badge (Chijiko, Nioh 10th anniversary) in a yokai-night look:
+    the badge very big in a brushed ensō ring, one short line on how to get it, the badge window (1920 × 1080).
+    Options: ?game=<category> · ?motion=0 · ?cmd=NIOH · ?meme=preview (meme layout with a placeholder)
+    Meme: MEME_NIOH=<file> in the server's .env — the clip gets the big slot, the badge moves into the sidebar.
+  -->
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/base.css?v=24">
+  <link rel="stylesheet" href="/assets/css/pages/nioh3.css?v=1">
+</head>
+<body class="nh-body">
+  <div class="nh-stage" id="stage">
+    <div class="nh-bg" aria-hidden="true">
+      <div class="nh-moon"></div>
+      <div class="nh-mist"></div>
+      <div class="nh-mist is-low"></div>
+      <div class="nh-embers"></div>
+      <div class="nh-embers is-far"></div>
+      <div class="nh-waves"></div>
+    </div>
+
+    <header class="nh-top">
+      <div class="nh-head">
+        <div class="nh-kicker"><span>10th Anniversary</span><i></i><span id="nhState">Standby</span></div>
+        <h1 class="nh-title" id="nhTitle">Nioh 3</h1>
+      </div>
+      <div class="nh-clock nh-plate">
+        <div class="nh-label" id="nhClockLabel">Starts in</div>
+        <div class="nh-clock-time" id="nhClock">--</div>
+        <div class="nh-clock-date" id="nhDate"></div>
+      </div>
+    </header>
+
+    <main class="nh-main" id="nhMain">
+      <div class="nh-meme" id="nhMeme" hidden></div>
+      <section class="nh-panel nh-plate nh-hero" id="nhHero"></section>
+    </main>
+
+    <footer class="nh-foot nh-plate">
+      <div id="nhCmd"></div>
+      <div class="nh-hunters" id="nhHunters"></div>
+      <div class="nh-goal" id="nhGoal"></div>
+      <div class="nh-brand"><img src="/assets/img/logo.png" alt="" width="32" height="32"><span>badgestatus.net</span></div>
+    </footer>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- light unsharp mask: the badge art is only 72 px, shown much bigger -->
+    <filter id="nhSharp" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.6" result="b"/><feComposite in="SourceGraphic" in2="b" operator="arithmetic" k1="0" k2="1.7" k3="-0.7" k4="0"/></filter>
+    <!-- rough ink edge for the ensō -->
+    <filter id="nhBrush" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter>
+  </svg>
+  <script type="module" src="/assets/js/pages/nioh3.js?v=1"></script>
+</body>
+</html>

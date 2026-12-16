@@ -1,0 +1,256 @@
+/* Nioh 3 badge view — yokai night: ink-black sky with a dim blood moon, drifting mist and embers, a faint wave
+   pattern (seigaiha) at the bottom; lacquer panels with gold corner brackets; the badge very big inside a brushed
+   ensō ring with a vermilion seal. Vermilion is the one accent, gold for labels, the badge's own blue as its glow.
+   Shippori Mincho B1 for names, Zen Kaku Gothic New for text. Fixed 1920×1080 stage. Meme mode follows
+   worldoftanks.css. */
+.nh-body { margin: 0; overflow: hidden; min-height: 100vh; background: #0c0a0c; }
+.nh-stage {
+  --paper: #f2ead8; --soft: #cdc3b0; --muted: #8f8676; --dim: #5d564c;
+  --ver: #d6402b; --ver-2: #f0634b; --gold: #d8b25a; --gold-2: #ecd08f; --glow: rgba(42, 143, 208, .5);
+  --line: rgba(216, 178, 90, .14); --line-2: rgba(216, 178, 90, .3);
+  --serif: "Shippori Mincho B1", "Shippori Mincho", Georgia, serif; --text: "Zen Kaku Gothic New", var(--sans);
+  position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden;
+  display: grid; grid-template-rows: 184px minmax(0, 1fr) 86px; padding: 0 64px; box-sizing: border-box;
+  color: var(--paper); font-family: var(--text);
+  background:
+    radial-gradient(ellipse 60% 55% at 28% 58%, rgba(42, 143, 208, .07), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 100% 100%, rgba(214, 64, 43, .1), transparent 70%),
+    linear-gradient(180deg, #0e0b0e 0%, #151014 50%, #0b090b 100%);
+}
+.nh-stage.has-livemark { grid-template-rows: 184px minmax(0, 1fr) 86px 52px; }
+
+/* ---------- background ---------- */
+.nh-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+/* paper grain */
+.nh-bg::before {
+  content: ""; position: absolute; inset: 0; opacity: .5;
+  background:
+    repeating-linear-gradient(0deg, rgba(242, 234, 216, .012) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(242, 234, 216, .01) 0 1px, transparent 1px 4px);
+}
+.nh-moon {
+  position: absolute; right: 250px; top: -170px; width: 560px; height: 560px; border-radius: 50%;
+  background: radial-gradient(circle at 42% 40%, rgba(214, 64, 43, .2), rgba(214, 64, 43, .07) 55%, transparent 70%);
+  box-shadow: 0 0 160px 40px rgba(214, 64, 43, .06);
+}
+.nh-mist {
+  position: absolute; left: -10%; right: -10%; top: 40%; height: 260px; opacity: .5;
+  background:
+    radial-gradient(ellipse 30% 40% at 20% 50%, rgba(205, 195, 176, .07), transparent 70%),
+    radial-gradient(ellipse 25% 35% at 60% 40%, rgba(205, 195, 176, .06), transparent 70%),
+    radial-gradient(ellipse 30% 45% at 90% 60%, rgba(205, 195, 176, .05), transparent 70%);
+}
+.nh-mist.is-low { top: auto; bottom: -40px; height: 320px; opacity: .65; }
+.nh-motion .nh-mist { animation: nh-drift 60s ease-in-out infinite alternate; }
+.nh-motion .nh-mist.is-low { animation-duration: 80s; animation-direction: alternate-reverse; }
+@keyframes nh-drift { to { transform: translateX(6%); } }
+.nh-embers {
+  position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 260px); opacity: .6;
+  background:
+    radial-gradient(circle, rgba(240, 99, 75, .9) 0 1.6px, transparent 2.6px) 40px 60px / 260px 260px,
+    radial-gradient(circle, rgba(236, 208, 143, .8) 0 1.2px, transparent 2.2px) 170px 20px / 260px 260px,
+    radial-gradient(circle, rgba(240, 99, 75, .7) 0 2px, transparent 3px) 210px 170px / 260px 260px,
+    radial-gradient(circle, rgba(236, 208, 143, .6) 0 1.2px, transparent 2px) 100px 210px / 260px 260px;
+}
+.nh-embers.is-far { opacity: .3; transform: scale(.6); transform-origin: 50% 100%; }
+.nh-motion .nh-embers { animation: nh-rise 30s linear infinite; will-change: transform; }
+.nh-motion .nh-embers.is-far { animation: nh-rise-far 50s linear infinite; }
+@keyframes nh-rise { to { transform: translateY(-260px); } }
+@keyframes nh-rise-far { from { transform: scale(.6); } to { transform: scale(.6) translateY(-260px); } }
+/* seigaiha waves at the bottom */
+.nh-waves {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 240px; opacity: .55;
+  --w: rgba(216, 178, 90, .09);
+  background:
+    radial-gradient(circle at 50% 100%, transparent 0 7px, var(--w) 7px 9px, transparent 9px 15px, var(--w) 15px 17px, transparent 17px 23px, var(--w) 23px 25px, transparent 25px 31px, var(--w) 31px 33px, transparent 33px) 0 0 / 66px 33px,
+    radial-gradient(circle at 50% 100%, #0d0a0d 0 33px, transparent 33px) 33px 16.5px / 66px 33px,
+    radial-gradient(circle at 50% 100%, transparent 0 7px, var(--w) 7px 9px, transparent 9px 15px, var(--w) 15px 17px, transparent 17px 23px, var(--w) 23px 25px, transparent 25px 31px, var(--w) 31px 33px, transparent 33px) 33px 16.5px / 66px 33px;
+  -webkit-mask-image: linear-gradient(0deg, #000, transparent);
+  mask-image: linear-gradient(0deg, #000, transparent);
+}
+
+.nh-top, .nh-main, .nh-foot { position: relative; z-index: 1; }
+
+/* ---------- lacquer panels with gold corner brackets ---------- */
+.nh-plate {
+  position: relative; box-sizing: border-box; border-radius: 4px; border: 1px solid rgba(216, 178, 90, .22);
+  background: linear-gradient(165deg, rgba(34, 24, 28, .94) 0%, rgba(22, 16, 19, .95) 55%, rgba(16, 12, 14, .96) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 18px 40px rgba(0, 0, 0, .45);
+}
+.nh-plate::before {
+  --c: linear-gradient(var(--gold), var(--gold));
+  content: ""; position: absolute; inset: 6px; pointer-events: none; opacity: .75;
+  background:
+    var(--c) left top / 22px 2px no-repeat, var(--c) left top / 2px 22px no-repeat,
+    var(--c) right top / 22px 2px no-repeat, var(--c) right top / 2px 22px no-repeat,
+    var(--c) left bottom / 22px 2px no-repeat, var(--c) left bottom / 2px 22px no-repeat,
+    var(--c) right bottom / 22px 2px no-repeat, var(--c) right bottom / 2px 22px no-repeat;
+}
+
+/* ---------- header ---------- */
+.nh-top { display: flex; align-items: center; justify-content: space-between; padding-top: 6px; }
+.nh-kicker { display: flex; align-items: center; gap: 14px; font: 700 17px/1 var(--text); letter-spacing: .3em; text-transform: uppercase; color: var(--ver-2); }
+.nh-kicker i { width: 36px; height: 1px; background: var(--line-2); }
+.nh-kicker span:last-child { display: inline-flex; align-items: center; gap: 10px; color: var(--soft); }
+.nh-kicker span:last-child::before { content: ""; width: 9px; height: 9px; background: var(--ver); transform: rotate(45deg); }
+.nh-stage.is-standby .nh-kicker span:last-child::before { background: var(--gold); }
+.nh-title { margin: 12px 0 0; font: 800 116px/.95 var(--serif); letter-spacing: .04em; text-transform: uppercase; color: var(--paper); white-space: nowrap; text-shadow: 0 4px 0 rgba(0, 0, 0, .45), 0 0 40px rgba(214, 64, 43, .25); }
+
+.nh-clock { padding: 16px 22px 14px; text-align: right; }
+.nh-label { font: 700 15px/1 var(--text); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.nh-clock-time { display: flex; justify-content: flex-end; gap: 8px; margin: 10px 0 8px; }
+.nh-cell {
+  display: flex; flex-direction: column; align-items: center; min-width: 96px; padding: 6px 8px 7px; border-radius: 3px;
+  border: 1px solid rgba(216, 178, 90, .2); background: linear-gradient(180deg, #1c1418, #120d10); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .55);
+}
+.nh-cell b { font: 800 58px/1 var(--serif); color: var(--paper); font-variant-numeric: tabular-nums; }
+.nh-cell small { margin-top: 4px; font: 700 11px/1 var(--text); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+.nh-clock-date { font: 500 15px/1 var(--text); color: var(--muted); letter-spacing: .06em; }
+
+/* ---------- layout: one big panel ---------- */
+.nh-main { display: grid; grid-template-columns: minmax(0, 1fr); padding: 8px 0 24px; min-height: 0; }
+.nh-panel { padding: 28px 32px; }
+
+/* ---------- hero: the badge very big in a brushed ensō ---------- */
+.nh-hero { display: flex; align-items: center; gap: 96px; padding: 30px 72px 30px 132px; }
+.nh-sight { position: relative; flex-shrink: 0; width: 640px; height: 640px; display: grid; place-items: center; }
+.nh-sight::before { content: ""; position: absolute; inset: 18%; border-radius: 50%; background: radial-gradient(circle, var(--glow), transparent 68%); opacity: .55; }
+.nh-enso-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.nh-brush { opacity: .9; }
+.nh-brush path { fill: none; stroke: var(--paper); stroke-linecap: round; }
+.nh-brush path.nh-hair { stroke-opacity: .5; }
+.nh-ring-in { fill: rgba(242, 234, 216, .02); stroke: var(--gold); stroke-opacity: .28; stroke-width: 1.2; }
+.nh-ring-spin { fill: none; stroke: var(--gold); stroke-width: 1.2; stroke-dasharray: 2 9; opacity: .4; transform-origin: 180px 180px; }
+.nh-motion .nh-ring-spin { animation: nh-turn 100s linear infinite; }
+@keyframes nh-turn { to { transform: rotate(360deg); } }
+.nh-hero-img { position: relative; width: 400px; height: 400px; border-radius: 26px; object-fit: contain; filter: url(#nhSharp) drop-shadow(0 18px 26px rgba(0, 0, 0, .65)); }
+.nh-motion .nh-hero-img { animation: nh-float 6s ease-in-out infinite; }
+@keyframes nh-float { 50% { transform: translateY(-8px); } }
+/* vermilion seal stamped on the ring */
+.nh-seal {
+  position: absolute; right: 58px; bottom: 70px; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 10px;
+  font: 800 24px/1 var(--serif); letter-spacing: .08em; text-transform: uppercase; color: #fff4e8; background: var(--ver);
+  box-shadow: inset 0 0 0 4px var(--ver), inset 0 0 0 6px rgba(255, 244, 232, .75), 0 10px 22px rgba(0, 0, 0, .5); transform: rotate(-8deg);
+}
+.nh-stage.is-standby .nh-seal { color: #1a130e; background: var(--gold); box-shadow: inset 0 0 0 4px var(--gold), inset 0 0 0 6px rgba(26, 19, 14, .6), 0 10px 22px rgba(0, 0, 0, .5); }
+
+.nh-hero-info { min-width: 0; flex: 1; }
+.nh-tags { display: flex; gap: 12px; }
+.nh-tag { padding: 8px 18px 7px; border-radius: 3px; font: 700 19px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); border: 1px solid var(--line-2); }
+.nh-tag.is-main { color: #fff4e8; background: var(--ver); border-color: var(--ver); }
+.nh-hero-name { margin: 24px 0 0; max-width: 820px; font: 800 96px/.95 var(--serif); letter-spacing: .03em; text-transform: uppercase; color: var(--paper); text-shadow: 0 4px 0 rgba(0, 0, 0, .4); }
+
+/* the one line that matters */
+.nh-how-big { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 22px; margin-top: 36px; }
+.nh-how-big b { font: 900 84px/.95 var(--text); color: var(--paper); text-transform: uppercase; letter-spacing: .01em; }
+.nh-how-big b:first-child { color: var(--ver-2); }
+.nh-how-big span { font: 700 36px/1 var(--serif); text-transform: uppercase; letter-spacing: .1em; color: var(--gold); }
+.nh-how-small { margin-top: 16px; font-size: 28px; line-height: 1.3; color: var(--soft); }
+.nh-how-small b { color: var(--paper); font-weight: 700; }
+
+/* badge window: a track that fills up over the days, one notch per day */
+.nh-window { margin-top: 44px; max-width: 820px; }
+.nh-window-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.nh-window-head span { font: 700 16px/1 var(--text); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.nh-window-head small { font: 500 18px/1 var(--text); letter-spacing: .04em; color: var(--soft); }
+.nh-track {
+  position: relative; height: 20px; margin-top: 12px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(216, 178, 90, .28);
+  background: #1a1216; box-shadow: inset 0 2px 5px rgba(0, 0, 0, .55);
+}
+.nh-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, #a92e1f, var(--ver) 60%, var(--ver-2)); transition: width .8s ease; }
+.nh-track::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(100% / var(--days, 7) - 2px), rgba(242, 234, 216, .3) calc(100% / var(--days, 7) - 2px) calc(100% / var(--days, 7)));
+}
+.nh-window-ends { display: flex; justify-content: space-between; margin-top: 9px; font: 700 16px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.nh-stat { margin-top: 26px; font: 500 22px/1.2 var(--text); letter-spacing: .02em; color: var(--muted); }
+.nh-stat b { font-weight: 900; color: var(--paper); }
+
+/* several badges */
+.nh-hero.is-grid { display: block; padding: 32px; }
+.nh-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.nh-card { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px; text-align: center; border-radius: 4px; border: 1px solid var(--line); background: rgba(0, 0, 0, .2); }
+.nh-card img { width: 200px; height: 200px; object-fit: contain; filter: url(#nhSharp); }
+.nh-card-name { font: 800 34px/1 var(--serif); text-transform: uppercase; color: var(--paper); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nh-card-how { font-size: 22px; color: var(--soft); }
+.nh-empty { font-size: 34px; color: var(--muted); }
+
+/* ---------- footer ---------- */
+.nh-foot { display: flex; align-items: center; justify-content: space-between; align-self: center; height: 62px; padding: 0 30px; font-size: 22px; color: var(--soft); }
+.nh-foot::before { inset: 5px; }
+.nh-foot b { color: var(--ver-2); font: 900 23px/1 var(--text); letter-spacing: .03em; }
+.nh-hunters { margin-left: auto; --hunt-accent: #f0634b; --hunt-muted: #8f8676; }
+.nh-goal { margin-left: 36px; margin-right: 36px; --goal-accent: #f0634b; --goal-muted: #8f8676; }
+.nh-goal .goal { min-width: 300px; gap: 6px; }
+.nh-goal .goal-num { font-size: 20px; }
+.nh-goal .goal-label { font-size: 13px; }
+.nh-goal .goal-bar { height: 6px; }
+.nh-brand { display: flex; align-items: center; gap: 12px; font-weight: 700; color: var(--paper); }
+.nh-brand img { border-radius: 6px; }
+
+/* entrance */
+.nh-motion .nh-top, .nh-motion .nh-panel, .nh-motion .nh-foot { animation: nh-up .7s cubic-bezier(.2, .7, .2, 1) both; }
+.nh-motion .nh-foot { animation-delay: .2s; }
+@keyframes nh-up { from { transform: translateY(14px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .nh-motion * { animation: none !important; } }
+
+/* =========================================================================================
+   Meme mode — clip 1536 × 864 at stage x 40, y 116 (stream.js MEME_SLOT), drawn by ffmpeg.
+   Nothing sits on the clip; the badge card moves into the 280 px sidebar on the right.
+   ========================================================================================= */
+.nh-meme { display: none; }
+.nh-meme[hidden] { display: none !important; }
+.nh-meme video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nh-stage.has-meme { padding: 0 40px; grid-template-rows: 116px minmax(0, 1fr) 52px; }
+.nh-stage.has-meme.has-livemark { grid-template-rows: 116px minmax(0, 1fr) 52px 44px; }
+
+.nh-stage.has-meme .nh-top { padding-top: 0; }
+.nh-stage.has-meme .nh-kicker { font-size: 13px; gap: 10px; }
+.nh-stage.has-meme .nh-kicker i { width: 22px; }
+.nh-stage.has-meme .nh-kicker span:last-child::before { width: 7px; height: 7px; }
+.nh-stage.has-meme .nh-title { margin-top: 10px; font-size: 70px; }
+
+.nh-stage.has-meme .nh-clock { position: absolute; left: 1560px; top: 116px; width: 280px; height: 116px; padding: 12px 14px; text-align: left; }
+.nh-stage.has-meme .nh-label { font-size: 12px; }
+.nh-stage.has-meme .nh-clock-time { justify-content: flex-start; gap: 6px; margin: 8px 0 6px; }
+.nh-stage.has-meme .nh-cell { flex: 1; min-width: 0; padding: 4px; }
+.nh-stage.has-meme .nh-cell b { font-size: 32px; }
+.nh-stage.has-meme .nh-cell small { font-size: 9px; letter-spacing: .14em; margin-top: 2px; }
+.nh-stage.has-meme .nh-clock-date { font-size: 12px; }
+
+.nh-stage.has-meme .nh-main { grid-template-columns: 1536px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 16px 24px; padding: 0 0 8px; }
+.nh-stage.has-meme .nh-meme { display: block; position: absolute; left: 0; top: 0; width: 1536px; height: 864px; background: #000; box-shadow: 0 0 0 1px rgba(216, 178, 90, .35), 0 0 0 6px rgba(0, 0, 0, .35); }
+.nh-stage.has-meme .nh-plate::before { inset: 4px; }
+
+/* hero → stacked badge card: still the biggest thing in the sidebar */
+.nh-stage.has-meme .nh-hero { grid-column: 2; grid-row: 1; margin-top: 132px; }
+.nh-stage.has-meme .nh-hero:not(.is-grid) { flex-direction: column; text-align: center; gap: 14px; padding: 20px 14px 18px; }
+.nh-stage.has-meme .nh-sight { width: 256px; height: 256px; }
+.nh-stage.has-meme .nh-ring-spin, .nh-stage.has-meme .nh-hair { display: none; }
+.nh-stage.has-meme .nh-hero-img { width: 168px; height: 168px; border-radius: 12px; }
+.nh-stage.has-meme .nh-seal { right: 14px; bottom: 22px; width: 50px; height: 50px; font-size: 13px; border-radius: 6px; }
+.nh-stage.has-meme .nh-tags { justify-content: center; margin-top: 6px; }
+.nh-stage.has-meme .nh-tag { font-size: 13px; padding: 5px 10px 4px; }
+.nh-stage.has-meme .nh-tag:not(.is-main), .nh-stage.has-meme .nh-window { display: none; }
+.nh-stage.has-meme .nh-hero-name { margin-top: 10px; font-size: 34px; line-height: 1.02; }
+.nh-stage.has-meme .nh-how-big { justify-content: center; column-gap: 8px; margin-top: 14px; }
+.nh-stage.has-meme .nh-how-big b { font-size: 30px; }
+.nh-stage.has-meme .nh-how-big span { font-size: 15px; }
+.nh-stage.has-meme .nh-how-small { margin-top: 6px; font-size: 15px; }
+.nh-stage.has-meme .nh-stat { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 15px; }
+.nh-stage.has-meme .nh-hero.is-grid { padding: 12px 14px; }
+.nh-stage.has-meme .nh-cards { grid-template-columns: 1fr 1fr; gap: 6px; }
+.nh-stage.has-meme .nh-card { padding: 8px 4px; gap: 4px; }
+.nh-stage.has-meme .nh-card img { width: 72px; height: 72px; }
+.nh-stage.has-meme .nh-card-name { display: none; }
+.nh-stage.has-meme .nh-card-how { font-size: 11px; }
+
+/* footer + alien (header is free in meme mode) + chat bubbles under the badge card */
+.nh-stage.has-meme .nh-foot { height: 44px; padding: 0 18px; font-size: 17px; }
+.nh-stage.has-meme .nh-foot b { font-size: 18px; }
+.nh-stage.has-meme .px-alien { left: 1764px !important; top: 8px !important; }
+.nh-stage.has-meme .echo-stack { right: 40px !important; left: auto !important; bottom: 118px !important; width: 280px; align-items: stretch; }
+.nh-stage.has-meme .echo-bubble { font-size: 16px; gap: 9px; padding: 7px 14px 7px 7px; overflow: hidden; }
+.nh-stage.has-meme .echo-bubble:not(:last-child) { display: none; }
+.nh-stage.has-meme .echo-av { width: 30px; height: 30px; font-size: 14px; }
+.nh-stage.has-meme .echo-name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }

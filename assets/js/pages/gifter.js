@@ -22,12 +22,23 @@ let badges = [];
 const cdnOf = (id) => ({ image1x: `https://static-cdn.jtvnw.net/badges/v1/${id}/1`, image2x: `https://static-cdn.jtvnw.net/badges/v1/${id}/2`, image4x: `https://static-cdn.jtvnw.net/badges/v1/${id}/3` });
 const PARTNERS = {
   wot: {
-    game: "World of Tanks", short: "WoT", cmd: "WOT",
+    game: "World of Tanks", short: "WoT", cmd: "WOT", tone: "#d23544", tone2: "#ff6b7a",
     badge: { setID: "support-a-streamer-2027", version: "1", title: "Support a Streamer 2027", startAt: "2026-12-14T16:00:00Z", endAt: "2026-12-21T15:59:00Z", ...cdnOf("c36a1cee-b233-4e3a-8850-de5c5b87fd6b") },
+  },
+  nioh: {
+    game: "Nioh 3", short: "Nioh 3", cmd: "NIOH", tone: "#d6402b", tone2: "#f0634b", rounded: true,
+    badge: { setID: "chijiko", version: "1", title: "Chijiko", startAt: "2026-12-17T05:00:00Z", endAt: "2026-12-31T07:58:00Z", ...cdnOf("ec4cdf6c-b33a-4add-b3a5-3300793ea43f") },
   },
 };
 const PARTNER = PARTNERS[(params.get("with") || "").toLowerCase()] || null;
-const MEME_KEY = PARTNER ? PARTNER.cmd : CMD; // the WoT stream keeps its WoT meme (MEME_WOT)
+const MEME_KEY = PARTNER ? PARTNER.cmd : CMD; // the game's stream keeps its meme (MEME_WOT, MEME_NIOH)
+if (PARTNER) {
+  // the partner card + its sidebar row in the game's color; square badge art gets round corners
+  const st = document.getElementById("stage");
+  st.style.setProperty("--partner", PARTNER.tone);
+  st.style.setProperty("--partner-2", PARTNER.tone2);
+  st.classList.toggle("partner-rounded", Boolean(PARTNER.rounded));
+}
 
 function partnerBadge(now) {
   if (!PARTNER) return null;
