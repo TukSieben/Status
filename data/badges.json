@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-17T08:37:15Z",
+  "syncedAt": "2026-12-17T09:07:10Z",
   "totalBadges": 641,
   "uniqueSets": 511,
   "trackedOwners": 454,
   "activeNow": 48,
-  "upcoming": 3,
+  "upcoming": 4,
   "badges": [
     {
       "setID": "007-gun-barrel",
@@ -4147,7 +4147,7 @@
       "alwaysAvailable": false,
       "year": null,
       "userCount": 82753,
-      "percentage": 0.0516,
+      "percentage": 0.0515,
       "startAt": "2026-03-05T14:00:00Z",
       "endAt": "2026-03-20T07:59:59Z",
       "eventName": null,
@@ -7477,7 +7477,7 @@
       "percentage": 0.0068,
       "startAt": "2026-12-04T08:00:00Z",
       "endAt": "2026-12-19T07:58:00Z",
-      "eventName": "Marvel Rivals",
+      "eventName": "Marvel Rivals Jeff",
       "game": "Marvel Rivals",
       "objective": "Subscribe (Tier 1) or Gift 1 Tier 1 Sub in Marvel Rivals",
       "channels": [],
@@ -8258,11 +8258,11 @@
       "year": null,
       "userCount": null,
       "percentage": null,
-      "startAt": null,
-      "endAt": null,
-      "eventName": null,
-      "game": null,
-      "objective": null,
+      "startAt": "2026-12-18T00:00:00Z",
+      "endAt": "2026-12-31T23:59:59Z",
+      "eventName": "Marvel Rivals Frog",
+      "game": "Marvel Rivals",
+      "objective": "Watch 2h in Marvel Rivals",
       "channels": [],
       "image1x": "https://static-cdn.jtvnw.net/badges/v1/4a958ac7-bf67-4c5a-8353-af82a03a5e70/1",
       "image2x": "https://static-cdn.jtvnw.net/badges/v1/4a958ac7-bf67-4c5a-8353-af82a03a5e70/2",
@@ -8272,7 +8272,7 @@
       "firstSeen": "2026-12-17T01:34:28.379Z",
       "lastUpdated": "2026-12-17T01:37:12Z",
       "isInitialSeed": false,
-      "color": null
+      "color": "#d9d079"
     },
     {
       "setID": "marvels-wolverine",
@@ -11119,7 +11119,7 @@
       "alwaysAvailable": true,
       "year": null,
       "userCount": 21957738,
-      "percentage": 13.6784,
+      "percentage": 13.6783,
       "startAt": null,
       "endAt": null,
       "eventName": null,
@@ -11230,56 +11230,10 @@
       "percentage": 0.0013,
       "startAt": "2026-12-16T21:00:00Z",
       "endAt": "2026-12-16T23:54:00Z",
-      "eventName": "Mega Man",
-      "game": "Mega Man",
-      "objective": "Watch 15m in Mega Man (9 eligible channels)",
-      "channels": [
-        {
-          "login": "capcomusa",
-          "displayName": "CapcomUSA",
-          "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/083d29e2-f035-43ca-bb6c-0e2b073414f4-profile_image-300x300.jpg"
-        },
-        {
-          "login": "capcom_germany",
-          "displayName": "Capcom_Germany",
-          "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/12ad2063-4a98-4011-b585-4cfaad9d0e31-profile_image-300x300.png"
-        },
-        {
-          "login": "capcom_es",
-          "displayName": "Capcom_Es",
-          "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/a6109cc8-07b6-4fed-99e9-252c73e169ea-profile_image-300x300.png"
-        },
-        {
-          "login": "karimcheese",
-          "displayName": "KarimCheese",
-          "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/edf9d0a9-c1e6-4cfb-b6af-4bf9757f48cd-profile_image-300x300.png"
-        },
-        {
-          "login": "mcd00dle",
-          "displayName": "mcd00dle",
-          "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/be86f81b-5547-4c3c-be32-2e8384fad9eb-profile_image-300x300.png"
-        },
-        {
-          "login": "whoischelsea",
-          "displayName": "whoischelsea",
-          "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/39149148-66b3-47df-97f6-4a6bbf5b5664-profile_image-300x300.png"
-        },
-        {
-          "login": "scott_falco",
-          "displayName": "Scott_Falco",
-          "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/6233849b-6a7b-4d00-821c-2c48a17d80f3-profile_image-300x300.png"
-        },
-        {
-          "login": "jessecox",
-          "displayName": "JesseCox",
-          "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/ff39d917-629c-4506-b61b-427b5cb7ab3f-profile_image-300x300.png"
-        },
-        {
-          "login": "dechartgames",
-          "displayName": "DechartGames",
-          "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/38f18f73-936f-46d4-a4f4-71995c0deac9-profile_image-300x300.png"
-        }
-      ],
+      "eventName": null,
+      "game": null,
+      "objective": null,
+      "channels": [],
       "image1x": "https://static-cdn.jtvnw.net/badges/v1/411a3fc2-565c-47ca-bfd1-a14850e3d737/1",
       "image2x": "https://static-cdn.jtvnw.net/badges/v1/411a3fc2-565c-47ca-bfd1-a14850e3d737/2",
       "image4x": "https://static-cdn.jtvnw.net/badges/v1/411a3fc2-565c-47ca-bfd1-a14850e3d737/3",
@@ -17105,7 +17059,7 @@
       "alwaysAvailable": false,
       "year": 2026,
       "userCount": 9391,
-      "percentage": 0.0059,
+      "percentage": 0.0058,
       "startAt": "2026-10-14T19:00:00Z",
       "endAt": "2026-11-15T18:59:00Z",
       "eventName": null,
