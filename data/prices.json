@@ -1,5 +1,5 @@
 {
-"updatedAt":"2026-12-17T03:07:07Z",
+"updatedAt":"2026-12-17T15:07:05Z",
 "source":"PotatBotat API (api.potat.app). Prices are set by PotatBotat.",
 "prices":{
 "007-gun-barrel/1":{
@@ -197,6 +197,10 @@
 "chatter-cs-go-2022/1":{
 "cost":null,
 "priceUsd":null
+},
+"chijiko/1":{
+"cost":"paid",
+"priceUsd":5.99
 },
 "civ-vii---test-of-time/1":{
 "cost":"paid",
