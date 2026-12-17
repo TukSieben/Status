@@ -233,7 +233,7 @@ function paintWindow(lead, upcoming, now) {
   const f = Math.min(1, Math.max(0, (now - lead.start) / (lead.end - lead.start)));
   bar.style.width = `${(f * 100).toFixed(2)}%`;
   const total = Math.round((lead.end - lead.start) / 86_400_000);
-  const left = Math.max(0, Math.ceil((lead.end - now) / 86_400_000));
+  const left = Math.min(total, Math.max(0, Math.ceil((lead.end - now) / 86_400_000))); // 14 d 3 h window: never "15 of 14"
   const label = document.querySelector(".nh-window-left");
   if (label) label.textContent = upcoming ? `${total} days · opens ${dateText(lead.start)}` : `${left} of ${total} days left`;
 }
