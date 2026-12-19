@@ -1,5 +1,5 @@
 {
-"updatedAt":"2026-12-17T15:07:05Z",
+"updatedAt":"2026-12-19T03:07:24Z",
 "source":"PotatBotat API (api.potat.app). Prices are set by PotatBotat.",
 "prices":{
 "007-gun-barrel/1":{
@@ -389,6 +389,10 @@
 "enchantedbigboiboxers/1":{
 "cost":"paid",
 "priceUsd":5.99
+},
+"epic-gifter-2026/1":{
+"cost":"paid",
+"priceUsd":null
 },
 "evo-2025/1":{
 "cost":"paid",
@@ -789,6 +793,10 @@
 "marathon-sub-burger/1":{
 "cost":"paid",
 "priceUsd":5.99
+},
+"marvel-rivals-frogjolnir/1":{
+"cost":"free",
+"priceUsd":null
 },
 "marvels-wolverine/1":{
 "cost":"paid",
@@ -1448,6 +1456,14 @@
 },
 "ugly-sweater/1":{
 "cost":"free",
+"priceUsd":null
+},
+"ultimate-gifter-2026/1":{
+"cost":"paid",
+"priceUsd":null
+},
+"ultra-gifter-2026/1":{
+"cost":"paid",
 "priceUsd":null
 },
 "ultramarine/1":{
