@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-19T07:37:27Z",
+  "syncedAt": "2026-12-19T08:07:10Z",
   "totalBadges": 641,
   "uniqueSets": 511,
   "trackedOwners": 454,
-  "activeNow": 49,
+  "activeNow": 45,
   "upcoming": 0,
   "badges": [
     {
@@ -8339,8 +8339,8 @@
       "year": 2026,
       "userCount": 5336,
       "percentage": 0.0033,
-      "startAt": "2026-12-04T08:00:00Z",
-      "endAt": "2026-12-19T07:59:00Z",
+      "startAt": "2026-12-16T21:00:00Z",
+      "endAt": "2026-12-16T23:54:00Z",
       "eventName": "Capcom",
       "game": "Street Fighter 6, RESIDENT EVIL: requiem (+8 categories)",
       "objective": "Subscribe (Tier 1) or Gift 1 Tier 1 Sub in Street Fighter 6, RESIDENT EVIL: requiem (+8 categories)",
@@ -9472,7 +9472,7 @@
       "alwaysAvailable": true,
       "year": null,
       "userCount": 1823918,
-      "percentage": 1.1342,
+      "percentage": 1.1341,
       "startAt": null,
       "endAt": null,
       "eventName": null,
