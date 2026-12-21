@@ -131,7 +131,7 @@
 .mp-motion .mp-side .mp-panel:nth-child(2) { animation-delay: .27s; }
 .mp-motion .mp-foot { animation-delay: .4s; }
 @keyframes mp-up { from { transform: translateY(18px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .mp-motion * { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .mp-motion *, .mp-motion *::before, .mp-motion *::after { animation: none !important; transition: none !important; } }
 
 /* =========================================================================================
    Meme mode — clip 1536 × 864 at stage x 40, y 116 (stream.js MEME_SLOT), drawn by ffmpeg.

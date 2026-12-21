@@ -139,7 +139,7 @@
 .pk-motion .pk-subs { animation-delay: .1s; }
 .pk-motion .pk-older { animation-delay: .2s; }
 @keyframes pk-in { from { transform: translateY(14px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .pk-motion * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .pk-motion *, .pk-motion *::before, .pk-motion *::after { animation: none !important; } }
 
 /* =========================================================================================
    Meme mode — clip 1536 × 864 at stage x 40, y 116 (stream.js MEME_SLOT), drawn by ffmpeg.

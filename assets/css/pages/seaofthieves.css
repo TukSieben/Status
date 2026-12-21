@@ -116,7 +116,7 @@
 .st-motion .st-card:nth-child(2) { animation-delay: .12s; }
 .st-motion .st-foot { animation-delay: .25s; }
 @keyframes st-in { from { transform: translateY(14px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .st-motion * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .st-motion *, .st-motion *::before, .st-motion *::after { animation: none !important; } }
 
 /* =========================================================================================
    Meme mode — clip 1536 × 864 at stage x 40, y 116 (stream.js MEME_SLOT), drawn by ffmpeg.

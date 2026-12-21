@@ -144,7 +144,7 @@
 .ai-motion .ai-side .ai-panel:nth-child(2) { animation-delay: .22s; }
 .ai-motion .ai-foot { animation-delay: .32s; }
 @keyframes ai-up { from { transform: translateY(14px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ai-motion * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ai-motion *, .ai-motion *::before, .ai-motion *::after { animation: none !important; } }
 
 /* =========================================================================================
    Meme mode — clip 1536 × 864 at stage x 40, y 116 (stream.js MEME_SLOT), drawn by ffmpeg.

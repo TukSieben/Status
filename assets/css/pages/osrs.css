@@ -164,7 +164,7 @@
 .rs-clock-time.is-tick { animation: rs-tick .45s cubic-bezier(.2, .7, .2, 1); }
 @keyframes rs-tick { from { transform: translateY(-8px); opacity: .3; } }
 
-@media (prefers-reduced-motion: reduce) { .rs-motion * { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .rs-motion *, .rs-motion *::before, .rs-motion *::after { animation: none !important; transition: none !important; } }
 
 /* bottom strip "THIS IS LIVE · NOT A VOD" */
 .rs-stage.has-livemark { grid-template-rows: 176px 1fr 86px 52px; }

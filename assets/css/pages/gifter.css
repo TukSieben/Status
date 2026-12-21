@@ -187,7 +187,7 @@
 .gf-motion .gf-top, .gf-motion .gf-counter, .gf-motion .gf-foot { animation: gf-up .7s cubic-bezier(.2, .7, .2, 1) both; }
 .gf-motion .gf-foot { animation-delay: .2s; }
 @keyframes gf-up { from { transform: translateY(14px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .gf-motion * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .gf-motion *, .gf-motion *::before, .gf-motion *::after { animation: none !important; } }
 
 /* =========================================================================================
    Meme mode — clip 1536 × 864 at stage x 40, y 116 (stream.js MEME_SLOT), drawn by ffmpeg.

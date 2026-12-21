@@ -131,7 +131,7 @@
 .tp-motion .tp-side .tp-panel:nth-child(2) { animation-delay: .27s; }
 .tp-motion .tp-foot { animation-delay: .4s; }
 @keyframes tp-up { from { transform: translateY(18px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .tp-motion * { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .tp-motion *, .tp-motion *::before, .tp-motion *::after { animation: none !important; transition: none !important; } }
 
 /* =========================================================================================
    Meme mode — clip 1536 × 864 at stage x 40, y 116 (stream.js MEME_SLOT), drawn by ffmpeg.

@@ -159,7 +159,7 @@
 .wt-motion .wt-top, .wt-motion .wt-panel, .wt-motion .wt-foot { animation: wt-up .7s cubic-bezier(.2, .7, .2, 1) both; }
 .wt-motion .wt-foot { animation-delay: .2s; }
 @keyframes wt-up { from { transform: translateY(14px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .wt-motion * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .wt-motion *, .wt-motion *::before, .wt-motion *::after { animation: none !important; } }
 
 /* =========================================================================================
    Meme mode — clip 1536 × 864 at stage x 40, y 116 (stream.js MEME_SLOT), drawn by ffmpeg.

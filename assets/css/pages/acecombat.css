@@ -148,7 +148,7 @@
 .ac-motion .ac-side .ac-panel:nth-child(2) { animation-delay: .22s; }
 .ac-motion .ac-foot { animation-delay: .32s; }
 @keyframes ac-up { from { transform: translateY(14px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ac-motion * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ac-motion *, .ac-motion *::before, .ac-motion *::after { animation: none !important; } }
 
 /* =========================================================================================
    Meme mode — clip 1536 × 864 at stage x 40, y 116 (stream.js MEME_SLOT), drawn by ffmpeg.
