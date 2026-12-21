@@ -441,7 +441,10 @@ function renderDetails() {
     node.alt = `${badge.title} ${size}x`;
     node.addEventListener("error", onImgError);
   }
-  $("bdChatImg").src = img(badge, 1);
+  const chatImg = $("bdChatImg");
+  chatImg.src = img(badge, 1);
+  chatImg.alt = badge.title;
+  chatImg.addEventListener("error", onImgError);
 
   const links = el("span", "bd-links");
   const sdb = el("a", "", "StreamDatabase ↗");
@@ -529,12 +532,45 @@ function renderOther() {
 
 /* ---------- init ---------- */
 
+/* ---------- chat preview controls ---------- */
+
+let chatColor = "#a970ff";
+
+function applyChatPreviewColor() {
+  const userEl = $("bdChatUser");
+  if (userEl) userEl.style.color = chatColor;
+}
+
 for (const btn of document.querySelectorAll(".bd-theme button")) {
   btn.addEventListener("click", () => {
     for (const b of document.querySelectorAll(".bd-theme button")) b.classList.toggle("is-active", b === btn);
-    $("bdPreview").classList.toggle("is-light", btn.dataset.theme === "light");
+    $("bdPreview")?.classList.toggle("is-light", btn.dataset.theme === "light");
   });
 }
+
+const chatNameInput = $("bdChatNameInput");
+if (chatNameInput) {
+  chatNameInput.addEventListener("input", () => {
+    const v = chatNameInput.value.trim().replace(/^@/, "");
+    $("bdChatUser").textContent = v || "badgestatus";
+  });
+}
+
+const chatMsgInput = $("bdChatMsgInput");
+if (chatMsgInput) {
+  chatMsgInput.addEventListener("input", () => {
+    $("bdChatMsg").textContent = chatMsgInput.value.trim() || "looks clean in chat!";
+  });
+}
+
+for (const sw of document.querySelectorAll("#bdSwatches .bd-swatch")) {
+  sw.addEventListener("click", () => {
+    chatColor = sw.dataset.color || "#a970ff";
+    for (const b of document.querySelectorAll("#bdSwatches .bd-swatch")) b.classList.toggle("is-active", b === sw);
+    applyChatPreviewColor();
+  });
+}
+applyChatPreviewColor();
 
 async function init() {
   // /badge/?id=gallica or the static page /badge/gallica/
@@ -586,7 +622,6 @@ async function init() {
       $("footerSync").textContent = `Updated ${localDate(next.syncedAt)}`;
       renderHero();
       renderCalendar();
-  renderCalendar();
       renderWhen();
       renderHow();
       renderDetails();

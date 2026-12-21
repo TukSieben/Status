@@ -2,7 +2,7 @@
 // a ⌘K command palette that finds any page, badge or emote, a live pill with viewers, and a mobile sheet.
 // The static <nav> in every page stays as the no-JS / search engine fallback; this replaces it on load.
 import { el, badgeHref, statusOf } from "./utils.js";
-import { initSoftNav, softGo } from "./softnav.js?v=1";
+import { initSoftNav, softGo } from "./softnav.js?v=2";
 
 /* ---------- design: the "pro" skin is the site's design (html.pro + pro.css). The old preview switch is gone;
    remove what it left in browsers. ---------- */
@@ -52,6 +52,9 @@ const ICON = {
   rarity: "M6.5 4h11l3.5 5-9 11L3 9zM3 9h18M10 4l-1 5 3 11 3-11-1-5",
   emote: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01",
   schedule: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  quiz: "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3",
+  faq: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.8 2.1c-.8.5-1.3 1-1.3 1.9M12 17h.01",
+  user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20a8 8 0 0 1 16 0",
   search: "M10 3a7 7 0 1 0 4.4 12.4L20 21l1-1-5.6-5.6A7 7 0 0 0 10 3z",
   menu: "M4 7h16M4 12h16M4 17h16",
   close: "M6 6l12 12M18 6 6 18",
@@ -78,6 +81,8 @@ const PAGES = [
   { href: "/compare/", label: "Compare", icon: "compare", hint: "Two accounts, side by side" },
   { href: "/emotes/", label: "Emotes", icon: "emote", hint: "Every global emote, click to copy" },
   { href: "/showcase/", label: "Showcase", icon: "showcase", hint: "A picture of your badges" },
+  { href: "/quiz/", label: "Rarity Quiz", icon: "quiz", hint: "Higher / Lower: which badge is rarer?" },
+  { href: "/faq/", label: "FAQ & Guide", icon: "faq", hint: "Prime subs, delays, drops & gifting help" },
   { href: "/#schedule", label: "Schedule", icon: "schedule", hint: "What drops when" },
 ];
 const isActive = (href) => (href === "/" ? PATH === "/" : PATH.startsWith(href.replace(/#.*/, "")) && href !== "/#schedule");
@@ -119,7 +124,7 @@ function ensureSide() {
   if (document.querySelector(".pro-side")) return Promise.resolve();
   return new Promise((resolve) => {
     const s = document.createElement("script");
-    s.src = "/assets/js/lib/side.js?v=1";
+    s.src = "/assets/js/lib/side.js?v=2";
     s.onload = s.onerror = () => resolve();
     document.head.append(s);
   });
@@ -501,6 +506,7 @@ const palette = (() => {
     const now = Date.now();
     const b = badges.filter((x) => !seen.has(x.setID) && seen.add(x.setID)).map((x) => ({
       kind: "Badge", label: x.title, sub: statusOf(x, now) === "active" ? "Live now" : statusOf(x, now) === "upcoming" ? "Coming soon" : x.game || "",
+      game: (x.game || "").toLowerCase(), setID: (x.setID || "").toLowerCase(),
       img: x.image2x || x.image4x, href: badgeHref(x), live: statusOf(x, now) === "active",
     }));
     const e = emotes.map((x) => ({
@@ -520,26 +526,41 @@ const palette = (() => {
     if (i >= 0) return 40 - i;
     // initials: "tpm" → Two Point Museum, "fo" → Fallout …
     const initials = l.split(/[^a-z0-9]+/).filter(Boolean).map((w) => w[0]).join("");
-    return q.length >= 2 && initials.startsWith(q) ? 20 : -1;
+    if (q.length >= 2 && initials.startsWith(q)) return 20;
+    if (it.game && it.game.includes(q)) return 25;
+    if (it.setID && it.setID.includes(q)) return 18;
+    return -1;
   }
 
   function render() {
-    const q = input.value.trim().toLowerCase();
+    const raw = input.value.trim();
+    const q = raw.toLowerCase();
+    const userQuery = raw.startsWith("@") ? raw.slice(1).toLowerCase() : q;
+    const isTwitchUser = /^[a-z0-9_]{2,25}$/.test(userQuery);
+    const userRows = isTwitchUser
+      ? [
+          { kind: "User", label: `Check @${userQuery}`, sub: "Missing & owned badges + watch planner", icon: "user", href: `/badges/?user=${encodeURIComponent(userQuery)}` },
+          { kind: "User", label: `Showcase @${userQuery}`, sub: "Shareable badge collection card", icon: "showcase", href: `/showcase/?user=${encodeURIComponent(userQuery)}` },
+        ]
+      : [];
     const ranked = (index || []).map((it) => [score(it, q), it]).filter(([s]) => s > 0 || (!q && s >= 0))
       .sort((a, b) => b[0] - a[0]).slice(0, q ? 40 : 14).map(([, it]) => it);
-    items = ranked;
+    const groups = raw.startsWith("@") ? ["User", "Page", "Badge", "Emote"] : ["Page", "Badge", "Emote", "User"];
+    const combined = raw.startsWith("@") ? [...userRows, ...ranked] : [...ranked, ...userRows];
+    items = [];
     sel = 0;
-    const groups = ["Page", "Badge", "Emote"];
     list.replaceChildren();
     let n = 0;
     for (const g of groups) {
-      const rows = ranked.filter((x) => x.kind === g);
+      const rows = combined.filter((x) => x.kind === g);
       if (!rows.length) continue;
-      list.append(el("div", "nv-pal-group", g === "Page" ? "Pages" : g === "Badge" ? "Badges" : "Emotes"));
+      list.append(el("div", "nv-pal-group", g === "Page" ? "Pages" : g === "Badge" ? "Badges" : g === "User" ? "Twitch user" : "Emotes"));
       for (const it of rows) {
+        const idx = items.length;
+        items.push(it);
         const r = el("button", "nv-pal-row");
         r.type = "button";
-        r.dataset.i = String(items.indexOf(it));
+        r.dataset.i = String(idx);
         const pic = el("span", "nv-pal-pic");
         if (it.img) { const i = el("img"); i.src = it.img; i.alt = ""; i.loading = "lazy"; pic.append(i); }
         else pic.append(icon(it.icon || "arrow", 16));
@@ -583,7 +604,7 @@ const palette = (() => {
     const box = el("div", "nv-pal-box");
     const head = el("label", "nv-pal-head");
     input = el("input");
-    input.type = "text"; input.placeholder = "Search pages, badges, emotes…"; input.spellcheck = false; input.autocomplete = "off";
+    input.type = "text"; input.placeholder = "Search badges, games, emotes, @user…"; input.spellcheck = false; input.autocomplete = "off";
     head.append(icon("search", 18), input, el("kbd", "", "Esc"));
     list = el("div", "nv-pal-list");
     const foot = el("div", "nv-pal-foot");
@@ -606,7 +627,7 @@ const palette = (() => {
     root.classList.add("is-open");
     document.documentElement.classList.add("nv-lock");
     input.value = "";
-    input.placeholder = "Search pages, badges, emotes…";
+    input.placeholder = "Search badges, games, emotes, @user…";
     render();
     setTimeout(() => input.focus(), 10);
     if (!index) buildIndex().then((x) => { index = x; render(); });
@@ -646,7 +667,7 @@ function sheet() {
       grid.append(a);
     }
     const srch = el("button", "nv-sheet-search"); srch.type = "button";
-    srch.append(icon("search", 16), el("span", "", "Search badges, emotes…"));
+    srch.append(icon("search", 16), el("span", "", "Search badges, games, @user…"));
     srch.addEventListener("click", () => { s.classList.remove("is-open"); palette.open(); });
     box.append(top, srch, grid);
     s.append(box);

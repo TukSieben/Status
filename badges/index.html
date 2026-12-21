@@ -11,6 +11,8 @@
   <meta property="og:url" content="https://badgestatus.net/badges/">
   <link rel="icon" type="image/png" href="/assets/img/logo.png">
   <link rel="apple-touch-icon" href="/assets/img/logo.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0b0c0f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -18,10 +20,10 @@
   <link rel="stylesheet" href="/assets/css/base.css?v=37">
   <link rel="stylesheet" href="/assets/css/components/cards.css?v=30">
   <link rel="stylesheet" href="/assets/css/components/stream.css?v=32">
-  <link rel="stylesheet" href="/assets/css/pages/badges.css?v=34">
+  <link rel="stylesheet" href="/assets/css/pages/badges.css?v=35">
 </head>
 <body>
-  <script src="/assets/js/lib/side.js?v=1"></script>
+  <script src="/assets/js/lib/side.js?v=2"></script>
   <header class="nav">
     <div class="wrap nav-inner">
       <div class="nav-left">
@@ -102,6 +104,9 @@
       <div class="rare-list" id="rareList"></div>
     </section>
 
+    <!-- Watch-time planner for missing free badges (only after a check) -->
+    <section class="watch-plan hidden" id="watchPlan" aria-label="Free badge watch planner"></section>
+
     <!-- AVAILABLE -->
     <section class="section" id="available">
       <div class="section-head">
@@ -134,6 +139,6 @@
   </footer>
 
 
-  <script type="module" src="/assets/js/pages/badges.js?v=42"></script>
+  <script type="module" src="/assets/js/pages/badges.js?v=43"></script>
 </body>
 </html>

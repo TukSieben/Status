@@ -16,6 +16,7 @@ import {
   watchBadges,
   gql,
   normalizeLogin,
+  isFreeBadge,
   URGENT_MS,
 } from "../lib/utils.js";
 import { fetchChannel, earnableOnStream, paintLiveIndicators } from "../lib/twitch.js";
@@ -147,6 +148,117 @@ $("cCopy").addEventListener("click", async () => {
   setTimeout(() => ($("cCopy").textContent = "Copy link"), 1800);
 });
 
+function parseWatchMinutes(b) {
+  const obj = b.objective || "";
+  if (!/\bwatch\b/i.test(obj)) return null;
+  let total = 0;
+  let found = false;
+  const h = obj.match(/(\d+(?:\.\d+)?)\s*h(?:ours?|rs?)?\b/i);
+  if (h) {
+    total += Math.round(Number(h[1]) * 60);
+    found = true;
+  }
+  const m = obj.match(/(\d+)\s*m(?:in(?:utes?|s)?)?\b/i);
+  if (m) {
+    total += Number(m[1]);
+    found = true;
+  }
+  return found && total > 0 ? total : null;
+}
+
+function formatDuration(mins) {
+  if (!mins || mins <= 0) return "";
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  if (h && m) return `${h}h ${m}m`;
+  if (h) return `${h}h`;
+  return `${m}m`;
+}
+
+function twitchCategoryHref(b) {
+  const obj = b.objective || "";
+  const rawGame = String(b.game || "").trim();
+  if (!rawGame || /^any$/i.test(rawGame) || /eligible\s+channels?/i.test(obj)) {
+    return null;
+  }
+  const first = rawGame.replace(/\s*\(.*?\)\s*/g, "").split(",")[0].trim();
+  if (!first) return null;
+  const slug = first
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return slug ? `https://www.twitch.tv/directory/category/${slug}?filter=drops` : null;
+}
+
+function renderWatchPlan(missing) {
+  const box = $("watchPlan");
+  if (!box) return;
+  if (!state.user) {
+    box.classList.add("hidden");
+    return;
+  }
+  const freeMissing = missing.filter(isFreeBadge);
+  box.classList.remove("hidden");
+  if (!freeMissing.length) {
+    box.classList.add("is-done");
+    box.replaceChildren(
+      el("div", "wp-main", ""),
+    );
+    const main = box.firstChild;
+    const text = el("div", "wp-text");
+    text.append(
+      el("div", "wp-title", "All free active badges collected"),
+      el("div", "wp-sub", "Check upcoming drops below or subscribe to our calendar feed for the next free badge.")
+    );
+    main.append(el("span", "wp-dot is-done"), text);
+    return;
+  }
+  box.classList.remove("is-done");
+
+  const timed = freeMissing
+    .map((b) => ({ b, mins: parseWatchMinutes(b), endMs: Date.parse(b.endAt || "") || Infinity }))
+    .sort((a, b) => a.endMs - b.endMs || (a.mins ?? 9999) - (b.mins ?? 9999));
+
+  const totalMins = timed.reduce((sum, x) => sum + (x.mins || 0), 0);
+  const first = timed[0];
+  const watchUrl = twitchCategoryHref(first.b);
+
+  const main = el("div", "wp-main");
+  const text = el("div", "wp-text");
+  const headline = `${freeMissing.length} missing free badge${freeMissing.length === 1 ? "" : "s"}${totalMins > 0 ? ` · ~${formatDuration(totalMins)} watch time total` : ""}`;
+  const sub = el("div", "wp-sub");
+  sub.append(
+    el("span", "", `Start with ${first.b.title}${first.mins ? ` (${formatDuration(first.mins)})` : ""}`),
+  );
+  if (Number.isFinite(first.endMs)) {
+    sub.append(" · ends in ", timerSpan(first.endMs, first.endMs - Date.now() < URGENT_MS ? "is-urgent" : ""));
+  }
+  text.append(el("div", "wp-title", headline), sub);
+  main.append(badgeImg(first.b, "wp-img", 2), text);
+
+  const actions = el("div", "wp-actions");
+  const details = el("a", "wp-btn", "Details");
+  details.href = badgeHref(first.b);
+  actions.append(details);
+  if (watchUrl) {
+    const go = el("a", "wp-btn is-main", "Watch on Twitch ↗");
+    go.href = watchUrl;
+    go.target = "_blank";
+    go.rel = "noopener noreferrer";
+    actions.append(go);
+  } else {
+    const go = el("a", "wp-btn is-main", "How to get it →");
+    go.href = badgeHref(first.b);
+    actions.append(go);
+  }
+
+  box.replaceChildren(main, actions);
+}
+
 function renderRarest() {
   const list = state.user ? rarestOwned() : [];
   $("rareBox").classList.toggle("hidden", !state.user);
@@ -251,6 +363,7 @@ function render() {
   }
 
   renderRarest();
+  renderWatchPlan(missing);
 
   // Grid
   let list = active;

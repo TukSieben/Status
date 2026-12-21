@@ -1,0 +1,24 @@
+{
+  "name": "BadgeStatus — Twitch Badge Tracker",
+  "short_name": "BadgeStatus",
+  "description": "Track active and upcoming Twitch global badges, watch drops, rarity, and missing badges.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0c0f",
+  "theme_color": "#0b0c0f",
+  "icons": [
+    {
+      "src": "/assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

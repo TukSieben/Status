@@ -4,7 +4,7 @@
 // Anything unusual (other pages, errors, old browsers) falls back to a normal page load.
 
 /* Pages that share the same frame (sidebar + bar + main + footer). Themed game pages and overlays load normally. */
-const SOFT_PATH = /^\/(?:|badges\/|archive\/|rarity\/|compare\/|showcase\/|updates\/|emotes\/|badge\/(?:[^/]+\/)?|c\/[^/]+\/)$/;
+const SOFT_PATH = /^\/(?:|badges\/|archive\/|rarity\/|compare\/|showcase\/|updates\/|emotes\/|quiz\/|faq\/|badge\/(?:[^/]+\/)?|c\/[^/]+\/)$/;
 const PAGE_RE = /\/assets\/js\/pages\/[^\s):@]+/;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
