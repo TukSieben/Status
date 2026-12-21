@@ -1,7 +1,7 @@
 // Full-screen view for the Pokémon badges: the Winter Drops Fest evolution lines (Piplup free; Psyduck, Slowpoke and
 // Munchlax from a sub's Great Ball) with how to catch and evolve them, plus the older lines that are still evolving.
 // Same data + meme logic as the other game overlays (arcraiders.js / granturismo.js).
-import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=7";
+import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=8";
 import { startPixelAlien } from "../lib/pixel-alien.js?v=7";
 import { startMeme } from "../lib/meme.js?v=3";
 import { startHunters } from "../lib/hunters.js?v=1";

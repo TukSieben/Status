@@ -1,6 +1,6 @@
 // Full-screen view for the two Sea of Thieves "Festival of Giving" badges (Festive Gift: 2 subs, Festive Skull: 3 subs)
 // side by side, each with how to get it. Same data + meme logic as arcraiders.js / granturismo.js.
-import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=7";
+import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=8";
 import { startPixelAlien } from "../lib/pixel-alien.js?v=7";
 import { startMeme } from "../lib/meme.js?v=3";
 import { startHunters } from "../lib/hunters.js?v=1";

@@ -1,6 +1,7 @@
 // Chat echo: when someone uses a badge command in chat, a small bubble slides in on the stream
-// ("max123 checked !GTA6FREE") and fades out after a few seconds. Reads the channel's chat anonymously
-// (read-only, no login) straight from Twitch, so it works in OBS and in the server stream alike.
+// ("max123 checked !GTA6FREE" + matching badge icons) and fades out after a few seconds. Reads the channel's
+// chat anonymously (read-only, no login) straight from Twitch, so it works in OBS and in the server stream alike.
+// Under prefers-reduced-motion: reduce (server stream), bubbles snap in/out cleanly with 2 repaints instead of animating.
 // URL options: ?echo=0 (off) · ?channel=name (default badgestatus) · ?echodemo=1 (sample bubbles)
 import { gql } from "./utils.js";
 
@@ -17,9 +18,15 @@ const STYLE = `
 .echo-name{font-weight:700}
 .echo-verb{color:var(--echo-muted,#b4b2c9);font-weight:500}
 .echo-cmd{color:var(--echo-accent,#f4a8d0);font-weight:800}
+.echo-icons{display:inline-flex;align-items:center;gap:6px;margin-left:2px;flex-shrink:0}
+.echo-icon{width:26px;height:26px;object-fit:contain;border-radius:4px;display:block}
+.echo-more{font-size:14px;font-weight:700;color:var(--echo-muted,#b4b2c9)}
+.has-meme .echo-icon{width:20px;height:20px}
+.has-meme .echo-more{font-size:12px}
 .echo-bubble.is-big{padding:16px 30px 16px 16px;font-size:28px;background:var(--echo-accent,#f4a8d0);color:#1b1433;border-color:transparent}
 .echo-bubble.is-big .echo-verb{color:#3b2a52}
 .echo-bubble.is-big .echo-av{width:48px;height:48px;background:#1b1433;color:#fff}
+@media (prefers-reduced-motion: reduce){.echo-bubble,.echo-bubble.out{transform:none!important;transition:none!important}}
 `;
 
 const FIXED = new Set(["osrs", "cs2", "lol", "badges", "badge", "next", "ending", "missing", "badgestatus", "activebadges", "nextdrop", "endingsoon", "mybadges", "badgehelp"]);
@@ -27,28 +34,55 @@ const PALETTE = ["#c4b5fd", "#9fe1cb", "#f4c0d1", "#fac775", "#b5d4f4", "#f5c4b3
 const ROMAN = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10 };
 
 const key = (t) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const imgOf = (b) => b?.image2x || b?.image1x || b?.image4x || "";
 
-/** Short campaign commands like the bot makes them (GTA6, GTA6FREE, PAY, WOW, PKMN, …) — good enough to recognise them */
-function aliasKeys(badges) {
-  const out = new Set();
+function currentBadges(badges, now = Date.now()) {
+  const newest = new Map();
+  for (const b of badges || []) {
+    if (!b || b.alwaysAvailable) continue;
+    const end = Date.parse(b.endAt || "");
+    if (Number.isNaN(end) || end <= now) continue;
+    const prev = newest.get(b.setID);
+    if (!prev || (Number(b.version) || 0) > (Number(prev.version) || 0)) newest.set(b.setID, b);
+  }
+  return [...newest.values()];
+}
+
+function addAlias(map, alias, badge) {
+  const k = key(alias);
+  if (!k || !badge) return;
+  let list = map.get(k);
+  if (!list) map.set(k, (list = []));
+  if (!list.some((x) => x.setID === badge.setID)) list.push(badge);
+}
+
+/** Maps short campaign/badge commands (GTA6, PAY, WOW, PKMN, NIOH, GIFTER, …) → matching active/upcoming badges. */
+function buildCommandIndex(badges) {
+  const map = new Map();
   const base = (t) => String(t || "").replace(/\s*\((subscribe|watch|sub)\)\s*$/i, "").trim();
   const now = Date.now();
   const groups = new Map();
-  for (const b of badges) {
+  for (const b of badges || []) {
     const end = Date.parse(b.endAt || "");
     if (Number.isNaN(end) || end <= now - 86_400_000) continue;
-    out.add(key(b.title));
-    out.add(key(b.setID));
+    addAlias(map, b.title, b);
+    addAlias(map, b.setID, b);
     const pokemon = /pok[eé]mon|^evolution for /i.test(b.eventName || "");
+    const gifter = /bonus round/i.test(b.eventName || "") && /gifter/i.test(b.title || "");
+    if (gifter) {
+      addAlias(map, "gifter", b);
+      addAlias(map, "bonusround", b);
+      addAlias(map, "giftcounter", b);
+    }
     const game = (b.game && !/[,(]/.test(base(b.game)) ? base(b.game) : base(b.eventName)) || b.title;
     const name = pokemon ? "pokemon" : base(b.eventName) || game;
-    const g = groups.get(name) || { game, pokemon, titles: new Set() };
-    g.titles.add(b.title);
+    const g = groups.get(name) || { game, pokemon, badges: [] };
+    g.badges.push(b);
     groups.set(name, g);
   }
   for (const g of groups.values()) {
     if (g.pokemon) {
-      out.add("pkmn");
+      for (const b of g.badges) addAlias(map, "pkmn", b);
       continue;
     }
     const words = g.game.toLowerCase().match(/[a-z0-9]+/g) || [];
@@ -57,16 +91,23 @@ function aliasKeys(badges) {
     const head = num ? words.slice(0, -1) : words;
     if (head.length >= 2) {
       const ini = head.map((w) => w[0]).join("") + num;
-      out.add(ini);
-      out.add(ini + "free");
+      for (const b of g.badges) {
+        addAlias(map, ini, b);
+        addAlias(map, ini + "free", b);
+      }
     }
     const colon = /^([A-Za-z0-9]{3,}):/.exec(g.game)?.[1];
-    if (colon) out.add(colon.toLowerCase());
-    if (head[0]) out.add(head[0].slice(0, 3));
-    for (const t of g.titles) out.add(key(t.replace(/^the\s+/i, "")).replace(/([a-z])\d+$/, "$1"));
+    if (colon) for (const b of g.badges) addAlias(map, colon, b);
+    if (head[0]) {
+      const short = head[0].slice(0, 3);
+      for (const b of g.badges) {
+        addAlias(map, short, b);
+        if (head[0].length >= 4) addAlias(map, head[0], b);
+      }
+    }
+    for (const b of g.badges) addAlias(map, key(b.title.replace(/^the\s+/i, "")).replace(/([a-z])\d+$/, "$1"), b);
   }
-  out.delete("");
-  return out;
+  return map;
 }
 
 /* Profile pictures (public Twitch data), cached per user */
@@ -84,8 +125,43 @@ export function avatarOf(login) {
   }
   return avatars.get(k);
 }
-/** Waits at most `ms` for the picture so a bubble is never late */
-const within = (p, ms) => Promise.race([p, new Promise((r) => setTimeout(() => r(null), ms))]);
+
+/* Missing badges lookup (cached 60 s per user, public Twitch data) */
+const missingCache = new Map();
+function missingBadgesOf(login, badges) {
+  const k = String(login || "").toLowerCase();
+  if (!k) return Promise.resolve([]);
+  const hit = missingCache.get(k);
+  if (hit && Date.now() - hit.at < 60_000) return hit.p;
+  const now = Date.now();
+  const active = currentBadges(badges, now).filter((b) => {
+    const start = Date.parse(b.startAt || "");
+    return Number.isNaN(start) || start <= now;
+  });
+  const p = gql("query($l:String!){channelViewer(channelLogin:$l,userLogin:$l){earnedBadges{setID}}}", { l: k })
+    .then((d) => {
+      const owned = new Set((d?.channelViewer?.earnedBadges || []).map((x) => x.setID));
+      return active.filter((b) => !owned.has(b.setID)).sort((a, b) => Date.parse(a.endAt) - Date.parse(b.endAt));
+    })
+    .catch(() => []);
+  missingCache.set(k, { at: Date.now(), p });
+  return p;
+}
+
+/** Waits at most `ms` for async metadata so a bubble is never late */
+const within = (p, ms, fallback = null) => Promise.race([p, new Promise((r) => setTimeout(() => r(fallback), ms))]);
+
+function packIcons(list, max = 3) {
+  const seen = new Set();
+  const unique = [];
+  for (const b of list || []) {
+    const src = imgOf(b);
+    if (!src || seen.has(b.setID)) continue;
+    seen.add(b.setID);
+    unique.push(src);
+  }
+  return { icons: unique.slice(0, max), extra: Math.max(0, unique.length - max) };
+}
 
 /**
  * onFollow(name, login) is called when the bot thanks a new follower in chat ("Welcome X, thanks for the follow").
@@ -105,19 +181,54 @@ export function startChatEcho(host, { position = { right: 64, bottom: 120 }, get
   Object.assign(stack.style, Object.fromEntries(Object.entries(position).map(([k, v]) => [k, `${v}px`])));
   host.append(stack);
 
-  let known = new Set();
+  let cmdIndex = new Map();
   let knownAt = 0;
   const commands = () => {
     if (Date.now() - knownAt > 60_000) {
-      known = aliasKeys(getBadges() || []);
+      cmdIndex = buildCommandIndex(getBadges() || []);
       knownAt = Date.now();
     }
-    return known;
+    return cmdIndex;
   };
+
+  async function resolveIcons(k, rawText, login) {
+    const all = getBadges() || [];
+    const now = Date.now();
+    if (k === "missing") {
+      const target = String(rawText).trim().split(/\s+/)[1]?.replace(/^@/, "") || login;
+      const missing = await within(missingBadgesOf(target, all), 1200, []);
+      return packIcons(missing, 3);
+    }
+    if (k === "ending" || k === "endingsoon") {
+      const active = currentBadges(all, now)
+        .filter((b) => { const s = Date.parse(b.startAt || ""); return Number.isNaN(s) || s <= now; })
+        .sort((a, b) => Date.parse(a.endAt) - Date.parse(b.endAt));
+      return packIcons(active, 3);
+    }
+    if (k === "next" || k === "nextdrop") {
+      const upcoming = currentBadges(all, now)
+        .filter((b) => Date.parse(b.startAt || "") > now)
+        .sort((a, b) => Date.parse(a.startAt) - Date.parse(b.startAt));
+      return packIcons(upcoming, 3);
+    }
+    if (k === "badges" || k === "activebadges") {
+      const active = currentBadges(all, now)
+        .filter((b) => { const s = Date.parse(b.startAt || ""); return Number.isNaN(s) || s <= now; })
+        .sort((a, b) => (Date.parse(b.startAt || 0) || 0) - (Date.parse(a.startAt || 0) || 0));
+      return packIcons(active, 3);
+    }
+    if (k === "badge") {
+      const arg = key(String(rawText).trim().replace(/^!badge\s+/i, ""));
+      if (arg && commands().has(arg)) return packIcons(commands().get(arg), 3);
+      return { icons: [], extra: 0 };
+    }
+    if (commands().has(k)) return packIcons(commands().get(k), 3);
+    return { icons: [], extra: 0 };
+  }
 
   const recent = new Map(); // "user|cmd" → time (no repeats within 15 s)
   const counted = new Map();
-  async function show(name, cmd, color, login, { verb = "checked", big = false, hold = 6000, picture = "" } = {}) {
+  async function show(name, cmd, color, login, { verb = "checked", big = false, hold = 6000, picture = "", icons = [], extra = 0 } = {}) {
     const id = `${name.toLowerCase()}|${cmd.toLowerCase()}|${verb}`;
     if (Date.now() - (recent.get(id) || 0) < 15_000) return;
     recent.set(id, Date.now());
@@ -140,13 +251,34 @@ export function startChatEcho(host, { position = { right: 64, bottom: 120 }, get
     const c = Object.assign(document.createElement("span"), { className: "echo-cmd", textContent: cmd });
     b.append(av, n, v);
     if (cmd) b.append(c);
+    if (icons.length) {
+      const strip = document.createElement("span");
+      strip.className = "echo-icons";
+      for (const src of icons) {
+        const im = document.createElement("img");
+        im.className = "echo-icon";
+        im.src = src;
+        im.alt = "";
+        im.onerror = () => im.remove();
+        strip.append(im);
+      }
+      if (extra > 0) strip.append(Object.assign(document.createElement("span"), { className: "echo-more", textContent: `+${extra}` }));
+      b.append(strip);
+    }
     if (big) b.classList.add("is-big");
     stack.append(b);
-    requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add("in")));
-    setTimeout(() => {
-      b.classList.add("out");
-      setTimeout(() => b.remove(), 750);
-    }, hold);
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (reduced) {
+      // Server stream: snap in and out (2 repaints total instead of 25+ transition frames).
+      b.classList.add("in");
+      setTimeout(() => b.remove(), hold);
+    } else {
+      requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add("in")));
+      setTimeout(() => {
+        b.classList.add("out");
+        setTimeout(() => b.remove(), 750);
+      }, hold);
+    }
     while (stack.children.length > 3) stack.firstChild.remove();
   }
 
@@ -177,11 +309,15 @@ export function startChatEcho(host, { position = { right: 64, bottom: 120 }, get
       counted.set(id, Date.now()); // same command again within 15 s doesn't count twice
       onCommand(name, login || name, `!${shown}`, k);
     }
-    if (enabled) show(name, `!${shown}`, color, login);
+    if (enabled) {
+      resolveIcons(k, text, login || name)
+        .then(({ icons, extra }) => show(name, `!${shown}`, color, login, { icons, extra }))
+        .catch(() => show(name, `!${shown}`, color, login));
+    }
   }
 
   if (enabled && params.get("echodemo") === "1") {
-    const demo = [["tuk7", "!GTA6FREE"], ["badgestatus", "!next"], ["max123", "!PAY"], ["vicecity_fan", "!GTA6"], ["noah", "!badges"]];
+    const demo = [["tuk7", "!NIOH"], ["badgestatus", "!next"], ["max123", "!GIFTER"], ["vicecity_fan", "!ending"], ["noah", "!badges"]];
     let i = 0;
     setInterval(() => {
       const [n, t] = demo[i++ % demo.length];

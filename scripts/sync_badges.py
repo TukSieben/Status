@@ -46,6 +46,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 BADGES_PATH = DATA_DIR / "badges.json"
 CHANGELOG_PATH = DATA_DIR / "changelog.json"
+DROPS_ICS_PATH = DATA_DIR / "drops.ics"
 EMOTES_PATH = DATA_DIR / "emotes.json"
 PRICES_PATH = DATA_DIR / "prices.json"
 COLLECTION_TEMPLATE = ROOT_DIR / "collection" / "index.html"
@@ -953,6 +954,7 @@ def main() -> None:
     write_collection_pages(next_badges)
     write_badge_pages(next_badges)
     write_sitemap(next_badges)
+    write_drops_ics(next_badges, now_dt)
 
     print(
         f"Synced {len(next_badges)} badges ({unique_sets} sets). "
@@ -1130,6 +1132,110 @@ def write_sitemap(badges: list[dict[str, Any]]) -> None:
     if not target.exists() or target.read_text(encoding="utf-8") != xml:
         target.write_text(xml, encoding="utf-8", newline="\n")
     print(f"Sitemap: {len(urls)} pages")
+
+
+def _ics_esc(text: str) -> str:
+    return (
+        str(text or "")
+        .replace("\\", "\\\\")
+        .replace(";", "\\;")
+        .replace(",", "\\,")
+        .replace("\r\n", "\\n")
+        .replace("\n", "\\n")
+        .replace("\r", "\\n")
+    )
+
+
+def _ics_dt(dt: datetime) -> str:
+    return dt.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
+
+def _ics_fold(line: str) -> str:
+    """Fold RFC 5545 content lines longer than 75 chars (UTF-8 safe)."""
+    if len(line) <= 75:
+        return line
+    out: list[str] = []
+    cur = ""
+    limit = 75
+    for ch in line:
+        if len((cur + ch).encode("utf-8")) > limit:
+            out.append(cur)
+            cur = " " + ch
+            limit = 75
+        else:
+            cur += ch
+    if cur:
+        out.append(cur)
+    return "\r\n".join(out)
+
+
+def write_drops_ics(badges: list[dict[str, Any]], now_dt: datetime) -> None:
+    """Generate subscribable data/drops.ics with active and upcoming Twitch badge drops."""
+    items: list[tuple[datetime, datetime, str, dict[str, Any]]] = []
+    for sid, b in newest_per_set(badges).items():
+        if b.get("alwaysAvailable"):
+            continue
+        end_dt = parse_dt(b.get("endAt"))
+        if not end_dt or end_dt <= now_dt:
+            continue
+        start_dt = parse_dt(b.get("startAt")) or (end_dt - timedelta(hours=1))
+        items.append((start_dt, end_dt, sid, b))
+    items.sort(key=lambda t: (t[0], t[1], t[2]))
+
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//BadgeStatus//Twitch Badge Drops//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:Twitch Badge Drops — BadgeStatus",
+        "X-WR-CALDESC:Active and upcoming Twitch global badge drops from badgestatus.net",
+        "REFRESH-INTERVAL;VALUE=DURATION:PT1H",
+        "X-PUBLISHED-TTL:PT1H",
+    ]
+    fallback_stamp = datetime(2026, 1, 1, 0, 0, 0, tzinfo=timezone.utc)
+    for start_dt, end_dt, sid, b in items:
+        title = (b.get("title") or sid).strip()
+        cost_label = "Paid" if b.get("cost") == "paid" else "Free"
+        summary = f"{title} ({cost_label} Twitch Badge)"
+        game = (b.get("game") or b.get("eventName") or "").strip()
+        how = (b.get("objective") or b.get("description") or "").strip()
+        url = f"{SITE}/badge/{sid}/" if SAFE_ID.match(sid) else f"{SITE}/badge/?id={urllib.parse.quote(sid)}"
+        desc_parts = []
+        if game:
+            desc_parts.append(f"{game} — {how}" if how else game)
+        elif how:
+            desc_parts.append(how)
+        desc_parts.append(f"Details: {url}")
+        description = "\n\n".join(desc_parts)
+        stamp_dt = parse_dt(b.get("lastUpdated")) or parse_dt(b.get("firstSeen")) or parse_dt(b.get("startAt")) or fallback_stamp
+        uid = f"{sid}-{start_dt.strftime('%Y%m%d')}@badgestatus.net"
+
+        lines += [
+            "BEGIN:VEVENT",
+            f"UID:{uid}",
+            f"DTSTAMP:{_ics_dt(stamp_dt)}",
+            f"DTSTART:{_ics_dt(start_dt)}",
+            f"DTEND:{_ics_dt(end_dt)}",
+            f"SUMMARY:{_ics_esc(summary)}",
+            f"DESCRIPTION:{_ics_esc(description)}",
+            f"URL:{url}",
+        ]
+        if start_dt > now_dt:
+            lines += [
+                "BEGIN:VALARM",
+                "TRIGGER:-PT15M",
+                "ACTION:DISPLAY",
+                f"DESCRIPTION:{_ics_esc(summary + ' starts in 15 minutes')}",
+                "END:VALARM",
+            ]
+        lines.append("END:VEVENT")
+    lines.append("END:VCALENDAR")
+
+    ics_text = "\r\n".join(_ics_fold(line) for line in lines) + "\r\n"
+    if not DROPS_ICS_PATH.exists() or DROPS_ICS_PATH.read_bytes().decode("utf-8") != ics_text:
+        DROPS_ICS_PATH.write_bytes(ics_text.encode("utf-8"))
+    print(f"Calendar feed: {len(items)} drops")
 
 
 def html_escape(text: str) -> str:

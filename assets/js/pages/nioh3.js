@@ -2,7 +2,7 @@
 // mist, the badge very big inside a brushed ensō ring with a vermilion seal, one short line on how to get it, the
 // badge window, and the owner count of the last Nioh 3 badge until this one's is in. Same data + meme logic as
 // worldoftanks.js.
-import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=7";
+import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=8";
 import { startPixelAlien } from "../lib/pixel-alien.js?v=7";
 import { startMeme } from "../lib/meme.js?v=3";
 import { startHunters } from "../lib/hunters.js?v=1";

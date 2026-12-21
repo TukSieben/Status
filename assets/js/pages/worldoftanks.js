@@ -1,7 +1,7 @@
 // Full-screen badge view for the World of Tanks "Support a Streamer" sub badge (Holiday Ops) in a winter-armor look:
 // the badge very big inside a gun sight, one short line on how to get it, the 7-day badge window, and last year's
 // owner count until this year's is in. Same data + meme logic as the other game overlays (acecombat.js).
-import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=7";
+import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=8";
 import { startPixelAlien } from "../lib/pixel-alien.js?v=7";
 import { startMeme } from "../lib/meme.js?v=3";
 import { startHunters } from "../lib/hunters.js?v=1";
