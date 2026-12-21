@@ -86,7 +86,7 @@
 
   // Start loading the shared scripts and the badge data right away instead of one after another
   // (keep these versions in step with background.js / nav.js imports).
-  var MODS = ["background.js?v=34", "nav.js?v=9", "softnav.js?v=3", "utils.js", "fx.js?v=3", "seasonal.js?v=1", "twitch.js"];
+  var MODS = ["background.js?v=34", "nav.js?v=10", "softnav.js?v=4", "utils.js", "fx.js?v=3", "seasonal.js?v=1", "twitch.js"];
   for (var m = 0; m < MODS.length; m++) {
     var l = document.createElement("link");
     l.rel = "modulepreload";

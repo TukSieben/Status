@@ -160,6 +160,8 @@ async function go(url, { push = true, y = null } = {}) {
     currentPage = scriptKey(next); // from here on, the old page's timers and listeners are dead
     stopOldPage();
     document.title = doc.title;
+    if (doc.body.dataset.game) document.body.dataset.game = doc.body.dataset.game;
+    else delete document.body.dataset.game;
     for (const sel of ['meta[name="description"]', 'link[rel="canonical"]']) {
       const a = document.head.querySelector(sel), b = doc.head.querySelector(sel);
       if (a && b) a.replaceWith(b.cloneNode(true));

@@ -2,7 +2,7 @@
 // a ⌘K command palette that finds any page, badge or emote, a live pill with viewers, and a mobile sheet.
 // The static <nav> in every page stays as the no-JS / search engine fallback; this replaces it on load.
 import { el, badgeHref, statusOf } from "./utils.js";
-import { initSoftNav, softGo } from "./softnav.js?v=3";
+import { initSoftNav, softGo } from "./softnav.js?v=4";
 
 /* ---------- design: the "pro" skin is the site's design (html.pro + pro.css). The old preview switch is gone;
    remove what it left in browsers. ---------- */

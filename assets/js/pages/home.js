@@ -141,9 +141,28 @@ function render() {
   $("startingList").replaceChildren(...(rows.length ? rows : [emptyNote("No upcoming badges announced yet.")]));
 }
 
+function collectionGroup(b) {
+  const clean = (t) => String(t || "").replace(/\s*\((subscribe|watch|sub)\)\s*$/i, "").trim();
+  const g = clean(b.game);
+  if (g && g !== "Any" && !/[,(]/.test(g)) return g;
+  const e = clean(b.eventName);
+  return e && e !== "Any" ? e : "";
+}
+
+function collectionSlug(name) {
+  return String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
 function drawSchedule() {
   renderSchedule($("scheduleRoot"), badges, {
-    href: (ev) => badgeHref(ev.badges[0]),
+    href: (ev) => {
+      if (ev.badges.length >= 2) {
+        const group = collectionGroup(ev.badges[0]);
+        const slug = collectionSlug(group);
+        if (slug) return `/c/${slug}/`;
+      }
+      return badgeHref(ev.badges[0]);
+    },
   });
 }
 

@@ -2,18 +2,20 @@
 // and the final badge you get for all of them. Optional check of a Twitch name (not stored).
 // /collection/?game=Grand%20Theft%20Auto%20VI · /gta6/ is preset for GTA VI.
 import "../lib/background.js?v=34";
-import { $, el, badgeImg, badgeHref, loadBadges, watchBadges, gql, normalizeLogin, extractUuid } from "../lib/utils.js";
+import { $, el, badgeImg, badgeHref, loadBadges, watchBadges, formatDate, gql, normalizeLogin, extractUuid } from "../lib/utils.js";
 import { fetchChannel, earnableOnStream, paintLiveIndicators } from "../lib/twitch.js";
 import { syncLiveEmbed } from "../lib/live-embed.js?v=1";
 
 const params = new URLSearchParams(location.search);
-const GAME = (params.get("game") || document.body.dataset.game || "").trim();
+const PATH_SLUG = decodeURIComponent(location.pathname.match(/^\/c\/([^/]+)\/?$/)?.[1] || "").toLowerCase();
+const slugOf = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+let GAME = (params.get("game") || document.body.dataset.game || "").trim();
 
 /** Rewards Twitch announced next to the badges (not in the badge data) */
 const EXTRAS = {
   "grand theft auto vi": { emotes: ["BustedPlz", "DinoBusted", "SabaBusted"], short: "GTA VI" },
 };
-const extra = EXTRAS[GAME.toLowerCase()] || { emotes: [] };
+const getExtra = (name) => EXTRAS[String(name || "").toLowerCase()] || { emotes: [] };
 
 let badges = [];
 const owned = { user: null, setIDs: new Set(), uuids: new Set() };
@@ -38,13 +40,36 @@ const dateText = (ms) =>
 
 function gameBadges() {
   const g = GAME.toLowerCase();
+  const slug = PATH_SLUG || slugOf(GAME);
+  if (!g && !slug) return [];
   const bySet = new Map();
   for (const b of badges) {
-    if (base(b.game) !== g && base(b.eventName) !== g) continue;
+    const bg = base(b.game);
+    const be = base(b.eventName);
+    const match = g
+      ? bg === g || be === g
+      : Boolean(slug && (slugOf(bg) === slug || slugOf(be) === slug));
+    if (!match) continue;
     const prev = bySet.get(b.setID);
     if (!prev || Number(b.version) > Number(prev.version)) bySet.set(b.setID, b);
   }
-  return [...bySet.values()].filter((b) => Date.parse(b.endAt || "") > Date.now() - 3 * 86_400_000);
+  const active = [...bySet.values()].filter((b) => Date.parse(b.endAt || "") > Date.now() - 3 * 86_400_000);
+  if (!GAME && active.length) {
+    const first = active[0];
+    const cleanGame = String(first.game || "").replace(/\s*\((subscribe|watch|sub)\)\s*$/i, "").trim();
+    GAME = cleanGame && !/[,(]/.test(cleanGame) && !/^any$/i.test(cleanGame)
+      ? cleanGame
+      : String(first.eventName || "").replace(/\s*\((subscribe|watch|sub)\)\s*$/i, "").trim() || slug;
+  }
+  return active;
+}
+
+function paidHow(b) {
+  const lv = String(b.description || "").match(/Level\s+(\d+)\s+on\s+a\s+streamer\S*\s+Gifting Counter/i)?.[1];
+  if (lv) return `Gifting Counter · Level ${lv}`;
+  const n = Number(String(b.objective || "").match(/(\d+)\s*x\s*tier\s*1/i)?.[1] || String(b.objective || "").match(/gift\s+(\d+)/i)?.[1] || 0);
+  if (n > 1) return `${n} subs or gift subs`;
+  return "1 new sub or gift sub";
 }
 
 function card(b, how, step) {
@@ -75,14 +100,24 @@ function render() {
   const final = list.find(isFinal);
   const watch = list.filter((b) => b !== final && !isSub(b)).sort((a, b) => days(a) - days(b) || a.title.localeCompare(b.title));
   const subs = list.filter((b) => b !== final && isSub(b)).sort((a, b) => a.title.localeCompare(b.title));
+  const extra = getExtra(GAME);
   const total = watch.length + subs.length + extra.emotes.length;
   const short = extra.short || GAME;
+  const isAny = list.every((b) => /^any$/i.test(String(b.game || "").trim()));
+  const isMultiCat = !isAny && list.some((b) => /[,(]/.test(String(b.game || "")));
+  const isGifter = list.some((b) => /Gifting Counter/i.test(b.description || ""));
+  const wText = `${watch.length} free badge${watch.length === 1 ? "" : "s"}`;
+  const sText = `${subs.length} paid badge${subs.length === 1 ? "" : "s"}`;
 
   document.title = `${GAME} badges — BadgeStatus`;
   $("coTitle").textContent = GAME;
   $("coSub").textContent = final
-    ? `${total} rewards: ${watch.length} free badges for watching, ${subs.length} badges${extra.emotes.length ? ` and ${extra.emotes.length} emotes` : ""} for subs. Collect all of them for the ${final.title}.`
-    : `${watch.length} free badges for watching${subs.length ? ` and ${subs.length} for subs` : ""}.`;
+    ? `${total} rewards: ${wText} for watching, ${sText}${extra.emotes.length ? ` and ${extra.emotes.length} emotes` : ""} for subs. Collect all of them for the ${final.title}.`
+    : watch.length && subs.length
+      ? `${wText} for watching and ${sText} for subs or gifting.`
+      : watch.length
+        ? `${wText} for watching.`
+        : `${sText} for subs or gifting.`;
 
   const end = Math.min(...list.map((b) => Date.parse(b.endAt || "") || Infinity));
   const time = $("coTime");
@@ -123,8 +158,8 @@ function render() {
 
   // sub badges + emotes
   $("coSubSec").classList.toggle("hidden", !subs.length && !extra.emotes.length);
-  $("coSubPill").textContent = subs.length > 1 ? `1 sub = 1 badge${extra.emotes.length ? " + 1 emote" : ""}` : "Paid";
-  $("coSubs").replaceChildren(...subs.map((b) => card(b, "1 new sub or gift sub")));
+  $("coSubPill").textContent = isGifter ? "Gifting Counter" : subs.length > 1 ? `Paid${extra.emotes.length ? " + emotes" : ""}` : "Paid";
+  $("coSubs").replaceChildren(...subs.map((b) => card(b, paidHow(b))));
   const em = $("coEmotes");
   em.classList.toggle("hidden", !extra.emotes.length);
   em.replaceChildren(
@@ -134,9 +169,18 @@ function render() {
 
   // tips
   const tips = [];
-  if (watch.length) tips.push(["Watch any ", el("b", "", short), " stream", daily ? ` for ${times[0] ? pretty(times[0]) : "a while"} — come back the next day for the next one.` : "."]);
-  if (subs.length) tips.push([el("b", "", "Prime subs don't count."), ` A new recurring sub or a gift sub to any streamer in ${short} works — different streamers are fine.`]);
-  if (subs.length) tips.push(["Already subbed to a streamer? Gift a sub there instead."]);
+  if (watch.length) {
+    if (isAny) tips.push(["Watch ", el("b", "", "any live Twitch stream"), ` to earn progress.`]);
+    else if (isMultiCat) tips.push(["Watch any eligible category stream (open a badge above to see all eligible categories)."]);
+    else tips.push(["Watch any ", el("b", "", short), " stream", daily ? ` for ${times[0] ? pretty(times[0]) : "a while"} — come back the next day for the next one.` : "."]);
+  }
+  if (isGifter) {
+    tips.push([el("b", "", "One gift puts you on the channel's gifter list."), " Every Gifting Counter level unlocked in that channel awards its badge to everyone on the list."]);
+  } else if (subs.length) {
+    const whereSub = isAny ? "any live Twitch channel" : isMultiCat ? "any eligible category stream" : `any streamer in ${short}`;
+    tips.push([el("b", "", "Prime subs don't count."), ` A new recurring sub or a gift sub to ${whereSub} works — different streamers are fine.`]);
+    tips.push(["Already subbed to a streamer? Gift a sub there instead."]);
+  }
   tips.push(["Track your progress at ", Object.assign(el("a", "", "twitch.tv/drops/inventory"), { href: "https://www.twitch.tv/drops/inventory", target: "_blank", rel: "noopener noreferrer" }), "."]);
   $("coTips").replaceChildren(
     ...tips.map((parts) => {
@@ -210,11 +254,13 @@ $("coForm").addEventListener("submit", (e) => {
 
 const data = await loadBadges();
 badges = data.badges;
+if (data?.syncedAt && $("footerSync")) $("footerSync").textContent = `Updated ${formatDate(data.syncedAt)}`;
 render();
 if (params.get("user")) check(params.get("user"));
 watchBadges(
   (next) => {
     badges = next.badges;
+    if (next?.syncedAt && $("footerSync")) $("footerSync").textContent = `Updated ${formatDate(next.syncedAt)}`;
     render();
   },
   { syncedAt: data.syncedAt, intervalMs: 120_000 }

@@ -168,20 +168,31 @@ function renderHero() {
   cost.className = `bd-cost ${paid ? "is-paid" : "is-free"}`;
   renderSaveButton();
 
-  // Part of a bigger campaign? → link to its collection page (/c/<game>/)
-  const baseGame = (t) => String(t || "").replace(/\s*\((subscribe|watch|sub)\)\s*$/i, "").trim();
-  const myGame = baseGame(badge.game);
+  // Part of a bigger campaign/category? → link to its collection page (/c/<slug>/)
+  const cleanGroup = (t) => String(t || "").replace(/\s*\((subscribe|watch|sub)\)\s*$/i, "").trim();
+  const collectionGroup = (b) => {
+    const g = cleanGroup(b.game);
+    if (g && g !== "Any" && !/[,(]/.test(g)) return g;
+    const e = cleanGroup(b.eventName);
+    return e && e !== "Any" ? e : "";
+  };
+  const myGroup = collectionGroup(badge);
   const link = $("bdCollection");
   link.classList.add("hidden");
-  if (myGame && myGame !== "Any" && !/[,(]/.test(myGame)) {
+  if (myGroup) {
+    const key = myGroup.toLowerCase();
     const sets = new Set(
-      all.filter((b) => baseGame(b.game) === myGame && Date.parse(b.endAt || "") > Date.now() - 3 * 86_400_000).map((b) => b.setID)
+      all
+        .filter((b) => collectionGroup(b).toLowerCase() === key && Date.parse(b.endAt || "") > Date.now() - 3 * 86_400_000)
+        .map((b) => b.setID)
     );
     if (sets.size >= 2) {
-      const slug = myGame.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      link.href = `/c/${slug}/`;
-      link.textContent = `See all ${sets.size} ${myGame} badges →`;
-      link.classList.remove("hidden");
+      const slug = myGroup.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      if (slug) {
+        link.href = `/c/${slug}/`;
+        link.textContent = `See all ${sets.size} ${myGroup} badges →`;
+        link.classList.remove("hidden");
+      }
     }
   }
 }

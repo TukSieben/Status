@@ -981,8 +981,19 @@ def collection_slug(game: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", game.lower()).strip("-")
 
 
+def collection_name(b: dict[str, Any]) -> str:
+    """Best collection label for a badge: single game name, else cleaned campaign/event name."""
+    game = re.sub(r"\s*\((subscribe|watch|sub)\)\s*$", "", b.get("game") or "", flags=re.I).strip()
+    if game and "," not in game and "(" not in game and game != ANY_CATEGORY:
+        return game
+    event = re.sub(r"\s*\((subscribe|watch|sub)\)\s*$", "", b.get("eventName") or "", flags=re.I).strip()
+    if event and event != ANY_CATEGORY:
+        return event
+    return ""
+
+
 def write_collection_pages(badges: list[dict[str, Any]]) -> None:
-    """One page per game with 2+ current badges: /c/<game>/ (a copy of /collection/ preset to that game)."""
+    """One page per game or campaign with 2+ current/upcoming badges: /c/<slug>/."""
     if not COLLECTION_TEMPLATE.exists():
         return
     template = COLLECTION_TEMPLATE.read_text(encoding="utf-8")
@@ -996,20 +1007,40 @@ def write_collection_pages(badges: list[dict[str, Any]]) -> None:
         except ValueError:
             newest.setdefault(b["setID"], b)
     counts: dict[str, int] = {}
+    display: dict[str, str] = {}
     for b in newest.values():
         end = parse_dt(b.get("endAt"))
         if not end or end < now - timedelta(days=3):
             continue
-        game = re.sub(r"\s*\((subscribe|watch|sub)\)\s*$", "", b.get("game") or "", flags=re.I).strip()
-        if not game or "," in game or "(" in game or game == ANY_CATEGORY:
+        name = collection_name(b)
+        if not name:
             continue
-        counts[game] = counts.get(game, 0) + 1
-    wanted = {collection_slug(g): g for g, n in counts.items() if n >= 2}
+        key = name.lower()
+        display.setdefault(key, name)
+        counts[key] = counts.get(key, 0) + 1
+    wanted: dict[str, str] = {}
+    for key, n in sorted(counts.items()):
+        if n < 2:
+            continue
+        name = display[key]
+        slug = collection_slug(name)
+        if slug:
+            wanted[slug] = name
 
     COLLECTIONS_DIR.mkdir(exist_ok=True)
     for slug, game in wanted.items():
+        url = f"{SITE}/c/{slug}/"
+        meta = f"Every {game} Twitch global badge at a glance — how to earn them, countdowns, and personal check."
+        seo = (
+            f"<title>{html_escape(game)} badges — BadgeStatus</title>\n"
+            f'  <link rel="canonical" href="{url}">\n'
+            f'  <meta property="og:title" content="{html_escape(game)} Twitch badges — BadgeStatus">\n'
+            f'  <meta property="og:description" content="{html_escape(meta)}">\n'
+            f'  <meta property="og:type" content="website">\n'
+            f'  <meta property="og:url" content="{url}">'
+        )
         page = template.replace("<body>", f'<body data-game="{html_escape(game)}">', 1).replace(
-            "<title>Badge collection — BadgeStatus</title>", f"<title>{html_escape(game)} badges — BadgeStatus</title>", 1
+            "<title>Badge collection — BadgeStatus</title>", seo, 1
         )
         target = COLLECTIONS_DIR / slug / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
