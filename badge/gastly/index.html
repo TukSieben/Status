@@ -14,6 +14,8 @@
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" href="/assets/img/logo.png">
   <link rel="apple-touch-icon" href="/assets/img/logo.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0b0c0f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -21,10 +23,10 @@
   <link rel="stylesheet" href="/assets/css/base.css?v=37">
   <link rel="stylesheet" href="/assets/css/components/cards.css?v=30">
   <link rel="stylesheet" href="/assets/css/components/stream.css?v=32">
-  <link rel="stylesheet" href="/assets/css/pages/badge.css?v=33">
+  <link rel="stylesheet" href="/assets/css/pages/badge.css?v=34">
 </head>
 <body>
-  <script src="/assets/js/lib/side.js?v=1"></script>
+  <script src="/assets/js/lib/side.js?v=2"></script>
   <header class="nav">
     <div class="wrap nav-inner">
       <div class="nav-left">
@@ -108,6 +110,52 @@
         <div class="bd-facts" id="bdFacts"></div>
       </section>
 
+      <!-- 4. Interactive Twitch chat preview -->
+      <section class="panel bd-chat-panel" id="bdPreview" aria-label="Twitch chat preview">
+        <div class="bd-chat-head">
+          <span class="bd-how-label">Chat preview</span>
+          <div class="bd-theme" role="group" aria-label="Preview background">
+            <button type="button" class="is-active" data-theme="dark">Dark</button>
+            <span>/</span>
+            <button type="button" data-theme="light">Light</button>
+          </div>
+        </div>
+        <div class="bd-chat-stage">
+          <div class="bd-chat-line is-context">
+            <span class="bd-chat-time">14:21</span>
+            <span class="bd-chat-user-ctx">Viewer</span><span class="bd-chat-colon">:</span>
+            <span class="bd-chat-msg">any new drops today?</span>
+          </div>
+          <div class="bd-chat-line">
+            <span class="bd-chat-time">14:22</span>
+            <img id="bdChatImg" alt="" width="18" height="18">
+            <span class="bd-chat-user" id="bdChatUser">badgestatus</span><span class="bd-chat-colon">:</span>
+            <span class="bd-chat-msg" id="bdChatMsg">looks clean in chat!</span>
+          </div>
+        </div>
+        <div class="bd-chat-controls">
+          <div class="bd-chat-inputs">
+            <input type="text" id="bdChatNameInput" maxlength="25" placeholder="Your Twitch name" aria-label="Preview username" spellcheck="false" autocomplete="off">
+            <input type="text" id="bdChatMsgInput" maxlength="80" value="looks clean in chat!" placeholder="Sample message" aria-label="Preview chat message" autocomplete="off">
+          </div>
+          <div class="bd-swatches" id="bdSwatches" role="group" aria-label="Username color">
+            <button type="button" class="bd-swatch is-active" data-color="#a970ff" style="--sw:#a970ff" aria-label="Purple"></button>
+            <button type="button" class="bd-swatch" data-color="#00ff7f" style="--sw:#00ff7f" aria-label="Spring Green"></button>
+            <button type="button" class="bd-swatch" data-color="#1e90ff" style="--sw:#1e90ff" aria-label="Dodger Blue"></button>
+            <button type="button" class="bd-swatch" data-color="#ff69b4" style="--sw:#ff69b4" aria-label="Hot Pink"></button>
+            <button type="button" class="bd-swatch" data-color="#ff7f50" style="--sw:#ff7f50" aria-label="Coral"></button>
+            <button type="button" class="bd-swatch" data-color="#daa520" style="--sw:#daa520" aria-label="Golden Rod"></button>
+            <button type="button" class="bd-swatch" data-color="#ff4500" style="--sw:#ff4500" aria-label="Orange Red"></button>
+            <button type="button" class="bd-swatch" data-color="#9acd32" style="--sw:#9acd32" aria-label="Yellow Green"></button>
+          </div>
+        </div>
+        <div class="bd-sizes" aria-label="Badge sizes">
+          <figure><img id="bdImg1" alt="" width="18" height="18"><figcaption>1x · 18px</figcaption></figure>
+          <figure><img id="bdImg2" alt="" width="36" height="36"><figcaption>2x · 36px</figcaption></figure>
+          <figure><img id="bdImg4" alt="" width="72" height="72"><figcaption>4x · 72px</figcaption></figure>
+        </div>
+      </section>
+
       <!-- Eligible live streams (only while the badge is available) -->
       <section class="section hidden" id="bdLiveWrap">
         <div class="section-head">
@@ -117,26 +165,10 @@
         <div class="bd-live-grid" id="bdLive"></div>
       </section>
 
-      <!-- 4. Details (collapsed) -->
+      <!-- 5. Details (collapsed) -->
       <details class="panel bd-details">
         <summary>Details</summary>
         <div class="bd-details-body">
-          <div class="bd-preview" id="bdPreview">
-            <div class="bd-theme" role="group" aria-label="Preview background">
-              <button type="button" class="is-active" data-theme="dark">Dark</button>
-              <span>/</span>
-              <button type="button" data-theme="light">Light</button>
-            </div>
-            <div class="bd-sizes">
-              <figure><img id="bdImg1" alt="" width="18" height="18"><figcaption>1x</figcaption></figure>
-              <figure><img id="bdImg2" alt="" width="36" height="36"><figcaption>2x</figcaption></figure>
-              <figure><img id="bdImg4" alt="" width="72" height="72"><figcaption>4x</figcaption></figure>
-            </div>
-            <div class="bd-chat">
-              <img id="bdChatImg" alt="" width="18" height="18">
-              <span class="bd-chat-user">badgestatus</span><span class="bd-chat-msg">: gg</span>
-            </div>
-          </div>
           <dl class="bd-data" id="bdData"></dl>
         </div>
       </details>
@@ -167,6 +199,6 @@
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="/assets/js/pages/badge.js?v=44"></script>
+  <script type="module" src="/assets/js/pages/badge.js?v=45"></script>
 </body>
 </html>
