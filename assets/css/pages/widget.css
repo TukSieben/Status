@@ -1,43 +1,104 @@
-/* Corner widget for gameplay streams (transparent page, fixed 460px card) */
-/* color-scheme "normal" + transparent html: otherwise browsers/OBS paint a dark canvas behind the page */
-:root { color-scheme: normal; }
-html { background: transparent; }
-.wg-body { margin: 0; background: transparent; min-height: 0; display: block; overflow: hidden; }
-.wg {
-  width: 440px; margin: 10px; box-sizing: border-box; color: var(--text);
-  display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 16px;
-  background: rgba(12, 12, 15, 0.88); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+/* Embeddable OBS & Website Widget */
+.wd-embed-root { display: none; }
+html.is-embed, html.is-embed body {
+  margin: 0 !important; padding: 0 !important; background: transparent !important;
+  min-height: 0 !important; overflow: hidden;
 }
-.wg-head { display: flex; align-items: center; gap: 8px; }
-.wg-head img { border-radius: 5px; }
-.wg-brand { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
-.wg-url { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--text-3); }
-.wg-label { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); }
+html.is-embed .wd-chrome,
+html.is-embed .pro-side,
+html.is-embed .pro-side-shade,
+html.is-embed .nv,
+html.is-embed .toast { display: none !important; }
+html.is-embed .wd-embed-root { display: block; padding: 6px; }
 
-.wg-main {
-  display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 10px;
-  background: linear-gradient(160deg, rgba(145, 70, 255, 0.28), rgba(145, 70, 255, 0.06));
-  border: 1px solid rgba(167, 139, 250, 0.3);
+/* Configurator page */
+.wd-main { max-width: 900px; }
+.wd-hero { margin-bottom: 20px; }
+.wd-kicker {
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); margin-bottom: 8px;
 }
-.wg-main .wg-label { color: #c4b5fd; }
-.wg-title { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
-.wg-icons { display: flex; gap: 6px; flex-wrap: wrap; }
-.wg-icons img { width: 30px; height: 30px; object-fit: contain; }
-.wg-count { display: flex; align-items: baseline; gap: 8px; }
-.wg-count-label { font-size: 12.5px; color: var(--text-2); }
-.wg-count .wg-timer { font-size: 26px; font-weight: 700; color: var(--text); min-width: 0; text-align: left; }
-.wg-count:empty { display: none; }
+.wd-hero h1 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 8px; }
+.wd-lead { font-size: 14.5px; line-height: 1.5; max-width: 60ch; }
 
-.wg-list-wrap { display: flex; flex-direction: column; gap: 6px; }
-.wg-list { display: flex; flex-direction: column; }
-.wg-row { display: flex; align-items: center; gap: 9px; padding: 5px 0; }
-.wg-row + .wg-row { border-top: 1px solid rgba(255, 255, 255, 0.06); }
-.wg-row img { width: 22px; height: 22px; object-fit: contain; flex-shrink: 0; }
-.wg-row-title { flex: 1; min-width: 0; font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wg-tag { font-family: var(--mono); font-size: 10px; font-weight: 600; text-transform: uppercase; }
-.wg-tag.is-free { color: var(--green); }
-.wg-tag.is-paid { color: var(--amber); }
-.wg-timer { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--text-2); min-width: 74px; text-align: right; }
-.wg-timer.is-urgent { color: var(--amber); }
-.wg-empty { font-size: 12.5px; color: var(--text-3); padding: 4px 0; }
+.wd-preview-panel { padding: 16px 18px; margin-bottom: 14px; }
+.wd-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; font-size: 12px; }
+.wd-preview-head span { font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--text-2); }
+.wd-preview-head small { font-family: var(--mono); color: var(--text-3); }
+.wd-preview-stage {
+  padding: 20px; border-radius: 9px; border: 1px solid var(--line);
+  background: #0e1015; display: flex; align-items: center; justify-content: center; overflow-x: auto;
+}
+.wd-preview-stage.is-checker {
+  background-color: #161821;
+  background-image: linear-gradient(45deg, #1f222e 25%, transparent 25%),
+    linear-gradient(-45deg, #1f222e 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1f222e 75%),
+    linear-gradient(-45deg, transparent 75%, #1f222e 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+.wd-preview-stage.is-light-bg { background: #e5e7eb; }
+
+.wd-config { padding: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; margin-bottom: 14px; }
+.wd-opt { display: flex; flex-direction: column; gap: 7px; }
+.wd-opt label { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+@media (max-width: 620px) { .wd-config { grid-template-columns: 1fr; } }
+
+.wd-outputs { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.wd-out { display: flex; flex-direction: column; gap: 6px; }
+.wd-out-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wd-out-head b { font-size: 12.5px; color: var(--text-2); }
+.wd-out input, .wd-out textarea {
+  width: 100%; padding: 9px 11px; border-radius: 7px; border: 1px solid var(--line);
+  background: var(--panel-2); color: var(--text); font: 500 12px/1.45 var(--mono); resize: none;
+}
+.wd-copy-btn {
+  height: 28px; padding: 0 11px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--panel-2); color: var(--text-2); font: 550 12px/1 var(--sans); cursor: pointer;
+}
+.wd-copy-btn:hover { color: var(--text); border-color: var(--line-2); }
+
+/* Actual widget UI (shared by live preview and ?embed=1) */
+.wd-box {
+  font-family: Inter, system-ui, sans-serif; color: #f4f4f6;
+  background: #14161c; border: 1px solid #282c38; border-radius: 10px;
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+  box-sizing: border-box;
+}
+.wd-box.is-transparent {
+  background: rgba(11, 12, 15, 0.72); border-color: rgba(255, 255, 255, 0.14);
+}
+.wd-box.is-light {
+  background: #ffffff; border-color: #d1d5db; color: #111827;
+}
+.wd-box.is-card {
+  flex-direction: column; align-items: stretch; gap: 8px; padding: 12px; width: 340px; max-width: 100%;
+}
+.wd-brand {
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+  font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: #a970ff; text-decoration: none; white-space: nowrap;
+}
+.wd-box.is-light .wd-brand { color: #6d28d9; }
+.wd-brand img { width: 16px; height: 16px; border-radius: 3px; }
+.wd-items { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; min-width: 0; overflow: hidden; }
+.wd-box.is-card .wd-items { flex-direction: column; align-items: stretch; gap: 6px; }
+.wd-item {
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 9px; border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08);
+  text-decoration: none; color: inherit; min-width: 0; flex-shrink: 0;
+}
+.wd-box.is-light .wd-item { background: #f3f4f6; border-color: #e5e7eb; }
+.wd-item img { width: 22px; height: 22px; object-fit: contain; flex-shrink: 0; }
+.wd-item-tx { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.wd-box.is-card .wd-item-tx { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; gap: 8px; }
+.wd-item b { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px; }
+.wd-box.is-card .wd-item b { max-width: 190px; }
+.wd-item .timer { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10.5px; color: #9ca3af; white-space: nowrap; }
+.wd-box.is-light .wd-item .timer { color: #4b5563; }
+.wd-item .timer.is-urgent { color: #fbbf24; }
+.wd-empty { font-size: 12px; color: #9ca3af; white-space: nowrap; }
+.wd-card-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.wd-box.is-light .wd-card-head { border-bottom-color: #e5e7eb; }
+.wd-card-sub { font-size: 10.5px; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: .06em; }

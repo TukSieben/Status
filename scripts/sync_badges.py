@@ -53,6 +53,8 @@ EMOTES_PATH = DATA_DIR / "emotes.json"
 PRICES_PATH = DATA_DIR / "prices.json"
 COLLECTION_TEMPLATE = ROOT_DIR / "collection" / "index.html"
 COLLECTIONS_DIR = ROOT_DIR / "c"
+OG_DIR = ROOT_DIR / "assets" / "og"
+OG_MANIFEST = OG_DIR / ".manifest.json"
 
 ROLE_SET_IDS = {
     "admin",
@@ -954,6 +956,7 @@ def main() -> None:
     sync_special_emotes(now_iso)
     sync_prices(now_dt)
     write_collection_pages(next_badges)
+    write_og_cards(next_badges, now_dt)
     write_badge_pages(next_badges)
     write_sitemap(next_badges)
     write_drops_ics(next_badges, now_dt)
@@ -1054,6 +1057,212 @@ def day_text(value: str | None) -> str | None:
     return f"{dt.strftime('%b')} {dt.day}, {dt.year}" if dt else None
 
 
+def _load_og_font(size: int, bold: bool = False):
+    from PIL import ImageFont
+
+    candidates = (
+        [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+            "C:/Windows/Fonts/segoeuib.ttf",
+            "C:/Windows/Fonts/arialbd.ttf",
+        ]
+        if bold
+        else [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+            "C:/Windows/Fonts/segoeui.ttf",
+            "C:/Windows/Fonts/arial.ttf",
+        ]
+    )
+    for path in candidates:
+        if Path(path).exists():
+            try:
+                return ImageFont.truetype(path, size)
+            except OSError:
+                continue
+    return ImageFont.load_default()
+
+
+def _wrap_text(draw, text: str, font, max_width: int, max_lines: int = 2) -> list[str]:
+    words = (text or "").split()
+    if not words:
+        return []
+    lines: list[str] = []
+    cur = ""
+    for w in words:
+        trial = f"{cur} {w}".strip()
+        if draw.textlength(trial, font=font) <= max_width or not cur:
+            cur = trial
+        else:
+            lines.append(cur)
+            cur = w
+            if len(lines) == max_lines - 1:
+                break
+    used = sum(len(ln.split()) for ln in lines)
+    rest = " ".join(words[used:])
+    if rest:
+        line = rest
+        while line and draw.textlength(line, font=font) > max_width:
+            line = line[:-1].rstrip()
+        if line != rest and len(line) > 1:
+            line = line[:-1].rstrip() + "…"
+        lines.append(line)
+    return lines[:max_lines]
+
+
+def write_og_cards(badges: list[dict[str, Any]], now_dt: datetime) -> None:
+    """Generate 1200x630 OpenGraph PNG share cards for active & upcoming badges using Pillow."""
+    try:
+        from io import BytesIO
+        from PIL import Image, ImageDraw
+    except ImportError:
+        print("OG cards: Pillow not installed, skipping")
+        return
+
+    import hashlib
+
+    OG_DIR.mkdir(parents=True, exist_ok=True)
+    manifest: dict[str, str] = {}
+    if OG_MANIFEST.exists():
+        try:
+            manifest = json.loads(OG_MANIFEST.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            manifest = {}
+
+    sets = {}
+    for sid, b in newest_per_set(badges).items():
+        if not SAFE_ID.match(sid):
+            continue
+        end_dt = parse_dt(b.get("endAt"))
+        if end_dt is None or end_dt <= now_dt:
+            continue
+        sets[sid] = b
+
+    font_kicker = _load_og_font(19, bold=True)
+    font_pill = _load_og_font(18, bold=True)
+    font_title_lg = _load_og_font(54, bold=True)
+    font_title_sm = _load_og_font(44, bold=True)
+    font_sub = _load_og_font(25, bold=False)
+    font_foot = _load_og_font(22, bold=True)
+    font_url = _load_og_font(19, bold=False)
+
+    rendered = 0
+    kept_manifest: dict[str, str] = {}
+    for sid, b in sorted(sets.items()):
+        title = (b.get("title") or sid).strip()
+        is_paid = b.get("cost") == "paid"
+        start_dt = parse_dt(b.get("startAt"))
+        end_dt = parse_dt(b.get("endAt"))
+        upcoming = bool(start_dt and start_dt > now_dt)
+        status_label = "COMING SOON" if upcoming else "AVAILABLE NOW"
+        if upcoming and start_dt:
+            date_label = f"Starts {start_dt.strftime('%b')} {start_dt.day}, {start_dt.year} (UTC)"
+        elif end_dt:
+            date_label = f"Ends {end_dt.strftime('%b')} {end_dt.day}, {end_dt.year} (UTC)"
+        else:
+            date_label = "Limited-time Twitch drop"
+        objective = (b.get("objective") or b.get("description") or "Global Twitch badge").strip()
+        img_url = b.get("image4x") or b.get("image2x") or b.get("image1x") or ""
+
+        fp_src = json.dumps(["v2", title, is_paid, status_label, date_label, objective, img_url], ensure_ascii=False)
+        fp = hashlib.sha256(fp_src.encode("utf-8")).hexdigest()[:16]
+        out_path = OG_DIR / f"{sid}.png"
+        kept_manifest[sid] = fp
+
+        if out_path.exists() and manifest.get(sid) == fp:
+            continue
+
+        W, H = 1200, 630
+        canvas = Image.new("RGB", (W, H), "#0b0c0f")
+        draw = ImageDraw.Draw(canvas)
+
+        # Outer card + subtle accent strip
+        draw.rounded_rectangle((40, 40, W - 40, H - 40), radius=28, fill="#14161c", outline="#262934", width=2)
+        accent = "#f59e0b" if is_paid else "#22c55e"
+        draw.rounded_rectangle((40, 96, 48, H - 96), radius=4, fill=accent)
+
+        # Left icon container
+        art_box = (96, 165, 396, 465)
+        draw.rounded_rectangle(art_box, radius=28, fill="#1b1e26", outline="#2d3140", width=2)
+        if img_url:
+            try:
+                req = urllib.request.Request(img_url, headers={"User-Agent": "BadgeStatus/1.0"})
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    raw = resp.read()
+                icon_im = Image.open(BytesIO(raw)).convert("RGBA")
+                max_side = max(icon_im.width, icon_im.height, 1)
+                scale = 200.0 / max_side
+                new_size = (max(1, int(round(icon_im.width * scale))), max(1, int(round(icon_im.height * scale))))
+                icon_im = icon_im.resize(new_size, Image.Resampling.LANCZOS)
+                px = art_box[0] + (300 - icon_im.width) // 2
+                py = art_box[1] + (300 - icon_im.height) // 2
+                canvas.paste(icon_im, (px, py), icon_im)
+            except Exception:
+                pass
+
+        # Right column
+        rx = 444
+        rw = W - 80 - rx
+
+        draw.text((rx, 108), "BADGESTATUS.NET · TWITCH GLOBAL BADGE", font=font_kicker, fill="#8b90a0")
+
+        # Pills row
+        cost_text = "PAID" if is_paid else "FREE"
+        cost_bg = "#332614" if is_paid else "#143022"
+        cost_fg = "#fbbf24" if is_paid else "#4ade80"
+        cost_bd = "#6b4a16" if is_paid else "#1e5c3a"
+        cw = int(draw.textlength(cost_text, font=font_pill)) + 32
+        draw.rounded_rectangle((rx, 152, rx + cw, 190), radius=19, fill=cost_bg, outline=cost_bd, width=1)
+        draw.text((rx + 16, 161), cost_text, font=font_pill, fill=cost_fg)
+
+        sx = rx + cw + 12
+        st_bg = "#1e2330"
+        st_fg = "#cbd5e1" if upcoming else "#e5e7eb"
+        st_bd = "#333a4d"
+        sw = int(draw.textlength(status_label, font=font_pill)) + 32
+        draw.rounded_rectangle((sx, 152, sx + sw, 190), radius=19, fill=st_bg, outline=st_bd, width=1)
+        draw.text((sx + 16, 161), status_label, font=font_pill, fill=st_fg)
+
+        # Title (max 2 lines)
+        t_font = font_title_sm if len(title) > 22 else font_title_lg
+        t_lines = _wrap_text(draw, title, t_font, rw, max_lines=2)
+        ty = 218
+        line_h = 54 if t_font is font_title_sm else 64
+        for ln in t_lines:
+            draw.text((rx, ty), ln, font=t_font, fill="#f4f4f6")
+            ty += line_h
+
+        # Objective (max 2 lines)
+        o_lines = _wrap_text(draw, objective, font_sub, rw, max_lines=2)
+        oy = max(ty + 18, 355)
+        for ln in o_lines:
+            draw.text((rx, oy), ln, font=font_sub, fill="#b4b9c8")
+            oy += 36
+
+        # Footer divider + date + slug URL
+        draw.line((rx, 482, W - 88, 482), fill="#262934", width=1)
+        draw.text((rx, 505), date_label, font=font_foot, fill="#e5e7eb")
+        slug_label = f"badgestatus.net/badge/{sid}/"
+        ul_w = draw.textlength(slug_label, font=font_url)
+        if rx + draw.textlength(date_label, font=font_foot) + 24 + ul_w <= W - 88:
+            draw.text((W - 88 - ul_w, 508), slug_label, font=font_url, fill="#6e7485")
+
+        canvas.save(out_path, format="PNG", optimize=True)
+        rendered += 1
+
+    # Remove stale PNGs for ended badges
+    removed = 0
+    for old_png in OG_DIR.glob("*.png"):
+        if old_png.stem not in sets:
+            old_png.unlink(missing_ok=True)
+            removed += 1
+
+    if rendered or removed or not OG_MANIFEST.exists():
+        OG_MANIFEST.write_text(json.dumps(kept_manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    print(f"OG cards: {len(sets)} active/upcoming ({rendered} rendered, {removed} removed)")
+
+
 def write_badge_pages(badges: list[dict[str, Any]]) -> None:
     """A static page per badge at /badge/<setID>/ so search engines can find it (title, text, image).
     It is the normal badge page with the facts already in the HTML; the script then shows the live view."""
@@ -1083,6 +1292,8 @@ def write_badge_pages(badges: list[dict[str, Any]]) -> None:
             meta += " " + desc
         meta = meta[:300]
         img = b.get("image4x") or b.get("image2x") or b.get("image1x") or ""
+        has_og = (OG_DIR / f"{sid}.png").exists()
+        og_img = f"{SITE}/assets/og/{sid}.png" if has_og else img
         url = f"{SITE}/badge/{sid}/"
         head = (
             f"<title>{html_escape(title)} Twitch Badge: How to Get It | BadgeStatus</title>\n"
@@ -1092,8 +1303,13 @@ def write_badge_pages(badges: list[dict[str, Any]]) -> None:
             f'  <meta property="og:description" content="{html_escape(meta)}">\n'
             f'  <meta property="og:type" content="article">\n'
             f'  <meta property="og:url" content="{url}">\n'
-            + (f'  <meta property="og:image" content="{html_escape(img)}">\n' if img else "")
-            + '  <meta name="twitter:card" content="summary">'
+            + (
+                f'  <meta property="og:image" content="{html_escape(og_img)}">\n'
+                + ('  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">\n' if has_og else "")
+                if og_img
+                else ""
+            )
+            + f'  <meta name="twitter:card" content="{"summary_large_image" if has_og else "summary"}">'
         )
         parts = [f'<section class="panel bd-seo" id="bdSeo">']
         if img:
@@ -1125,7 +1341,7 @@ def write_badge_pages(badges: list[dict[str, Any]]) -> None:
 
 def write_sitemap(badges: list[dict[str, Any]]) -> None:
     root = BADGE_TEMPLATE.parent.parent
-    urls = ["/", "/badges/", "/archive/", "/rarity/", "/compare/", "/showcase/", "/updates/", "/emotes/", "/quiz/", "/faq/"]
+    urls = ["/", "/badges/", "/archive/", "/rarity/", "/compare/", "/showcase/", "/updates/", "/emotes/", "/quiz/", "/faq/", "/widget/"]
     if COLLECTIONS_DIR.exists():
         urls += [f"/c/{d.name}/" for d in sorted(COLLECTIONS_DIR.iterdir()) if d.is_dir()]
     urls += [f"/badge/{sid}/" for sid in sorted(newest_per_set(badges)) if SAFE_ID.match(sid)]

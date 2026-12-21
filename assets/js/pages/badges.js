@@ -17,10 +17,13 @@ import {
   gql,
   normalizeLogin,
   isFreeBadge,
+  compactNumber,
   URGENT_MS,
 } from "../lib/utils.js";
 import { fetchChannel, earnableOnStream, paintLiveIndicators } from "../lib/twitch.js";
 import { getPrices, summarize, money, usdRate, drawCard, toPng, globalEarned } from "../lib/collection.js?v=3";
+import { getSaved, toggleSaved } from "../lib/saved.js?v=1";
+import { calendarEvent, icsMultiText } from "../lib/calendar.js?v=2";
 
 const state = {
   badges: [],
@@ -30,6 +33,7 @@ const state = {
   ownedUuids: new Set(),
   earned: [], // the checked user's global badges (setID, version, image)
   channel: null,
+  restrictedLive: new Map(), // login -> { displayName, avatar, viewers, live }
 };
 
 /* ---------- helpers ---------- */
@@ -292,7 +296,113 @@ function costTag(badge) {
 
 /* ---------- rendering ---------- */
 
-function renderCard(badge) {
+function saveStar(badge, savedSet) {
+  const saved = savedSet.has(badge.setID);
+  const btn = el("button", `save-star${saved ? " is-saved" : ""}`, saved ? "★" : "☆");
+  btn.type = "button";
+  btn.title = saved ? "Remove from saved watchlist" : "Save badge to watchlist";
+  btn.setAttribute("aria-label", btn.title);
+  btn.setAttribute("aria-pressed", String(saved));
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleSaved(badge.setID);
+    render();
+  });
+  return btn;
+}
+
+function renderRestricted(active) {
+  const box = $("restrictedBox");
+  if (!box) return;
+  const restricted = active.filter((b) => Array.isArray(b.channels) && b.channels.length > 0);
+  box.classList.toggle("hidden", restricted.length === 0);
+  if (!restricted.length) return;
+
+  const head = el("div", "restr-head");
+  head.append(el("h2", "", "Eligible-channel drops"), el("span", "restr-note", "Restricted to specific streamers"));
+  const list = el("div", "restr-list");
+  for (const b of restricted) {
+    const row = el("div", "restr-row");
+    const left = el("a", "restr-badge");
+    left.href = badgeHref(b);
+    left.append(badgeImg(b, "restr-img", 2), el("span", "restr-title", b.title));
+
+    const channels = b.channels.filter((c) => c?.login);
+    const liveOnes = channels
+      .map((c) => ({ c, info: state.restrictedLive.get(c.login.toLowerCase()) }))
+      .filter((x) => x.info?.live)
+      .sort((a, b) => (b.info.viewers || 0) - (a.info.viewers || 0));
+
+    const right = el("div", "restr-channels");
+    if (liveOnes.length) {
+      for (const { c, info } of liveOnes.slice(0, 6)) {
+        const a = el("a", "restr-chip is-live");
+        a.href = `https://www.twitch.tv/${encodeURIComponent(c.login)}`;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.append(
+          el("span", "restr-live-dot", "LIVE"),
+          el("span", "", info.displayName || c.displayName || c.login),
+          ...(info.viewers ? [el("small", "", compactNumber(info.viewers))] : [])
+        );
+        right.append(a);
+      }
+      if (liveOnes.length > 6) right.append(el("span", "restr-empty", `+${liveOnes.length - 6} live`));
+    } else {
+      right.append(
+        el("span", "restr-empty", `0 of ${channels.length} eligible channel${channels.length === 1 ? "" : "s"} live right now`)
+      );
+    }
+    row.append(left, right);
+    list.append(row);
+  }
+  box.replaceChildren(head, list);
+}
+
+async function refreshRestrictedChannels() {
+  const { active } = splitBadges(state.badges);
+  const logins = [
+    ...new Set(
+      active
+        .filter((b) => Array.isArray(b.channels) && b.channels.length > 0)
+        .flatMap((b) => b.channels.map((c) => (c?.login || "").toLowerCase()))
+        .filter(Boolean)
+    ),
+  ].slice(0, 40);
+  if (!logins.length) {
+    state.restrictedLive = new Map();
+    renderRestricted(active);
+    return;
+  }
+  try {
+    const data = await gql(
+      `query($logins: [String!]) {
+        users(logins: $logins) {
+          login displayName profileImageURL(width: 50)
+          stream { id viewersCount }
+        }
+      }`,
+      { logins }
+    );
+    const next = new Map();
+    for (const u of data?.users || []) {
+      if (!u?.login) continue;
+      next.set(u.login.toLowerCase(), {
+        displayName: u.displayName,
+        avatar: u.profileImageURL,
+        viewers: u.stream?.viewersCount || 0,
+        live: Boolean(u.stream?.id),
+      });
+    }
+    state.restrictedLive = next;
+    renderRestricted(active);
+  } catch {
+    renderRestricted(active);
+  }
+}
+
+function renderCard(badge, savedSet = getSaved()) {
   const owned = isOwned(badge);
   const endMs = Date.parse(badge.endAt);
   const urgent = endMs - Date.now() < URGENT_MS;
@@ -300,6 +410,7 @@ function renderCard(badge) {
   const card = el("a", "card");
   card.href = badgeHref(badge);
   card.title = objectiveText(badge);
+  card.appendChild(saveStar(badge, savedSet));
   if (state.user) {
     card.classList.add(owned ? "is-owned" : "is-missing");
     card.appendChild(el("span", "card-flag", owned ? "Owned" : "Missing"));
@@ -314,7 +425,7 @@ function renderCard(badge) {
   return card;
 }
 
-function renderRow(badge) {
+function renderRow(badge, savedSet = getSaved()) {
   const row = el("a", "mini-row");
   row.href = badgeHref(badge);
   row.title = objectiveText(badge);
@@ -324,7 +435,7 @@ function renderRow(badge) {
 
   const side = el("span", "mini-side");
   if (isOwned(badge)) side.appendChild(el("span", "tag is-owned", "Owned"));
-  side.append(costTag(badge), timerSpan(Date.parse(badge.startAt)));
+  side.append(costTag(badge), timerSpan(Date.parse(badge.startAt)), saveStar(badge, savedSet));
 
   row.append(badgeImg(badge, "mini-img", 2), title, side);
   return row;
@@ -335,6 +446,10 @@ function render() {
   const owned = active.filter(isOwned);
   const missing = active.filter((b) => !isOwned(b));
   const checked = Boolean(state.user);
+  const savedSet = getSaved();
+  const savedActive = active.filter((b) => savedSet.has(b.setID));
+  const savedUpcoming = upcoming.filter((b) => savedSet.has(b.setID));
+  const totalSaved = savedActive.length + savedUpcoming.length;
 
   // Meta line
   $("mAvailable").textContent = String(active.length);
@@ -344,10 +459,18 @@ function render() {
   $("mMissingWrap").classList.toggle("hidden", !checked);
   $("mOwnedWrap").classList.toggle("hidden", !checked);
 
+  // Saved chip & ICS export button
+  const savedChip = $("savedChip");
+  if (savedChip) {
+    savedChip.textContent = `Saved (${totalSaved})`;
+    savedChip.classList.toggle("hidden", totalSaved === 0 && state.filter !== "saved");
+  }
+  $("exportSavedBtn")?.classList.toggle("hidden", totalSaved === 0);
+
   // Filter chips (missing/owned only exist after a check)
   for (const chip of $("filterChips").querySelectorAll(".chip")) {
     const needsUser = chip.dataset.filter === "missing" || chip.dataset.filter === "owned";
-    chip.classList.toggle("hidden", needsUser && !checked);
+    if (needsUser) chip.classList.toggle("hidden", !checked);
     chip.classList.toggle("is-active", chip.dataset.filter === state.filter);
   }
 
@@ -364,6 +487,7 @@ function render() {
 
   renderRarest();
   renderWatchPlan(missing);
+  renderRestricted(active);
 
   // Grid
   let list = active;
@@ -371,6 +495,7 @@ function render() {
   else if (state.filter === "owned") list = owned;
   else if (state.filter === "free") list = active.filter((b) => b.cost !== "paid");
   else if (state.filter === "paid") list = active.filter((b) => b.cost === "paid");
+  else if (state.filter === "saved") list = savedActive;
 
   list = list.slice().sort((a, b) => {
     if (checked) {
@@ -382,15 +507,25 @@ function render() {
     return Date.parse(a.endAt) - Date.parse(b.endAt);
   });
 
-  $("activeGrid").replaceChildren(...list.map(renderCard));
+  $("activeGrid").replaceChildren(...list.map((b) => renderCard(b, savedSet)));
   $("activeEmpty").classList.toggle("hidden", list.length > 0);
   const allDone = checked && state.filter === "missing" && active.length > 0 && missing.length === 0;
-  $("activeEmpty").textContent = active.length === 0 ? "No active badge drops right now." : allDone ? "You have every active badge. Nice." : "No badges match this filter.";
+  $("activeEmpty").textContent =
+    active.length === 0
+      ? "No active badge drops right now."
+      : state.filter === "saved"
+        ? "No saved active badges — click ☆ on any badge to bookmark it."
+        : allDone
+          ? "You have every active badge. Nice."
+          : "No badges match this filter.";
   $("activeEmpty").dataset.mood = allDone ? "happy" : "bored";
 
   // Upcoming
+  const shownUpcoming = state.filter === "saved" ? savedUpcoming : upcoming;
   $("upcomingList").replaceChildren(
-    ...(upcoming.length ? upcoming.map(renderRow) : [el("div", "mini-empty", "No upcoming badges announced yet.")])
+    ...(shownUpcoming.length
+      ? shownUpcoming.map((b) => renderRow(b, savedSet))
+      : [el("div", "mini-empty", state.filter === "saved" ? "No saved upcoming badges." : "No upcoming badges announced yet.")])
   );
 }
 
@@ -479,6 +614,19 @@ $("userForm").addEventListener("submit", (e) => {
 $("userInput").addEventListener("input", () => {
   $("clearUserBtn").classList.toggle("hidden", !$("userInput").value && !state.user);
 });
+$("exportSavedBtn")?.addEventListener("click", () => {
+  const { active, upcoming } = splitBadges(state.badges);
+  const savedSet = getSaved();
+  const events = [...active, ...upcoming].filter((b) => savedSet.has(b.setID)).map((b) => calendarEvent(b)).filter(Boolean);
+  if (!events.length) return;
+  const blob = new Blob([icsMultiText(events)], { type: "text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "badgestatus-saved.ics";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+
 $("clearUserBtn").addEventListener("click", clearUser);
 for (const chip of $("filterChips").querySelectorAll(".chip")) {
   chip.addEventListener("click", () => {
@@ -511,6 +659,8 @@ async function init() {
   setInterval(tick, 1000);
   refreshChannel();
   setInterval(refreshChannel, 60_000);
+  refreshRestrictedChannels();
+  setInterval(refreshRestrictedChannels, 120_000);
 
   // New snapshot from the sync → redraw in place (keeps the checked user and filters)
   watchBadges(

@@ -29,13 +29,39 @@ const esc = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(
 
 /** .ics text with a 15-minute alarm */
 export function icsText(ev) {
-  return [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BadgeStatus//Badge reminder//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-    "BEGIN:VEVENT",
-    `UID:${stamp(ev.start)}-${Math.random().toString(36).slice(2)}@badgestatus.net`,
-    `DTSTAMP:${stamp(Date.now())}`, `DTSTART:${stamp(ev.start)}`, `DTEND:${stamp(ev.end)}`,
-    `SUMMARY:${esc(ev.title)}`, `DESCRIPTION:${esc(ev.details)}`, `URL:${ev.url}`,
-    "BEGIN:VALARM", "TRIGGER:-PT15M", "ACTION:DISPLAY", `DESCRIPTION:${esc(ev.title)}`, "END:VALARM",
-    "END:VEVENT", "END:VCALENDAR", "",
-  ].join("\r\n");
+  return icsMultiText([ev]);
+}
+
+/** .ics text containing multiple events (used for exporting saved watchlist badges) */
+export function icsMultiText(events) {
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//BadgeStatus//Badge reminder//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    "X-WR-CALNAME:BadgeStatus Saved Badges",
+  ];
+  const dtStamp = stamp(Date.now());
+  for (const ev of events || []) {
+    if (!ev) continue;
+    lines.push(
+      "BEGIN:VEVENT",
+      `UID:${stamp(ev.start)}-${Math.random().toString(36).slice(2)}@badgestatus.net`,
+      `DTSTAMP:${dtStamp}`,
+      `DTSTART:${stamp(ev.start)}`,
+      `DTEND:${stamp(ev.end)}`,
+      `SUMMARY:${esc(ev.title)}`,
+      `DESCRIPTION:${esc(ev.details)}`,
+      `URL:${ev.url}`,
+      "BEGIN:VALARM",
+      "TRIGGER:-PT15M",
+      "ACTION:DISPLAY",
+      `DESCRIPTION:${esc(ev.title)}`,
+      "END:VALARM",
+      "END:VEVENT"
+    );
+  }
+  lines.push("END:VCALENDAR", "");
+  return lines.join("\r\n");
 }

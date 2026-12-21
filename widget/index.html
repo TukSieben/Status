@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" class="pro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Embeddable OBS &amp; Website Widget — Live Twitch Drops | BadgeStatus</title>
+  <meta name="description" content="Embed a lightweight, zero-CPU live Twitch badge drops bar in OBS Studio or your website. Static, auto-updating, transparent background option.">
+  <meta property="og:title" content="OBS &amp; Website Widget | BadgeStatus">
+  <meta property="og:description" content="Add live free Twitch badge drops to your OBS Browser Source or website.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://badgestatus.net/widget/">
+  <link rel="canonical" href="https://badgestatus.net/widget/">
+  <script>
+    if (new URLSearchParams(location.search).get("embed") === "1") {
+      document.documentElement.classList.add("is-embed");
+    }
+  </script>
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+  <link rel="apple-touch-icon" href="/assets/img/logo.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0b0c0f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>@view-transition{navigation:auto}</style>
+  <link rel="stylesheet" href="/assets/css/base.css?v=37">
+  <link rel="stylesheet" href="/assets/css/components/cards.css?v=30">
+  <link rel="stylesheet" href="/assets/css/components/stream.css?v=32">
+  <link rel="stylesheet" href="/assets/css/pages/widget.css?v=1">
+</head>
+<body>
+  <script>
+    if (!document.documentElement.classList.contains("is-embed")) {
+      var s = document.createElement("script");
+      s.src = "/assets/js/lib/side.js?v=3";
+      document.body.appendChild(s);
+    }
+  </script>
+
+  <!-- Minimal embed-only root (shown when ?embed=1) -->
+  <div id="wdEmbedRoot" class="wd-embed-root" aria-live="polite"></div>
+
+  <!-- Configurator page (hidden when ?embed=1) -->
+  <header class="nav wd-chrome">
+    <div class="wrap nav-inner">
+      <div class="nav-left">
+        <a href="/" class="brand">
+          <img src="/assets/img/logo.png" alt="" width="22" height="22">
+          <span>BadgeStatus</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="/" class="nav-link">Home</a>
+          <a href="/badges/" class="nav-link">Badges</a>
+          <a href="/archive/" class="nav-link">Archive</a>
+          <a href="/compare/" class="nav-link">Compare</a>
+          <a href="/showcase/" class="nav-link">Showcase</a>
+          <a href="/updates/" class="nav-link">Updates</a>
+          <a href="/emotes/" class="nav-link">Emotes</a>
+          <a href="/#schedule" class="nav-link">Schedule</a>
+          <a href="https://www.twitch.tv/badgestatus" target="_blank" rel="noopener noreferrer" class="nav-link nav-stream" data-live-indicator><span class="stream-dot"></span><span data-live-label>Stream</span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main wd-main wd-chrome">
+    <header class="wd-hero">
+      <p class="wd-kicker">OBS &amp; Embed</p>
+      <h1>Live Drops Widget</h1>
+      <p class="muted wd-lead">Add a lightweight, auto-updating Twitch badge drops ticker to your OBS Browser Source or website. Static HTML — zero animations, minimal CPU.</p>
+    </header>
+
+    <section class="panel wd-preview-panel">
+      <div class="wd-preview-head">
+        <span>Live preview</span>
+        <small id="wdDims">Recommended OBS size: 920 × 68</small>
+      </div>
+      <div class="wd-preview-stage" id="wdPreviewStage">
+        <div id="wdLivePreview"></div>
+      </div>
+    </section>
+
+    <section class="panel wd-config">
+      <div class="wd-opt">
+        <label>Theme</label>
+        <div class="chips" data-opt="theme">
+          <button type="button" class="chip is-active" data-v="dark">Dark</button>
+          <button type="button" class="chip" data-v="transparent">Transparent (OBS)</button>
+          <button type="button" class="chip" data-v="light">Light</button>
+        </div>
+      </div>
+      <div class="wd-opt">
+        <label>Layout</label>
+        <div class="chips" data-opt="layout">
+          <button type="button" class="chip is-active" data-v="bar">Horizontal bar</button>
+          <button type="button" class="chip" data-v="card">Compact card</button>
+        </div>
+      </div>
+      <div class="wd-opt">
+        <label>Badges</label>
+        <div class="chips" data-opt="free">
+          <button type="button" class="chip is-active" data-v="1">Free only</button>
+          <button type="button" class="chip" data-v="0">All active</button>
+        </div>
+      </div>
+      <div class="wd-opt">
+        <label>Max items</label>
+        <div class="chips" data-opt="limit">
+          <button type="button" class="chip" data-v="3">3</button>
+          <button type="button" class="chip is-active" data-v="5">5</button>
+          <button type="button" class="chip" data-v="8">8</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel wd-outputs">
+      <div class="wd-out">
+        <div class="wd-out-head">
+          <b>OBS Browser Source URL</b>
+          <button type="button" class="wd-copy-btn" data-copy="wdUrlOut">Copy URL</button>
+        </div>
+        <input type="text" id="wdUrlOut" readonly aria-label="OBS Browser Source URL">
+      </div>
+      <div class="wd-out">
+        <div class="wd-out-head">
+          <b>Website &lt;iframe&gt; snippet</b>
+          <button type="button" class="wd-copy-btn" data-copy="wdIframeOut">Copy HTML</button>
+        </div>
+        <textarea id="wdIframeOut" rows="2" readonly aria-label="HTML iframe snippet"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wd-chrome">
+    <div class="wrap footer-inner">
+      <span class="footer-links">badgestatus.net <a href="https://www.twitch.tv/badgestatus" target="_blank" rel="noopener noreferrer" class="footer-stream" data-live-indicator><span class="stream-dot"></span>twitch.tv/badgestatus</a></span>
+      <span class="footer-note">BadgeStatus is a fan project and is not affiliated with Twitch.</span>
+      <span class="muted" id="footerSync"></span>
+    </div>
+  </footer>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/assets/js/pages/widget.js?v=1"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 // a ⌘K command palette that finds any page, badge or emote, a live pill with viewers, and a mobile sheet.
 // The static <nav> in every page stays as the no-JS / search engine fallback; this replaces it on load.
 import { el, badgeHref, statusOf } from "./utils.js";
-import { initSoftNav, softGo } from "./softnav.js?v=2";
+import { initSoftNav, softGo } from "./softnav.js?v=3";
 
 /* ---------- design: the "pro" skin is the site's design (html.pro + pro.css). The old preview switch is gone;
    remove what it left in browsers. ---------- */
@@ -54,6 +54,7 @@ const ICON = {
   schedule: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
   quiz: "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3",
   faq: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.8 2.1c-.8.5-1.3 1-1.3 1.9M12 17h.01",
+  widget: "M3 4h18v7H3zM3 15h8v5H3zM15 15h6v5h-6z",
   user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20a8 8 0 0 1 16 0",
   search: "M10 3a7 7 0 1 0 4.4 12.4L20 21l1-1-5.6-5.6A7 7 0 0 0 10 3z",
   menu: "M4 7h16M4 12h16M4 17h16",
@@ -83,6 +84,7 @@ const PAGES = [
   { href: "/showcase/", label: "Showcase", icon: "showcase", hint: "A picture of your badges" },
   { href: "/quiz/", label: "Rarity Quiz", icon: "quiz", hint: "Higher / Lower: which badge is rarer?" },
   { href: "/faq/", label: "FAQ & Guide", icon: "faq", hint: "Prime subs, delays, drops & gifting help" },
+  { href: "/widget/", label: "OBS Widget", icon: "widget", hint: "Embed live drops in OBS or websites" },
   { href: "/#schedule", label: "Schedule", icon: "schedule", hint: "What drops when" },
 ];
 const isActive = (href) => (href === "/" ? PATH === "/" : PATH.startsWith(href.replace(/#.*/, "")) && href !== "/#schedule");
@@ -124,7 +126,7 @@ function ensureSide() {
   if (document.querySelector(".pro-side")) return Promise.resolve();
   return new Promise((resolve) => {
     const s = document.createElement("script");
-    s.src = "/assets/js/lib/side.js?v=2";
+    s.src = "/assets/js/lib/side.js?v=3";
     s.onload = s.onerror = () => resolve();
     document.head.append(s);
   });

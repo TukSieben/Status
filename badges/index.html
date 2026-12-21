@@ -20,10 +20,10 @@
   <link rel="stylesheet" href="/assets/css/base.css?v=37">
   <link rel="stylesheet" href="/assets/css/components/cards.css?v=30">
   <link rel="stylesheet" href="/assets/css/components/stream.css?v=32">
-  <link rel="stylesheet" href="/assets/css/pages/badges.css?v=35">
+  <link rel="stylesheet" href="/assets/css/pages/badges.css?v=36">
 </head>
 <body>
-  <script src="/assets/js/lib/side.js?v=2"></script>
+  <script src="/assets/js/lib/side.js?v=3"></script>
   <header class="nav">
     <div class="wrap nav-inner">
       <div class="nav-left">
@@ -107,16 +107,23 @@
     <!-- Watch-time planner for missing free badges (only after a check) -->
     <section class="watch-plan hidden" id="watchPlan" aria-label="Free badge watch planner"></section>
 
+    <!-- Restricted-channel ("eligible channels only") drops live status -->
+    <section class="restricted-box hidden" id="restrictedBox" aria-label="Eligible-channel drops live status"></section>
+
     <!-- AVAILABLE -->
     <section class="section" id="available">
       <div class="section-head">
         <h2>Available</h2>
-        <div class="chips" id="filterChips" role="group" aria-label="Filter">
-          <button type="button" class="chip is-active" data-filter="all">All</button>
-          <button type="button" class="chip hidden" data-filter="missing">Missing</button>
-          <button type="button" class="chip hidden" data-filter="owned">Owned</button>
-          <button type="button" class="chip" data-filter="free">Free</button>
-          <button type="button" class="chip" data-filter="paid">Paid</button>
+        <div class="filter-actions">
+          <div class="chips" id="filterChips" role="group" aria-label="Filter">
+            <button type="button" class="chip is-active" data-filter="all">All</button>
+            <button type="button" class="chip hidden" data-filter="missing">Missing</button>
+            <button type="button" class="chip hidden" data-filter="owned">Owned</button>
+            <button type="button" class="chip" data-filter="free">Free</button>
+            <button type="button" class="chip" data-filter="paid">Paid</button>
+            <button type="button" class="chip hidden" data-filter="saved" id="savedChip">Saved</button>
+          </div>
+          <button type="button" class="wp-btn hidden" id="exportSavedBtn" title="Download calendar reminders for your saved badges">Export saved (.ics)</button>
         </div>
       </div>
       <div class="grid" id="activeGrid"></div>
@@ -139,6 +146,6 @@
   </footer>
 
 
-  <script type="module" src="/assets/js/pages/badges.js?v=43"></script>
+  <script type="module" src="/assets/js/pages/badges.js?v=44"></script>
 </body>
 </html>

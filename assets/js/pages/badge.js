@@ -3,7 +3,8 @@ import { $, el, img, onImgError, badgeImg, badgeHref, showToast, loadBadges, wat
 import { fetchChannel, earnableOnStream, paintLiveIndicators } from "../lib/twitch.js";
 import { syncLiveEmbed } from "../lib/live-embed.js?v=1";
 import { plannedMonth, plannedLabel } from "../lib/planned.js?v=1";
-import { calendarEvent, googleCalendarUrl, icsText } from "../lib/calendar.js?v=1";
+import { calendarEvent, googleCalendarUrl, icsText } from "../lib/calendar.js?v=2";
+import { isSaved, toggleSaved } from "../lib/saved.js?v=1";
 
 let badge = null;
 let all = [];
@@ -165,6 +166,7 @@ function renderHero() {
   const cost = $("bdCost");
   cost.textContent = paid ? "Paid" : "Free";
   cost.className = `bd-cost ${paid ? "is-paid" : "is-free"}`;
+  renderSaveButton();
 
   // Part of a bigger campaign? → link to its collection page (/c/<game>/)
   const baseGame = (t) => String(t || "").replace(/\s*\((subscribe|watch|sub)\)\s*$/i, "").trim();
@@ -531,6 +533,24 @@ function renderOther() {
 }
 
 /* ---------- init ---------- */
+
+/* ---------- watchlist save button ---------- */
+
+function renderSaveButton() {
+  const btn = $("bdSaveBtn");
+  if (!btn || !badge) return;
+  const saved = isSaved(badge.setID);
+  btn.textContent = saved ? "★ Saved" : "☆ Save";
+  btn.classList.toggle("is-saved", saved);
+  btn.setAttribute("aria-pressed", String(saved));
+}
+
+$("bdSaveBtn")?.addEventListener("click", () => {
+  if (!badge) return;
+  const saved = toggleSaved(badge.setID);
+  renderSaveButton();
+  showToast(saved ? "Saved to watchlist" : "Removed from watchlist");
+});
 
 /* ---------- chat preview controls ---------- */
 

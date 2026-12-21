@@ -36,6 +36,13 @@
 .bd-state.is-ended, .bd-state.is-unknown { color: var(--text-2); background: var(--panel-2); border-color: var(--line); }
 .bd-cost.is-free { color: var(--text-2); background: var(--panel-2); border-color: var(--line); }
 .bd-cost.is-paid { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-line); }
+.bd-save-btn {
+  font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 5px;
+  border: 1px solid var(--line); background: var(--panel-2); color: var(--text-2);
+  cursor: pointer; transition: color .14s, border-color .14s, background .14s;
+}
+.bd-save-btn:hover { color: var(--text); border-color: var(--line-2); }
+.bd-save-btn.is-saved { color: var(--amber); border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.12); }
 
 /* ---------- 2. When ---------- */
 .bd-when { padding: 20px 22px; display: flex; flex-direction: column; gap: 16px; }

@@ -68,6 +68,53 @@
   .wp-btn { flex: 1; }
 }
 
+/* Filter row + saved watchlist */
+.filter-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.card { position: relative; }
+.save-star {
+  position: absolute; top: 8px; right: 8px; z-index: 2;
+  width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line);
+  background: rgba(15, 17, 23, 0.84); color: var(--text-3);
+  font-size: 13px; line-height: 1; display: grid; place-items: center;
+  cursor: pointer; transition: color .14s, border-color .14s, background .14s;
+}
+.save-star:hover { color: var(--text); border-color: var(--line-2); }
+.save-star.is-saved { color: var(--amber); border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.14); }
+.mini-side .save-star { position: static; width: 24px; height: 24px; font-size: 12px; }
+/* Keep card-flag clear of the star button */
+.card-flag { right: 40px; }
+
+/* Restricted-channel ("eligible channels only") drops live overview */
+.restricted-box {
+  margin-top: 12px; padding: 13px 16px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 10px;
+}
+.restr-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.restr-head h2 { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+.restr-note { font-size: 11.5px; color: var(--text-3); }
+.restr-list { display: flex; flex-direction: column; gap: 8px; }
+.restr-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 9px 12px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--line);
+}
+.restr-badge { display: inline-flex; align-items: center; gap: 9px; min-width: 0; color: var(--text); }
+.restr-img { width: 26px; height: 26px; object-fit: contain; flex-shrink: 0; }
+.restr-title { font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.restr-channels { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.restr-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px;
+  background: var(--panel); border: 1px solid var(--line); font-size: 12px; color: var(--text);
+  transition: border-color .14s;
+}
+.restr-chip.is-live { border-color: rgba(239, 68, 68, 0.45); }
+.restr-chip.is-live:hover { border-color: rgba(239, 68, 68, 0.75); }
+.restr-chip small { font-family: var(--mono); font-size: 11px; color: var(--text-3); }
+.restr-live-dot {
+  font-size: 9.5px; font-weight: 700; letter-spacing: .05em; color: #fff;
+  background: var(--live); border-radius: 3px; padding: 1px 4px;
+}
+.restr-empty { font-size: 12px; color: var(--text-3); }
+
 
 /* ---------- Collection of the checked user ---------- */
 .coll { padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
