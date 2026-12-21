@@ -10,8 +10,10 @@
   <meta property="og:description" content="D&amp;D Red Dragon is a Twitch badge. Watch 30m in Dungeons &amp; Dragons (1 eligible channels). Available from Dec 9, 2026 to Dec 31, 2026 (UTC).">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://badgestatus.net/badge/dnd-red-dragon/">
-  <meta property="og:image" content="https://static-cdn.jtvnw.net/badges/v1/8efc70c8-63d7-440a-924a-a0dd8324a0e0/3">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://badgestatus.net/assets/og/dnd-red-dragon.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="/assets/img/logo.png">
   <link rel="apple-touch-icon" href="/assets/img/logo.png">
   <link rel="manifest" href="/manifest.json">
@@ -23,10 +25,10 @@
   <link rel="stylesheet" href="/assets/css/base.css?v=37">
   <link rel="stylesheet" href="/assets/css/components/cards.css?v=30">
   <link rel="stylesheet" href="/assets/css/components/stream.css?v=32">
-  <link rel="stylesheet" href="/assets/css/pages/badge.css?v=34">
+  <link rel="stylesheet" href="/assets/css/pages/badge.css?v=35">
 </head>
 <body>
-  <script src="/assets/js/lib/side.js?v=2"></script>
+  <script src="/assets/js/lib/side.js?v=3"></script>
   <header class="nav">
     <div class="wrap nav-inner">
       <div class="nav-left">
@@ -78,6 +80,7 @@
         <div class="bd-badges">
           <span class="bd-state" id="bdState"></span>
           <span class="bd-cost" id="bdCost"></span>
+          <button type="button" class="bd-save-btn" id="bdSaveBtn" aria-pressed="false">☆ Save</button>
         </div>
         <a class="bd-collection hidden" id="bdCollection" href="/badges/"></a>
         <div class="bd-cal hidden" id="bdCal">
@@ -199,6 +202,6 @@
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="/assets/js/pages/badge.js?v=45"></script>
+  <script type="module" src="/assets/js/pages/badge.js?v=46"></script>
 </body>
 </html>
