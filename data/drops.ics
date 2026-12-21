@@ -411,17 +411,6 @@ DESCRIPTION:The Merlies — Watch 30m in The Merlies\n\nDetails: https://ba
 URL:https://badgestatus.net/badge/merlies/
 END:VEVENT
 BEGIN:VEVENT
-UID:support-a-streamer-2027-20261214@badgestatus.net
-DTSTAMP:20261130T230205Z
-DTSTART:20261214T160000Z
-DTEND:20261221T155900Z
-SUMMARY:Support a Streamer 2027 (Paid Twitch Badge)
-DESCRIPTION:World of Tanks — Subscribe (Tier 1) or Gift 1 Tier 1 Sub in W
- orld of Tanks\n\nDetails: https://badgestatus.net/badge/support-a-streamer
- -2027/
-URL:https://badgestatus.net/badge/support-a-streamer-2027/
-END:VEVENT
-BEGIN:VEVENT
 UID:chijiko-20261217@badgestatus.net
 DTSTAMP:20261203T022230Z
 DTSTART:20261217T050000Z
