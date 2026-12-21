@@ -1,6 +1,6 @@
 // Full-screen badge view for one game (default Two Point Museum) in a bright museum look (teal hall, gold frames, confetti).
 // Shows the game's badges big (one badge → a large hero card), how to get them, how rare they are and a countdown.
-import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=8";
+import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=9";
 import { startPixelAlien } from "../lib/pixel-alien.js?v=7";
 import { startMeme } from "../lib/meme.js?v=3";
 import { startHunters } from "../lib/hunters.js?v=1";

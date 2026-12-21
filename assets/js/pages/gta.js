@@ -1,6 +1,6 @@
 // Full-screen badge view for one game (default GTA VI): free badges with how to get them, sub badges, countdown.
 import { startDaylight, setVars } from "../lib/daylight.js?v=1";
-import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=8";
+import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=9";
 import { startPixelAlien } from "../lib/pixel-alien.js?v=7";
 import { startMeme } from "../lib/meme.js?v=3";
 import { startHunters } from "../lib/hunters.js?v=1";

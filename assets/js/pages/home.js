@@ -75,8 +75,46 @@ function emptyNote(text) {
   return el("div", "mini-empty", text);
 }
 
+const isFreeBadge = (b) => b.cost !== "paid" && !/subscri|gift|cheer|\bbits\b/i.test(b.objective || "");
+const DAY_MS = 24 * 3_600_000;
+let lastUrgentCount = -1;
+
+function urgentFreeBadges(active) {
+  const now = Date.now();
+  return active
+    .filter((b) => {
+      if (!isFreeBadge(b)) return false;
+      const left = Date.parse(b.endAt || "") - now;
+      return left > 0 && left <= DAY_MS;
+    })
+    .sort((a, b) => Date.parse(a.endAt) - Date.parse(b.endAt));
+}
+
+function renderUrgentBanner(active) {
+  const banner = $("urgentBanner");
+  if (!banner) return;
+  const list = urgentFreeBadges(active);
+  lastUrgentCount = list.length;
+  banner.classList.toggle("hidden", !list.length);
+  if (!list.length) return;
+  const first = list[0];
+  const text = el("span", "urgent-text");
+  text.append(el("b", "", first.title));
+  if (list.length > 1) text.append(el("span", "muted", ` (+${list.length - 1} more)`));
+  const cta = el("a", "box-link urgent-cta", list.length > 1 ? "View all free →" : "View badge →");
+  cta.href = list.length > 1 ? "/badges/?free=1" : badgeHref(first);
+  banner.replaceChildren(
+    badgeImg(first, "urgent-img", 2),
+    el("span", "urgent-pill", "Free · Ends < 24h"),
+    text,
+    timerSpan(Date.parse(first.endAt), "is-urgent"),
+    cta
+  );
+}
+
 function render() {
   const { active, upcoming } = splitBadges(badges);
+  renderUrgentBanner(active);
 
   $("heroActive").textContent = String(active.length);
   const announced = announcedBadges();
@@ -141,7 +179,8 @@ function tick() {
   const { active, upcoming } = splitBadges(badges);
   if (
     active.length !== Number($("heroActive").textContent) ||
-    upcoming.length + announcedBadges().length !== Number($("heroUpcoming").textContent)
+    upcoming.length + announcedBadges().length !== Number($("heroUpcoming").textContent) ||
+    urgentFreeBadges(active).length !== lastUrgentCount
   ) {
     render();
   }

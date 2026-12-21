@@ -1,6 +1,6 @@
 // 1920×1080 stream overlay. No interaction — it just keeps itself up to date.
 import { startDaylight, setVars } from "../lib/daylight.js?v=1";
-import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=8";
+import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=9";
 import { startPixelAlien } from "../lib/pixel-alien.js?v=7";
 import { startHunters } from "../lib/hunters.js?v=1";
 import { startFollowGoal } from "../lib/follow-goal.js?v=1";

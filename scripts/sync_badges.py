@@ -16,6 +16,7 @@ import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 from pathlib import Path
 from typing import Any
 
@@ -47,6 +48,7 @@ DATA_DIR = ROOT_DIR / "data"
 BADGES_PATH = DATA_DIR / "badges.json"
 CHANGELOG_PATH = DATA_DIR / "changelog.json"
 DROPS_ICS_PATH = DATA_DIR / "drops.ics"
+FEED_XML_PATH = DATA_DIR / "feed.xml"
 EMOTES_PATH = DATA_DIR / "emotes.json"
 PRICES_PATH = DATA_DIR / "prices.json"
 COLLECTION_TEMPLATE = ROOT_DIR / "collection" / "index.html"
@@ -955,6 +957,7 @@ def main() -> None:
     write_badge_pages(next_badges)
     write_sitemap(next_badges)
     write_drops_ics(next_badges, now_dt)
+    write_rss_feed(next_badges, now_dt)
 
     print(
         f"Synced {len(next_badges)} badges ({unique_sets} sets). "
@@ -1236,6 +1239,68 @@ def write_drops_ics(badges: list[dict[str, Any]], now_dt: datetime) -> None:
     if not DROPS_ICS_PATH.exists() or DROPS_ICS_PATH.read_bytes().decode("utf-8") != ics_text:
         DROPS_ICS_PATH.write_bytes(ics_text.encode("utf-8"))
     print(f"Calendar feed: {len(items)} drops")
+
+
+def write_rss_feed(badges: list[dict[str, Any]], now_dt: datetime) -> None:
+    """Generate deterministic RSS 2.0 feed data/feed.xml for active and upcoming badge drops."""
+    items: list[tuple[datetime, str, dict[str, Any], datetime | None, datetime]] = []
+    fallback_dt = datetime(2026, 1, 1, 0, 0, 0, tzinfo=timezone.utc)
+    for sid, b in newest_per_set(badges).items():
+        if b.get("alwaysAvailable"):
+            continue
+        end_dt = parse_dt(b.get("endAt"))
+        if not end_dt or end_dt <= now_dt:
+            continue
+        start_dt = parse_dt(b.get("startAt"))
+        pub_dt = start_dt or parse_dt(b.get("firstSeen")) or fallback_dt
+        items.append((pub_dt, sid, b, start_dt, end_dt))
+    items.sort(key=lambda t: (t[0], t[1]), reverse=True)
+    items = items[:40]
+    build_dt = items[0][0] if items else fallback_dt
+
+    xml_parts = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+        "  <channel>",
+        "    <title>BadgeStatus — Twitch Badge Drops</title>",
+        f"    <link>{SITE}/</link>",
+        "    <description>Active and upcoming Twitch global badge drops, how to earn them, and when they end.</description>",
+        "    <language>en</language>",
+        f'    <atom:link href="{SITE}/data/feed.xml" rel="self" type="application/rss+xml"/>',
+        f"    <lastBuildDate>{format_datetime(build_dt, usegmt=True)}</lastBuildDate>",
+    ]
+    for pub_dt, sid, b, start_dt, end_dt in items:
+        title = (b.get("title") or sid).strip()
+        cost_label = "Paid" if b.get("cost") == "paid" else "Free"
+        status_label = "Coming soon" if (start_dt and start_dt > now_dt) else "Available now"
+        game = (b.get("game") or b.get("eventName") or "").strip()
+        how = (b.get("objective") or b.get("description") or "").strip()
+        url = f"{SITE}/badge/{sid}/" if SAFE_ID.match(sid) else f"{SITE}/badge/?id={urllib.parse.quote(sid)}"
+        end_label = f"{end_dt.strftime('%b')} {end_dt.day}, {end_dt.year}"
+        desc_bits = [f"{status_label} · {cost_label}"]
+        if game:
+            desc_bits.append(game)
+        if how:
+            desc_bits.append(how)
+        if end_label:
+            desc_bits.append(f"Ends {end_label} (UTC)")
+        desc = " — ".join(desc_bits)
+        img = b.get("image4x") or b.get("image2x") or ""
+        xml_parts += [
+            "    <item>",
+            f"      <title>{html_escape(title)} ({cost_label} Twitch Badge)</title>",
+            f"      <link>{html_escape(url)}</link>",
+            f'      <guid isPermaLink="false">{html_escape(sid)}-{pub_dt.strftime("%Y%m%d")}</guid>',
+            f"      <pubDate>{format_datetime(pub_dt, usegmt=True)}</pubDate>",
+            f"      <description>{html_escape(desc)}</description>",
+            *([f'      <enclosure url="{html_escape(img)}" type="image/png" length="0"/>'] if img else []),
+            "    </item>",
+        ]
+    xml_parts += ["  </channel>", "</rss>", ""]
+    xml_text = "\n".join(xml_parts)
+    if not FEED_XML_PATH.exists() or FEED_XML_PATH.read_text(encoding="utf-8") != xml_text:
+        FEED_XML_PATH.write_text(xml_text, encoding="utf-8", newline="\n")
+    print(f"RSS feed: {len(items)} items")
 
 
 def html_escape(text: str) -> str:

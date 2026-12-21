@@ -1,7 +1,7 @@
 // Full-screen view for the two ARC Raiders badges (free: ARC Logo, sub: ARC Duck) side by side, each with how to get it.
 // Same data + meme logic as the other game overlays (granturismo.js / aion.js). Until the badge snapshot has the two
 // badges (or their dates), the page shows what's already known about them, so it works from day one.
-import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=8";
+import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=9";
 import { startPixelAlien } from "../lib/pixel-alien.js?v=7";
 import { startMeme } from "../lib/meme.js?v=3";
 import { startHunters } from "../lib/hunters.js?v=1";

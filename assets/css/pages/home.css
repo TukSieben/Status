@@ -2,6 +2,42 @@
 
 .home-content { gap: 32px; }
 
+/* ---------- Ending in < 24h free-badge notice ---------- */
+.urgent-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  font-size: 13.5px;
+  color: var(--text);
+}
+.urgent-img { width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; border-radius: 4px; }
+.urgent-pill {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--amber);
+  flex-shrink: 0;
+}
+.urgent-text { color: var(--text); min-width: 0; }
+.urgent-text b { font-weight: 600; }
+.urgent-text .muted { color: var(--text-2); }
+.urgent-cta { margin-left: auto; flex-shrink: 0; }
+@media (max-width: 640px) {
+  .urgent-cta { margin-left: 0; width: 100%; }
+}
+
+.section-actions { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
 /* ---------- Hero ---------- */
 .hero {
   display: grid;

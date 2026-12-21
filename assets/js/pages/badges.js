@@ -387,6 +387,9 @@ async function init() {
   const data = await loadBadges();
   state.badges = data.badges;
   $("footerSync").textContent = data.syncedAt ? `Updated ${formatDate(data.syncedAt)}` : "";
+  const qp = new URLSearchParams(location.search);
+  if (qp.get("free") === "1" || qp.get("filter") === "free") state.filter = "free";
+  else if (qp.get("filter") === "paid") state.filter = "paid";
   render();
 
   const urlUser = new URLSearchParams(location.search).get("user");

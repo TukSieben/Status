@@ -4,7 +4,7 @@
 // Same data + meme logic as the other overlays (worldoftanks.js).
 // ?with=wot: on a World of Tanks stream one gift sub here counts twice — for the WoT sub badge and for the counter.
 // The WoT badge gets its own card next to the counter until it ends; then the page is the plain gifter view again.
-import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=8";
+import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=9";
 import { startPixelAlien } from "../lib/pixel-alien.js?v=7";
 import { startMeme } from "../lib/meme.js?v=3";
 import { startHunters } from "../lib/hunters.js?v=1";

@@ -1,6 +1,6 @@
 // Full-screen badge view for ACE COMBAT 8 in a calm tactical-HUD look: lock-on reticle around the badge,
 // briefing steps, rarity, countdown. Same data + meme logic as the other game overlays (fallout.js).
-import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=8";
+import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=9";
 import { startPixelAlien } from "../lib/pixel-alien.js?v=7";
 import { startMeme } from "../lib/meme.js?v=3";
 import { startHunters } from "../lib/hunters.js?v=1";

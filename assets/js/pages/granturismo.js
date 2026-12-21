@@ -1,7 +1,7 @@
 // Full-screen badge view for Gran Turismo 7 in a calm race-broadcast look: the badge inside a rev counter, the steps
 // as a timing tower, rarity as sector colours, a race-clock countdown. Same data + meme logic as the other game
 // overlays (aion.js / acecombat.js).
-import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=8";
+import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=9";
 import { startPixelAlien } from "../lib/pixel-alien.js?v=7";
 import { startMeme } from "../lib/meme.js?v=3";
 import { startHunters } from "../lib/hunters.js?v=1";

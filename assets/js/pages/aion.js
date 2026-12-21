@@ -1,6 +1,6 @@
 // Full-screen badge view for AION 2 in a calm celestial look: the badge in a winged halo, steps, rarity or the
 // drop window, countdown. Same data + meme logic as the other game overlays (acecombat.js / fallout.js).
-import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=8";
+import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=9";
 import { startPixelAlien } from "../lib/pixel-alien.js?v=7";
 import { startMeme } from "../lib/meme.js?v=3";
 import { startHunters } from "../lib/hunters.js?v=1";

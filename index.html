@@ -18,6 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://badgestatus.net/">
   <link rel="canonical" href="https://badgestatus.net/">
+  <link rel="alternate" type="application/rss+xml" title="BadgeStatus — Twitch Badge Drops" href="/data/feed.xml">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BadgeStatus","alternateName":"BadgeStatus Twitch Badge Tracker","url":"https://badgestatus.net/","description":"Every Twitch global badge: what you can get right now, how to get it, when it ends and which ones you are still missing."}</script>
   <link rel="icon" type="image/png" href="/assets/img/logo.png">
   <link rel="apple-touch-icon" href="/assets/img/logo.png">
@@ -29,7 +30,7 @@
   <link rel="stylesheet" href="/assets/css/components/cards.css?v=30">
   <link rel="stylesheet" href="/assets/css/components/stream.css?v=32">
   <link rel="stylesheet" href="/assets/css/components/schedule.css?v=35">
-  <link rel="stylesheet" href="/assets/css/pages/home.css?v=30">
+  <link rel="stylesheet" href="/assets/css/pages/home.css?v=31">
 </head>
 <body>
   <script src="/assets/js/lib/side.js?v=1"></script>
@@ -58,6 +59,7 @@
   </header>
 
   <main class="wrap main home-content">
+    <div class="urgent-banner hidden" id="urgentBanner" role="status"></div>
     <!-- HERO -->
     <section class="panel hero">
       <div class="hero-text">
@@ -122,7 +124,10 @@
     <section class="section" id="schedule">
       <div class="section-head">
         <h2>Drop schedule</h2>
-        <a href="/data/drops.ics" class="box-link" title="Subscribe in Google Calendar, Apple Calendar, or Outlook">Subscribe (.ics) →</a>
+        <div class="section-actions">
+          <a href="/data/drops.ics" class="box-link" title="Subscribe in Google Calendar, Apple Calendar, or Outlook">Subscribe (.ics) →</a>
+          <a href="/data/feed.xml" class="box-link" title="Subscribe via RSS reader or Discord bot">RSS →</a>
+        </div>
       </div>
       <div class="panel sched" id="scheduleRoot"></div>
     </section>
@@ -136,6 +141,6 @@
     </div>
   </footer>
 
-  <script type="module" src="/assets/js/pages/home.js?v=41"></script>
+  <script type="module" src="/assets/js/pages/home.js?v=42"></script>
 </body>
 </html>

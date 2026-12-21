@@ -29,7 +29,7 @@ const STYLE = `
 @media (prefers-reduced-motion: reduce){.echo-bubble,.echo-bubble.out{transform:none!important;transition:none!important}}
 `;
 
-const FIXED = new Set(["osrs", "cs2", "lol", "badges", "badge", "next", "ending", "missing", "badgestatus", "activebadges", "nextdrop", "endingsoon", "mybadges", "badgehelp"]);
+const FIXED = new Set(["osrs", "cs2", "lol", "badges", "badge", "free", "freebadges", "next", "ending", "missing", "badgestatus", "activebadges", "nextdrop", "endingsoon", "mybadges", "badgehelp"]);
 const PALETTE = ["#c4b5fd", "#9fe1cb", "#f4c0d1", "#fac775", "#b5d4f4", "#f5c4b3"];
 const ROMAN = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10 };
 
@@ -210,6 +210,15 @@ export function startChatEcho(host, { position = { right: 64, bottom: 120 }, get
         .filter((b) => Date.parse(b.startAt || "") > now)
         .sort((a, b) => Date.parse(a.startAt) - Date.parse(b.startAt));
       return packIcons(upcoming, 3);
+    }
+    if (k === "free" || k === "freebadges") {
+      const free = currentBadges(all, now)
+        .filter((b) => {
+          const s = Date.parse(b.startAt || "");
+          return (Number.isNaN(s) || s <= now) && b.cost !== "paid" && !/subscri|gift|cheer|\bbits\b/i.test(b.objective || "");
+        })
+        .sort((a, b) => Date.parse(a.endAt) - Date.parse(b.endAt));
+      return packIcons(free, 3);
     }
     if (k === "badges" || k === "activebadges") {
       const active = currentBadges(all, now)
