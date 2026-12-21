@@ -4,7 +4,7 @@
 // worldoftanks.js.
 import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=7";
 import { startPixelAlien } from "../lib/pixel-alien.js?v=7";
-import { startMeme } from "../lib/meme.js?v=2";
+import { startMeme } from "../lib/meme.js?v=3";
 import { startHunters } from "../lib/hunters.js?v=1";
 import { startFollowGoal } from "../lib/follow-goal.js?v=1";
 import { startLiveTag } from "../lib/live-tag.js?v=5";

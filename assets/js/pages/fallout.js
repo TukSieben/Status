@@ -2,7 +2,7 @@
 // Shows the game's badges big (one badge → a large hero card), how to get them, how rare they are and a countdown.
 import { startChatEcho, avatarOf } from "../lib/chat-echo.js?v=7";
 import { startPixelAlien } from "../lib/pixel-alien.js?v=7";
-import { startMeme } from "../lib/meme.js?v=1";
+import { startMeme } from "../lib/meme.js?v=3";
 import { startHunters } from "../lib/hunters.js?v=1";
 import { startFollowGoal } from "../lib/follow-goal.js?v=1";
 import { startLiveTag } from "../lib/live-tag.js?v=5";
