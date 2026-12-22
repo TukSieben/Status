@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-22T11:00:26Z",
+  "syncedAt": "2026-12-22T11:15:20Z",
   "totalBadges": 641,
   "uniqueSets": 511,
   "trackedOwners": 454,
@@ -11416,7 +11416,7 @@
       "alwaysAvailable": false,
       "year": 2026,
       "userCount": 143512,
-      "percentage": 0.089,
+      "percentage": 0.0889,
       "startAt": "2026-12-08T14:00:00Z",
       "endAt": "2027-01-08T14:00:00Z",
       "eventName": "Twitch Recap",
