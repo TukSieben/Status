@@ -1,5 +1,5 @@
 {
-"updatedAt":"2026-12-19T03:07:24Z",
+"updatedAt":"2026-12-22T03:00:38Z",
 "source":"PotatBotat API (api.potat.app). Prices are set by PotatBotat.",
 "prices":{
 "007-gun-barrel/1":{
@@ -56,7 +56,7 @@
 },
 "arc-duck/1":{
 "cost":"paid",
-"priceUsd":null
+"priceUsd":5.99
 },
 "arc-logo/1":{
 "cost":"free",
@@ -392,7 +392,7 @@
 },
 "epic-gifter-2026/1":{
 "cost":"paid",
-"priceUsd":null
+"priceUsd":2.0
 },
 "evo-2025/1":{
 "cost":"paid",
@@ -599,7 +599,7 @@
 "priceUsd":0.0
 },
 "golduck/1":{
-"cost":"paid",
+"cost":"free",
 "priceUsd":null
 },
 "gone-bananas/1":{
@@ -868,7 +868,7 @@
 },
 "munchlax/1":{
 "cost":"paid",
-"priceUsd":null
+"priceUsd":5.99
 },
 "nahobiho/1":{
 "cost":"paid",
@@ -988,7 +988,7 @@
 },
 "psyduck/1":{
 "cost":"paid",
-"priceUsd":null
+"priceUsd":5.99
 },
 "puacl2026-finals-charizard/1":{
 "cost":"paid",
@@ -1167,16 +1167,16 @@
 "priceUsd":5.99
 },
 "slowbro/1":{
-"cost":"paid",
+"cost":"free",
 "priceUsd":null
 },
 "slowpoke/1":{
 "cost":"paid",
-"priceUsd":null
+"priceUsd":5.99
 },
 "snorlax/1":{
 "cost":"paid",
-"priceUsd":null
+"priceUsd":5.99
 },
 "solasta-2-multiplayer/1":{
 "cost":"free",
@@ -1460,11 +1460,11 @@
 },
 "ultimate-gifter-2026/1":{
 "cost":"paid",
-"priceUsd":null
+"priceUsd":2.0
 },
 "ultra-gifter-2026/1":{
 "cost":"paid",
-"priceUsd":null
+"priceUsd":2.0
 },
 "ultramarine/1":{
 "cost":"paid",
