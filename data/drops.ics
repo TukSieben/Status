@@ -42,17 +42,6 @@ DESCRIPTION:Just Chatting\, DJs (+18 categories) — Watch 20m in Just Chat
 URL:https://badgestatus.net/badge/charmeleon/
 END:VEVENT
 BEGIN:VEVENT
-UID:gastly-20261016@badgestatus.net
-DTSTAMP:20261116T233423Z
-DTSTART:20261016T170000Z
-DTEND:20270130T225900Z
-SUMMARY:Gastly (Paid Twitch Badge)
-DESCRIPTION:DJs\, Just Chatting (+18 categories) — Subscribe (Tier 1) or 
- Gift 1 Tier 1 Sub & Watch 20m in DJs\, Just Chatting (+18 categories)\n\nD
- etails: https://badgestatus.net/badge/gastly/
-URL:https://badgestatus.net/badge/gastly/
-END:VEVENT
-BEGIN:VEVENT
 UID:gengar-20261016@badgestatus.net
 DTSTAMP:20261116T233423Z
 DTSTART:20261016T170000Z
@@ -280,10 +269,57 @@ DESCRIPTION:Dungeons & Dragons — Watch 30m in Dungeons & Dragons (1 eligi
 URL:https://badgestatus.net/badge/dnd-red-dragon/
 END:VEVENT
 BEGIN:VEVENT
+UID:piplup-20261210@badgestatus.net
+DTSTAMP:20261202T002230Z
+DTSTART:20261210T180000Z
+DTEND:20270101T060000Z
+SUMMARY:Piplup (Free Twitch Badge)
+DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
+ — Watch 20m in Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 catego
+ ries)\n\nDetails: https://badgestatus.net/badge/piplup/
+URL:https://badgestatus.net/badge/piplup/
+END:VEVENT
+BEGIN:VEVENT
+UID:munchlax-20261210@badgestatus.net
+DTSTAMP:20261202T002230Z
+DTSTART:20261210T180000Z
+DTEND:20270131T060000Z
+SUMMARY:Munchlax (Paid Twitch Badge)
+DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
+ — Subscribe (Tier 1) or Gift 1 Tier 1 Sub & Watch 20m in Pokémon FireRe
+ d/LeafGreen\, Pokémon Pokopia (+20 categories)\n\nDetails: https://badges
+ tatus.net/badge/munchlax/
+URL:https://badgestatus.net/badge/munchlax/
+END:VEVENT
+BEGIN:VEVENT
+UID:psyduck-20261210@badgestatus.net
+DTSTAMP:20261202T002230Z
+DTSTART:20261210T180000Z
+DTEND:20270131T060000Z
+SUMMARY:Psyduck (Paid Twitch Badge)
+DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
+ — Subscribe (Tier 1) or Gift 1 Tier 1 Sub & Watch 20m in Pokémon FireRe
+ d/LeafGreen\, Pokémon Pokopia (+20 categories)\n\nDetails: https://badges
+ tatus.net/badge/psyduck/
+URL:https://badgestatus.net/badge/psyduck/
+END:VEVENT
+BEGIN:VEVENT
+UID:slowpoke-20261210@badgestatus.net
+DTSTAMP:20261202T002230Z
+DTSTART:20261210T180000Z
+DTEND:20270131T060000Z
+SUMMARY:Slowpoke (Paid Twitch Badge)
+DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
+ — Subscribe (Tier 1) or Gift 1 Tier 1 Sub & Watch 20m in Pokémon FireRe
+ d/LeafGreen\, Pokémon Pokopia (+20 categories)\n\nDetails: https://badges
+ tatus.net/badge/slowpoke/
+URL:https://badgestatus.net/badge/slowpoke/
+END:VEVENT
+BEGIN:VEVENT
 UID:empoleon-20261210@badgestatus.net
 DTSTAMP:20261202T002230Z
 DTSTART:20261210T180000Z
-DTEND:20270302T080000Z
+DTEND:20270302T060000Z
 SUMMARY:Empoleon (Free Twitch Badge)
 DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
  — Watch 20m in Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 catego
@@ -294,7 +330,7 @@ BEGIN:VEVENT
 UID:golduck-20261210@badgestatus.net
 DTSTAMP:20261202T002230Z
 DTSTART:20261210T180000Z
-DTEND:20270302T080000Z
+DTEND:20270302T060000Z
 SUMMARY:Golduck (Paid Twitch Badge)
 DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
  — Watch 20m in Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 catego
@@ -302,33 +338,10 @@ DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories)
 URL:https://badgestatus.net/badge/golduck/
 END:VEVENT
 BEGIN:VEVENT
-UID:munchlax-20261210@badgestatus.net
-DTSTAMP:20261202T002230Z
-DTSTART:20261210T180000Z
-DTEND:20270302T080000Z
-SUMMARY:Munchlax (Paid Twitch Badge)
-DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
- — Subscribe (Tier 1) or Gift 1 Tier 1 Sub & Watch 20m in Pokémon FireRe
- d/LeafGreen\, Pokémon Pokopia (+20 categories)\n\nDetails: https://badges
- tatus.net/badge/munchlax/
-URL:https://badgestatus.net/badge/munchlax/
-END:VEVENT
-BEGIN:VEVENT
-UID:piplup-20261210@badgestatus.net
-DTSTAMP:20261202T002230Z
-DTSTART:20261210T180000Z
-DTEND:20270302T080000Z
-SUMMARY:Piplup (Free Twitch Badge)
-DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
- — Watch 20m in Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 catego
- ries)\n\nDetails: https://badgestatus.net/badge/piplup/
-URL:https://badgestatus.net/badge/piplup/
-END:VEVENT
-BEGIN:VEVENT
 UID:prinplup-20261210@badgestatus.net
 DTSTAMP:20261202T002230Z
 DTSTART:20261210T180000Z
-DTEND:20270302T080000Z
+DTEND:20270302T060000Z
 SUMMARY:Prinplup (Free Twitch Badge)
 DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
  — Watch 20m in Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 catego
@@ -336,22 +349,10 @@ DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories)
 URL:https://badgestatus.net/badge/prinplup/
 END:VEVENT
 BEGIN:VEVENT
-UID:psyduck-20261210@badgestatus.net
-DTSTAMP:20261202T002230Z
-DTSTART:20261210T180000Z
-DTEND:20270302T080000Z
-SUMMARY:Psyduck (Paid Twitch Badge)
-DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
- — Subscribe (Tier 1) or Gift 1 Tier 1 Sub & Watch 20m in Pokémon FireRe
- d/LeafGreen\, Pokémon Pokopia (+20 categories)\n\nDetails: https://badges
- tatus.net/badge/psyduck/
-URL:https://badgestatus.net/badge/psyduck/
-END:VEVENT
-BEGIN:VEVENT
 UID:slowbro-20261210@badgestatus.net
 DTSTAMP:20261202T002230Z
 DTSTART:20261210T180000Z
-DTEND:20270302T080000Z
+DTEND:20270302T060000Z
 SUMMARY:Slowbro (Paid Twitch Badge)
 DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
  — Watch 20m in Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 catego
@@ -359,22 +360,10 @@ DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories)
 URL:https://badgestatus.net/badge/slowbro/
 END:VEVENT
 BEGIN:VEVENT
-UID:slowpoke-20261210@badgestatus.net
-DTSTAMP:20261202T002230Z
-DTSTART:20261210T180000Z
-DTEND:20270302T080000Z
-SUMMARY:Slowpoke (Paid Twitch Badge)
-DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
- — Subscribe (Tier 1) or Gift 1 Tier 1 Sub & Watch 20m in Pokémon FireRe
- d/LeafGreen\, Pokémon Pokopia (+20 categories)\n\nDetails: https://badges
- tatus.net/badge/slowpoke/
-URL:https://badgestatus.net/badge/slowpoke/
-END:VEVENT
-BEGIN:VEVENT
 UID:snorlax-20261210@badgestatus.net
 DTSTAMP:20261202T002230Z
 DTSTART:20261210T180000Z
-DTEND:20270302T080000Z
+DTEND:20270302T060000Z
 SUMMARY:Snorlax (Paid Twitch Badge)
 DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
  — Watch 20m in Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 catego
