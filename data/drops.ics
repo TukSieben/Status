@@ -219,26 +219,6 @@ DESCRIPTION:Any — This badge was earned by checking out your 2026 Twitch
 URL:https://badgestatus.net/badge/silver-recap/
 END:VEVENT
 BEGIN:VEVENT
-UID:brysko-20261209@badgestatus.net
-DTSTAMP:20261204T201551Z
-DTSTART:20261209T170000Z
-DTEND:20261223T165900Z
-SUMMARY:Brysko (Paid Twitch Badge)
-DESCRIPTION:Warframe — Subscribe (Tier 1) or Gift 1 Tier 1 Sub in Warfram
- e\n\nDetails: https://badgestatus.net/badge/brysko/
-URL:https://badgestatus.net/badge/brysko/
-END:VEVENT
-BEGIN:VEVENT
-UID:xenoflora-20261209@badgestatus.net
-DTSTAMP:20261204T201551Z
-DTSTART:20261209T170000Z
-DTEND:20261223T165900Z
-SUMMARY:Xenoflora (Free Twitch Badge)
-DESCRIPTION:Warframe — Watch 30m in Warframe\n\nDetails: https://badgesta
- tus.net/badge/xenoflora/
-URL:https://badgestatus.net/badge/xenoflora/
-END:VEVENT
-BEGIN:VEVENT
 UID:rustmas-2026-20261209@badgestatus.net
 DTSTAMP:20261201T121346Z
 DTSTART:20261209T190000Z
