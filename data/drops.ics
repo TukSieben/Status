@@ -13,10 +13,10 @@ UID:blastoise-20261016@badgestatus.net
 DTSTAMP:20261116T233423Z
 DTSTART:20261016T170000Z
 DTEND:20270130T225900Z
-SUMMARY:Blastoise (Paid Twitch Badge)
-DESCRIPTION:Just Chatting\, DJs (+18 categories) — Watch 20m in Just Chat
- ting\, DJs (+18 categories)\n\nDetails: https://badgestatus.net/badge/blas
- toise/
+SUMMARY:Blastoise (Free Twitch Badge)
+DESCRIPTION:This badge was earned by evolving a badge from the Pokémon Fir
+ st Partners Collection campaign.\n\nDetails: https://badgestatus.net/badge
+ /blastoise/
 URL:https://badgestatus.net/badge/blastoise/
 END:VEVENT
 BEGIN:VEVENT
@@ -24,10 +24,10 @@ UID:charizard-20261016@badgestatus.net
 DTSTAMP:20261116T233423Z
 DTSTART:20261016T170000Z
 DTEND:20270130T225900Z
-SUMMARY:Charizard (Paid Twitch Badge)
-DESCRIPTION:Just Chatting\, DJs (+18 categories) — Watch 20m in Just Chat
- ting\, DJs (+18 categories)\n\nDetails: https://badgestatus.net/badge/char
- izard/
+SUMMARY:Charizard (Free Twitch Badge)
+DESCRIPTION:This badge was earned by evolving a badge from the Pokémon Fir
+ st Partners Collection campaign.\n\nDetails: https://badgestatus.net/badge
+ /charizard/
 URL:https://badgestatus.net/badge/charizard/
 END:VEVENT
 BEGIN:VEVENT
@@ -35,21 +35,30 @@ UID:charmeleon-20261016@badgestatus.net
 DTSTAMP:20261116T233423Z
 DTSTART:20261016T170000Z
 DTEND:20270130T225900Z
-SUMMARY:Charmeleon (Paid Twitch Badge)
-DESCRIPTION:Just Chatting\, DJs (+18 categories) — Watch 20m in Just Chat
- ting\, DJs (+18 categories)\n\nDetails: https://badgestatus.net/badge/char
- meleon/
+SUMMARY:Charmeleon (Free Twitch Badge)
+DESCRIPTION:This badge was earned by evolving a badge from the Pokémon Fir
+ st Partners Collection campaign.\n\nDetails: https://badgestatus.net/badge
+ /charmeleon/
 URL:https://badgestatus.net/badge/charmeleon/
+END:VEVENT
+BEGIN:VEVENT
+UID:gastly-20261016@badgestatus.net
+DTSTAMP:20261116T233423Z
+DTSTART:20261016T170000Z
+DTEND:20270130T225900Z
+SUMMARY:Gastly (Paid Twitch Badge)
+DESCRIPTION:This badge was earned during Pokémon Night Out 2026.\n\nDetail
+ s: https://badgestatus.net/badge/gastly/
+URL:https://badgestatus.net/badge/gastly/
 END:VEVENT
 BEGIN:VEVENT
 UID:gengar-20261016@badgestatus.net
 DTSTAMP:20261116T233423Z
 DTSTART:20261016T170000Z
 DTEND:20270130T225900Z
-SUMMARY:Gengar (Paid Twitch Badge)
-DESCRIPTION:Just Chatting\, DJs (+18 categories) — Watch 20m in Just Chat
- ting\, DJs (+18 categories)\n\nDetails: https://badgestatus.net/badge/geng
- ar/
+SUMMARY:Gengar (Free Twitch Badge)
+DESCRIPTION:This badge was earned by evolving the Night Out 2026 Haunter ba
+ dge.\n\nDetails: https://badgestatus.net/badge/gengar/
 URL:https://badgestatus.net/badge/gengar/
 END:VEVENT
 BEGIN:VEVENT
@@ -57,10 +66,9 @@ UID:haunter-20261016@badgestatus.net
 DTSTAMP:20261116T233423Z
 DTSTART:20261016T170000Z
 DTEND:20270130T225900Z
-SUMMARY:Haunter (Paid Twitch Badge)
-DESCRIPTION:Just Chatting\, DJs (+18 categories) — Watch 20m in Just Chat
- ting\, DJs (+18 categories)\n\nDetails: https://badgestatus.net/badge/haun
- ter/
+SUMMARY:Haunter (Free Twitch Badge)
+DESCRIPTION:This badge was earned by evolving the Night Out 2026 Gastly bad
+ ge.\n\nDetails: https://badgestatus.net/badge/haunter/
 URL:https://badgestatus.net/badge/haunter/
 END:VEVENT
 BEGIN:VEVENT
@@ -68,9 +76,10 @@ UID:ivysaur-20261016@badgestatus.net
 DTSTAMP:20261116T233423Z
 DTSTART:20261016T170000Z
 DTEND:20270130T225900Z
-SUMMARY:Ivysaur (Paid Twitch Badge)
-DESCRIPTION:DJs\, Art (+18 categories) — Watch 20m in DJs\, Art (+18 cate
- gories)\n\nDetails: https://badgestatus.net/badge/ivysaur/
+SUMMARY:Ivysaur (Free Twitch Badge)
+DESCRIPTION:This badge was earned by evolving a badge from the Pokémon Fir
+ st Partners Collection campaign.\n\nDetails: https://badgestatus.net/badge
+ /ivysaur/
 URL:https://badgestatus.net/badge/ivysaur/
 END:VEVENT
 BEGIN:VEVENT
@@ -79,9 +88,9 @@ DTSTAMP:20261116T233423Z
 DTSTART:20261016T170000Z
 DTEND:20270130T225900Z
 SUMMARY:Pikachu (Free Twitch Badge)
-DESCRIPTION:Just Chatting\, DJs (+18 categories) — Watch 20m in Just Chat
- ting\, DJs (+18 categories)\n\nDetails: https://badgestatus.net/badge/pika
- chu/
+DESCRIPTION:This badge was earned by evolving a badge from the Pokémon Fir
+ st Partners Collection campaign.\n\nDetails: https://badgestatus.net/badge
+ /pikachu/
 URL:https://badgestatus.net/badge/pikachu/
 END:VEVENT
 BEGIN:VEVENT
@@ -89,10 +98,10 @@ UID:venusaur-20261016@badgestatus.net
 DTSTAMP:20261116T233423Z
 DTSTART:20261016T170000Z
 DTEND:20270130T225900Z
-SUMMARY:Venusaur (Paid Twitch Badge)
-DESCRIPTION:Just Chatting\, DJs (+18 categories) — Watch 20m in Just Chat
- ting\, DJs (+18 categories)\n\nDetails: https://badgestatus.net/badge/venu
- saur/
+SUMMARY:Venusaur (Free Twitch Badge)
+DESCRIPTION:This badge was earned by evolving a badge from the Pokémon Fir
+ st Partners Collection campaign.\n\nDetails: https://badgestatus.net/badge
+ /venusaur/
 URL:https://badgestatus.net/badge/venusaur/
 END:VEVENT
 BEGIN:VEVENT
@@ -100,10 +109,10 @@ UID:wartortle-20261016@badgestatus.net
 DTSTAMP:20261116T233423Z
 DTSTART:20261016T170000Z
 DTEND:20270130T225900Z
-SUMMARY:Wartortle (Paid Twitch Badge)
-DESCRIPTION:Just Chatting\, DJs (+18 categories) — Watch 20m in Just Chat
- ting\, DJs (+18 categories)\n\nDetails: https://badgestatus.net/badge/wart
- ortle/
+SUMMARY:Wartortle (Free Twitch Badge)
+DESCRIPTION:This badge was earned by evolving a badge from the Pokémon Fir
+ st Partners Collection campaign.\n\nDetails: https://badgestatus.net/badge
+ /wartortle/
 URL:https://badgestatus.net/badge/wartortle/
 END:VEVENT
 BEGIN:VEVENT
@@ -112,8 +121,9 @@ DTSTAMP:20261123T184357Z
 DTSTART:20261201T000000Z
 DTEND:20261227T235900Z
 SUMMARY:RuneScape Santa Hat (Free Twitch Badge)
-DESCRIPTION:Old School RuneScape — Watch 1h in Old School RuneScape\n\nDe
- tails: https://badgestatus.net/badge/runescape-santa-hat/
+DESCRIPTION:This badge was earned by watching 60 minutes of any channel str
+ eaming in the Old School RuneScape category during December 2026.\n\nDetai
+ ls: https://badgestatus.net/badge/runescape-santa-hat/
 URL:https://badgestatus.net/badge/runescape-santa-hat/
 END:VEVENT
 BEGIN:VEVENT
@@ -122,9 +132,9 @@ DTSTAMP:20261201T102845Z
 DTSTART:20261201T150000Z
 DTEND:20261229T145800Z
 SUMMARY:Two Point Dino (Paid Twitch Badge)
-DESCRIPTION:Two Point Museum — Subscribe (Tier 1) or Gift 1 Tier 1 Sub in
-  Two Point Museum\n\nDetails: https://badgestatus.net/badge/two-point-dino
- /
+DESCRIPTION:This badge was earned by subscribing or gifting a sub to a stre
+ amer in the Two Point Museum category.\n\nDetails: https://badgestatus.net
+ /badge/two-point-dino/
 URL:https://badgestatus.net/badge/two-point-dino/
 END:VEVENT
 BEGIN:VEVENT
@@ -133,8 +143,9 @@ DTSTAMP:20261201T102845Z
 DTSTART:20261201T150000Z
 DTEND:20261229T145800Z
 SUMMARY:Two Point Pet Rock (Free Twitch Badge)
-DESCRIPTION:Two Point Museum — Watch 30m in Two Point Museum\n\nDetails: 
- https://badgestatus.net/badge/two-point-pet-rock/
+DESCRIPTION:This badge was earned by watching a streamer in the Two Point M
+ useum category for 30 minutes\n\nDetails: https://badgestatus.net/badge/tw
+ o-point-pet-rock/
 URL:https://badgestatus.net/badge/two-point-pet-rock/
 END:VEVENT
 BEGIN:VEVENT
@@ -143,8 +154,9 @@ DTSTAMP:20261130T203119Z
 DTSTART:20261201T170000Z
 DTEND:20261228T165900Z
 SUMMARY:Fallout 76: World Pets (Paid Twitch Badge)
-DESCRIPTION:Fallout 76 — Subscribe (Tier 1) or Gift 1 Tier 1 Sub in Fallo
- ut 76\n\nDetails: https://badgestatus.net/badge/fallout-76-world-pets/
+DESCRIPTION:This badge was earned by subscribing or gifting a sub to a Fall
+ out 76 creator during the launch of Fallout 76 World Pets.\n\nDetails: htt
+ ps://badgestatus.net/badge/fallout-76-world-pets/
 URL:https://badgestatus.net/badge/fallout-76-world-pets/
 END:VEVENT
 BEGIN:VEVENT
@@ -153,9 +165,9 @@ DTSTAMP:20261202T012230Z
 DTSTART:20261203T080000Z
 DTEND:20261231T075900Z
 SUMMARY:ACE COMBAT 8 Tasha (Paid Twitch Badge)
-DESCRIPTION:ACE COMBAT 8: WINGS OF THEVE — Subscribe (Tier 1) or Gift 1 T
- ier 1 Sub in ACE COMBAT 8: WINGS OF THEVE\n\nDetails: https://badgestatus.
- net/badge/ace-combat-8-tasha/
+DESCRIPTION:This badge was earned by subscribing or gifting a sub to an ACE
+  COMBAT streamer.\n\nDetails: https://badgestatus.net/badge/ace-combat-8-t
+ asha/
 URL:https://badgestatus.net/badge/ace-combat-8-tasha/
 END:VEVENT
 BEGIN:VEVENT
@@ -164,8 +176,9 @@ DTSTAMP:20261202T003730Z
 DTSTART:20261204T080000Z
 DTEND:20270101T075900Z
 SUMMARY:St Trina (Paid Twitch Badge)
-DESCRIPTION:ELDEN RING — Subscribe (Tier 1) or Gift 1 Tier 1 Sub in ELDEN
-  RING\n\nDetails: https://badgestatus.net/badge/st-trina/
+DESCRIPTION:This badge was earned by subscribing or gifting a sub to a stre
+ amer in the ELDEN RING category.\n\nDetails: https://badgestatus.net/badge
+ /st-trina/
 URL:https://badgestatus.net/badge/st-trina/
 END:VEVENT
 BEGIN:VEVENT
@@ -174,8 +187,9 @@ DTSTAMP:20261207T151703Z
 DTSTART:20261208T110000Z
 DTEND:20270105T105900Z
 SUMMARY:ARC Duck (Paid Twitch Badge)
-DESCRIPTION:ARC Raiders — Subscribe (Tier 1) or Gift 1 Tier 1 Sub in ARC 
- Raiders\n\nDetails: https://badgestatus.net/badge/arc-duck/
+DESCRIPTION:ARC Raiders — This badge was earned by subscribing or gifting
+  a sub to a streamer in the ARC Raiders category\n\nDetails: https://badge
+ status.net/badge/arc-duck/
 URL:https://badgestatus.net/badge/arc-duck/
 END:VEVENT
 BEGIN:VEVENT
@@ -184,8 +198,9 @@ DTSTAMP:20261207T151703Z
 DTSTART:20261208T110000Z
 DTEND:20270105T105900Z
 SUMMARY:ARC Logo (Free Twitch Badge)
-DESCRIPTION:ARC Raiders — Watch 30m in ARC Raiders\n\nDetails: https://ba
- dgestatus.net/badge/arc-logo/
+DESCRIPTION:ARC Raiders — This badge was earned by watching a streamer in
+  the ARC Raiders category for 30 minutes\n\nDetails: https://badgestatus.n
+ et/badge/arc-logo/
 URL:https://badgestatus.net/badge/arc-logo/
 END:VEVENT
 BEGIN:VEVENT
@@ -194,8 +209,9 @@ DTSTAMP:20261201T205232Z
 DTSTART:20261208T140000Z
 DTEND:20270108T140000Z
 SUMMARY:Gold Recap (Free Twitch Badge)
-DESCRIPTION:Any — Watch 20m in any category\n\nDetails: https://badgestat
- us.net/badge/gold-recap/
+DESCRIPTION:This badge was earned by viewing your 2026 Twitch Recap and wat
+ ching even more streams. Legendary!\n\nDetails: https://badgestatus.net/ba
+ dge/gold-recap/
 URL:https://badgestatus.net/badge/gold-recap/
 END:VEVENT
 BEGIN:VEVENT
@@ -204,8 +220,8 @@ DTSTAMP:20261201T205232Z
 DTSTART:20261208T140000Z
 DTEND:20270108T140000Z
 SUMMARY:Purple Recap (Free Twitch Badge)
-DESCRIPTION:Any — Watch 20m in any category\n\nDetails: https://badgestat
- us.net/badge/purple-recap/
+DESCRIPTION:This badge was earned by viewing your 2026 Twitch Recap and wat
+ ching streams.\n\nDetails: https://badgestatus.net/badge/purple-recap/
 URL:https://badgestatus.net/badge/purple-recap/
 END:VEVENT
 BEGIN:VEVENT
@@ -213,9 +229,9 @@ UID:silver-recap-20261208@badgestatus.net
 DTSTAMP:20261201T205232Z
 DTSTART:20261208T140000Z
 DTEND:20270108T140000Z
-SUMMARY:Silver Recap (Free Twitch Badge)
-DESCRIPTION:Any — This badge was earned by checking out your 2026 Twitch 
- Recap.\n\nDetails: https://badgestatus.net/badge/silver-recap/
+SUMMARY:Silver Recap (Paid Twitch Badge)
+DESCRIPTION:This badge was earned by checking out your 2026 Twitch Recap.\n
+ \nDetails: https://badgestatus.net/badge/silver-recap/
 URL:https://badgestatus.net/badge/silver-recap/
 END:VEVENT
 BEGIN:VEVENT
@@ -224,8 +240,9 @@ DTSTAMP:20261201T121346Z
 DTSTART:20261209T190000Z
 DTEND:20270103T075800Z
 SUMMARY:Rustmas 2026 (Paid Twitch Badge)
-DESCRIPTION:Rust — Subscribe (Tier 1) or Gift 1 Tier 1 Sub in Rust\n\nDet
- ails: https://badgestatus.net/badge/rustmas-2026/
+DESCRIPTION:This badge was earned by subscribing or gifting a sub to a stre
+ amer in the Rust category during Rustmas 2026\n\nDetails: https://badgesta
+ tus.net/badge/rustmas-2026/
 URL:https://badgestatus.net/badge/rustmas-2026/
 END:VEVENT
 BEGIN:VEVENT
@@ -234,8 +251,9 @@ DTSTAMP:20261204T201551Z
 DTSTART:20261209T200000Z
 DTEND:20261231T075800Z
 SUMMARY:D&D Mimic (Paid Twitch Badge)
-DESCRIPTION:Dungeons & Dragons — Subscribe (Tier 1) or Gift 1 Tier 1 Sub 
- in Dungeons & Dragons\n\nDetails: https://badgestatus.net/badge/dnd-mimic/
+DESCRIPTION:This badge was earned by subscribing or gifting a sub to a Dung
+ eons & Dragons creator during the launch of D&D Dungeon Masters: Heroes of
+  Baldur's Gate!\n\nDetails: https://badgestatus.net/badge/dnd-mimic/
 URL:https://badgestatus.net/badge/dnd-mimic/
 END:VEVENT
 BEGIN:VEVENT
@@ -244,110 +262,108 @@ DTSTAMP:20261204T201551Z
 DTSTART:20261209T200000Z
 DTEND:20261231T075800Z
 SUMMARY:D&D Red Dragon (Free Twitch Badge)
-DESCRIPTION:Dungeons & Dragons — Watch 30m in Dungeons & Dragons (1 eligi
- ble channels)\n\nDetails: https://badgestatus.net/badge/dnd-red-dragon/
+DESCRIPTION:This badge was earned by watching 30 minutes on the /dnd channe
+ l during D&D Dungeon Masters: Heroes of Baldur's Gate!\n\nDetails: https:/
+ /badgestatus.net/badge/dnd-red-dragon/
 URL:https://badgestatus.net/badge/dnd-red-dragon/
-END:VEVENT
-BEGIN:VEVENT
-UID:piplup-20261210@badgestatus.net
-DTSTAMP:20261202T002230Z
-DTSTART:20261210T180000Z
-DTEND:20270101T060000Z
-SUMMARY:Piplup (Free Twitch Badge)
-DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
- — Watch 20m in Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 catego
- ries)\n\nDetails: https://badgestatus.net/badge/piplup/
-URL:https://badgestatus.net/badge/piplup/
-END:VEVENT
-BEGIN:VEVENT
-UID:munchlax-20261210@badgestatus.net
-DTSTAMP:20261202T002230Z
-DTSTART:20261210T180000Z
-DTEND:20270131T060000Z
-SUMMARY:Munchlax (Paid Twitch Badge)
-DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
- — Subscribe (Tier 1) or Gift 1 Tier 1 Sub & Watch 20m in Pokémon FireRe
- d/LeafGreen\, Pokémon Pokopia (+20 categories)\n\nDetails: https://badges
- tatus.net/badge/munchlax/
-URL:https://badgestatus.net/badge/munchlax/
-END:VEVENT
-BEGIN:VEVENT
-UID:psyduck-20261210@badgestatus.net
-DTSTAMP:20261202T002230Z
-DTSTART:20261210T180000Z
-DTEND:20270131T060000Z
-SUMMARY:Psyduck (Paid Twitch Badge)
-DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
- — Subscribe (Tier 1) or Gift 1 Tier 1 Sub & Watch 20m in Pokémon FireRe
- d/LeafGreen\, Pokémon Pokopia (+20 categories)\n\nDetails: https://badges
- tatus.net/badge/psyduck/
-URL:https://badgestatus.net/badge/psyduck/
-END:VEVENT
-BEGIN:VEVENT
-UID:slowpoke-20261210@badgestatus.net
-DTSTAMP:20261202T002230Z
-DTSTART:20261210T180000Z
-DTEND:20270131T060000Z
-SUMMARY:Slowpoke (Paid Twitch Badge)
-DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
- — Subscribe (Tier 1) or Gift 1 Tier 1 Sub & Watch 20m in Pokémon FireRe
- d/LeafGreen\, Pokémon Pokopia (+20 categories)\n\nDetails: https://badges
- tatus.net/badge/slowpoke/
-URL:https://badgestatus.net/badge/slowpoke/
 END:VEVENT
 BEGIN:VEVENT
 UID:empoleon-20261210@badgestatus.net
 DTSTAMP:20261202T002230Z
 DTSTART:20261210T180000Z
-DTEND:20270302T060000Z
+DTEND:20270302T080000Z
 SUMMARY:Empoleon (Free Twitch Badge)
-DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
- — Watch 20m in Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 catego
- ries)\n\nDetails: https://badgestatus.net/badge/empoleon/
+DESCRIPTION:This badge was earned by evolving a badge from the 2026 Twitch 
+ Winter Drops Fest Pokémon Chat Badge Campaign.\n\nDetails: https://badges
+ tatus.net/badge/empoleon/
 URL:https://badgestatus.net/badge/empoleon/
 END:VEVENT
 BEGIN:VEVENT
 UID:golduck-20261210@badgestatus.net
 DTSTAMP:20261202T002230Z
 DTSTART:20261210T180000Z
-DTEND:20270302T060000Z
-SUMMARY:Golduck (Paid Twitch Badge)
-DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
- — Watch 20m in Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 catego
- ries)\n\nDetails: https://badgestatus.net/badge/golduck/
+DTEND:20270302T080000Z
+SUMMARY:Golduck (Free Twitch Badge)
+DESCRIPTION:This badge was earned by evolving a badge from the 2026 Twitch 
+ Winter Drops Fest Pokémon Chat Badge Campaign.\n\nDetails: https://badges
+ tatus.net/badge/golduck/
 URL:https://badgestatus.net/badge/golduck/
+END:VEVENT
+BEGIN:VEVENT
+UID:munchlax-20261210@badgestatus.net
+DTSTAMP:20261202T002230Z
+DTSTART:20261210T180000Z
+DTEND:20270302T080000Z
+SUMMARY:Munchlax (Paid Twitch Badge)
+DESCRIPTION:This badge was earned during the 2026 Twitch Winter Drops Fest 
+ Pokémon Chat Badge Campaign.\n\nDetails: https://badgestatus.net/badge/mu
+ nchlax/
+URL:https://badgestatus.net/badge/munchlax/
+END:VEVENT
+BEGIN:VEVENT
+UID:piplup-20261210@badgestatus.net
+DTSTAMP:20261202T002230Z
+DTSTART:20261210T180000Z
+DTEND:20270302T080000Z
+SUMMARY:Piplup (Free Twitch Badge)
+DESCRIPTION:This badge was earned during the 2026 Twitch Winter Drops Fest 
+ Pokémon Chat Badge Campaign.\n\nDetails: https://badgestatus.net/badge/pi
+ plup/
+URL:https://badgestatus.net/badge/piplup/
 END:VEVENT
 BEGIN:VEVENT
 UID:prinplup-20261210@badgestatus.net
 DTSTAMP:20261202T002230Z
 DTSTART:20261210T180000Z
-DTEND:20270302T060000Z
+DTEND:20270302T080000Z
 SUMMARY:Prinplup (Free Twitch Badge)
-DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
- — Watch 20m in Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 catego
- ries)\n\nDetails: https://badgestatus.net/badge/prinplup/
+DESCRIPTION:This badge was earned by evolving a badge from the 2026 Twitch 
+ Winter Drops Fest Pokémon Chat Badge Campaign.\n\nDetails: https://badges
+ tatus.net/badge/prinplup/
 URL:https://badgestatus.net/badge/prinplup/
+END:VEVENT
+BEGIN:VEVENT
+UID:psyduck-20261210@badgestatus.net
+DTSTAMP:20261202T002230Z
+DTSTART:20261210T180000Z
+DTEND:20270302T080000Z
+SUMMARY:Psyduck (Paid Twitch Badge)
+DESCRIPTION:This badge was earned during the 2026 Twitch Winter Drops Fest 
+ Pokémon Chat Badge Campaign.\n\nDetails: https://badgestatus.net/badge/ps
+ yduck/
+URL:https://badgestatus.net/badge/psyduck/
 END:VEVENT
 BEGIN:VEVENT
 UID:slowbro-20261210@badgestatus.net
 DTSTAMP:20261202T002230Z
 DTSTART:20261210T180000Z
-DTEND:20270302T060000Z
-SUMMARY:Slowbro (Paid Twitch Badge)
-DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
- — Watch 20m in Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 catego
- ries)\n\nDetails: https://badgestatus.net/badge/slowbro/
+DTEND:20270302T080000Z
+SUMMARY:Slowbro (Free Twitch Badge)
+DESCRIPTION:This badge was earned by evolving a badge from the 2026 Twitch 
+ Winter Drops Fest Pokémon Chat Badge Campaign.\n\nDetails: https://badges
+ tatus.net/badge/slowbro/
 URL:https://badgestatus.net/badge/slowbro/
+END:VEVENT
+BEGIN:VEVENT
+UID:slowpoke-20261210@badgestatus.net
+DTSTAMP:20261202T002230Z
+DTSTART:20261210T180000Z
+DTEND:20270302T080000Z
+SUMMARY:Slowpoke (Paid Twitch Badge)
+DESCRIPTION:This badge was earned during the 2026 Twitch Winter Drops Fest 
+ Pokémon Chat Badge Campaign.\n\nDetails: https://badgestatus.net/badge/sl
+ owpoke/
+URL:https://badgestatus.net/badge/slowpoke/
 END:VEVENT
 BEGIN:VEVENT
 UID:snorlax-20261210@badgestatus.net
 DTSTAMP:20261202T002230Z
 DTSTART:20261210T180000Z
-DTEND:20270302T060000Z
-SUMMARY:Snorlax (Paid Twitch Badge)
-DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
- — Watch 20m in Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 catego
- ries)\n\nDetails: https://badgestatus.net/badge/snorlax/
+DTEND:20270302T080000Z
+SUMMARY:Snorlax (Free Twitch Badge)
+DESCRIPTION:This badge was earned by evolving a badge from the 2026 Twitch 
+ Winter Drops Fest Pokémon Chat Badge Campaign.\n\nDetails: https://badges
+ tatus.net/badge/snorlax/
 URL:https://badgestatus.net/badge/snorlax/
 END:VEVENT
 BEGIN:VEVENT
@@ -356,8 +372,9 @@ DTSTAMP:20261201T124346Z
 DTSTART:20261211T100000Z
 DTEND:20261230T095900Z
 SUMMARY:Festive Gift (Paid Twitch Badge)
-DESCRIPTION:Sea of Thieves — 2x Tier 1 Subs or Gift 2 Tier 1 Subs in Sea 
- of Thieves\n\nDetails: https://badgestatus.net/badge/festive-gift/
+DESCRIPTION:This badge was earned by subscribing or gifting two subs to a s
+ treamer in the Sea of Thieves category during Festival of Giving.\n\nDetai
+ ls: https://badgestatus.net/badge/festive-gift/
 URL:https://badgestatus.net/badge/festive-gift/
 END:VEVENT
 BEGIN:VEVENT
@@ -366,8 +383,9 @@ DTSTAMP:20261201T124346Z
 DTSTART:20261211T100000Z
 DTEND:20261230T095900Z
 SUMMARY:Festive Skull (Paid Twitch Badge)
-DESCRIPTION:Sea of Thieves — 3x Tier 1 Subs or Gift 3 Tier 1 Subs in Sea 
- of Thieves\n\nDetails: https://badgestatus.net/badge/festive-skull/
+DESCRIPTION:This badge was earned by subscribing or gifting three subs to a
+  streamer in the Sea of Thieves category during Festival of Giving.\n\nDet
+ ails: https://badgestatus.net/badge/festive-skull/
 URL:https://badgestatus.net/badge/festive-skull/
 END:VEVENT
 BEGIN:VEVENT
@@ -376,8 +394,11 @@ DTSTAMP:20261201T152103Z
 DTSTART:20261211T150000Z
 DTEND:20261225T145900Z
 SUMMARY:Extraction_in (Free Twitch Badge)
-DESCRIPTION:Escape from Tarkov — Watch 15m in Escape from Tarkov\n\nDetai
- ls: https://badgestatus.net/badge/extractionin/
+DESCRIPTION:Hold the Point is in Escape from Tarkov! Watch EFT streamers fi
+ ght off massive waves of Scavs on Woods while you earn in-game rewards jus
+ t for tuning in!\nPlus\, watch any streamer live in the EFT category for 1
+ 5 min to unlock the exclusive "Extraction_in" chat badge!\n\nDetails: http
+ s://badgestatus.net/badge/extractionin/
 URL:https://badgestatus.net/badge/extractionin/
 END:VEVENT
 BEGIN:VEVENT
@@ -386,8 +407,8 @@ DTSTAMP:20261203T162237Z
 DTSTART:20261214T010000Z
 DTEND:20270110T225900Z
 SUMMARY:Merlies (Free Twitch Badge)
-DESCRIPTION:The Merlies — Watch 30m in The Merlies\n\nDetails: https://ba
- dgestatus.net/badge/merlies/
+DESCRIPTION:This badge was earned by watching a streamer in The Merlies cat
+ egory for 30min\n\nDetails: https://badgestatus.net/badge/merlies/
 URL:https://badgestatus.net/badge/merlies/
 END:VEVENT
 BEGIN:VEVENT
@@ -396,8 +417,9 @@ DTSTAMP:20261203T022230Z
 DTSTART:20261217T050000Z
 DTEND:20261231T075800Z
 SUMMARY:Chijiko (Paid Twitch Badge)
-DESCRIPTION:Nioh 3 — Subscribe (Tier 1) or Gift 1 Tier 1 Sub in Nioh 3\n\
- nDetails: https://badgestatus.net/badge/chijiko/
+DESCRIPTION:This badge was earned by subscribing or gifting a sub to a stre
+ amer in the Nioh 3 category during the 10th anniversary of the Nioh franch
+ ise!\n\nDetails: https://badgestatus.net/badge/chijiko/
 URL:https://badgestatus.net/badge/chijiko/
 END:VEVENT
 BEGIN:VEVENT
@@ -406,8 +428,9 @@ DTSTAMP:20261217T013712Z
 DTSTART:20261218T180000Z
 DTEND:20270101T075800Z
 SUMMARY:Marvel Rivals Frogjolnir (Free Twitch Badge)
-DESCRIPTION:Marvel Rivals — Watch 2h in Marvel Rivals\n\nDetails: https:/
- /badgestatus.net/badge/marvel-rivals-frogjolnir/
+DESCRIPTION:This badge was earned by watching a streamer 120 minutes in the
+  Marvel Rivals category during the Doomsday event.\n\nDetails: https://bad
+ gestatus.net/badge/marvel-rivals-frogjolnir/
 URL:https://badgestatus.net/badge/marvel-rivals-frogjolnir/
 END:VEVENT
 BEGIN:VEVENT
@@ -416,9 +439,9 @@ DTSTAMP:20261210T192418Z
 DTSTART:20261218T180000Z
 DTEND:20270101T075900Z
 SUMMARY:Epic Gifter 2026 (Paid Twitch Badge)
-DESCRIPTION:Any — This badge was earned by reaching Level 1 on a streamer
- ’s Gifting Counter during Bonus Round 2026.\n\nDetails: https://badgesta
- tus.net/badge/epic-gifter-2026/
+DESCRIPTION:This badge was earned by reaching Level 1 on a streamer’s Gif
+ ting Counter during Bonus Round 2026.\n\nDetails: https://badgestatus.net/
+ badge/epic-gifter-2026/
 URL:https://badgestatus.net/badge/epic-gifter-2026/
 END:VEVENT
 BEGIN:VEVENT
@@ -427,9 +450,9 @@ DTSTAMP:20261210T193917Z
 DTSTART:20261218T180000Z
 DTEND:20270101T075900Z
 SUMMARY:Ultimate Gifter 2026 (Paid Twitch Badge)
-DESCRIPTION:Any — This badge was earned by reaching Level 9 on a streamer
- ’s Gifting Counter during Bonus Round 2026.\n\nDetails: https://badgesta
- tus.net/badge/ultimate-gifter-2026/
+DESCRIPTION:This badge was earned by reaching Level 9 on a streamer’s Gif
+ ting Counter during Bonus Round 2026.\n\nDetails: https://badgestatus.net/
+ badge/ultimate-gifter-2026/
 URL:https://badgestatus.net/badge/ultimate-gifter-2026/
 END:VEVENT
 BEGIN:VEVENT
@@ -438,9 +461,9 @@ DTSTAMP:20261210T215009Z
 DTSTART:20261218T180000Z
 DTEND:20270101T075900Z
 SUMMARY:Ultra Gifter 2026 (Paid Twitch Badge)
-DESCRIPTION:Any — This badge was earned by reaching Level 6 on a streamer
- ’s Gifting Counter during Bonus Round 2026.\n\nDetails: https://badgesta
- tus.net/badge/ultra-gifter-2026/
+DESCRIPTION:This badge was earned by reaching Level 6 on a streamer’s Gif
+ ting Counter during Bonus Round 2026.\n\nDetails: https://badgestatus.net/
+ badge/ultra-gifter-2026/
 URL:https://badgestatus.net/badge/ultra-gifter-2026/
 END:VEVENT
 END:VCALENDAR
