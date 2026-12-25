@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-24T17:00:23Z",
+  "syncedAt": "2026-12-25T16:00:24Z",
   "totalBadges": 641,
   "uniqueSets": 511,
   "trackedOwners": 454,
-  "activeNow": 41,
+  "activeNow": 40,
   "upcoming": 0,
   "badges": [
     {
@@ -15462,7 +15462,7 @@
       "title": "Twitch Recap 2025",
       "description": "This exclusive badge was earned by the top 20% of Twitch users in 2025.",
       "category": "Event",
-      "cost": "paid",
+      "cost": "free",
       "alwaysAvailable": false,
       "year": 2025,
       "userCount": 1102282,
