@@ -56,14 +56,6 @@
       <enclosure url="https://static-cdn.jtvnw.net/badges/v1/73fdb5b6-59dc-41ff-8557-8f09144415b2/3" type="image/png" length="0"/>
     </item>
     <item>
-      <title>Extraction_in (Free Twitch Badge)</title>
-      <link>https://badgestatus.net/badge/extractionin/</link>
-      <guid isPermaLink="false">extractionin-20261211</guid>
-      <pubDate>Fri, 11 Dec 2026 15:00:00 GMT</pubDate>
-      <description>Available now · Free — Escape from Tarkov — Watch 15m in Escape from Tarkov — Ends Dec 25, 2026 (UTC)</description>
-      <enclosure url="https://static-cdn.jtvnw.net/badges/v1/bb2454a9-57b8-42e5-8fa1-d5f34d13438b/3" type="image/png" length="0"/>
-    </item>
-    <item>
       <title>Festive Skull (Paid Twitch Badge)</title>
       <link>https://badgestatus.net/badge/festive-skull/</link>
       <guid isPermaLink="false">festive-skull-20261211</guid>
@@ -326,6 +318,14 @@
       <pubDate>Fri, 16 Oct 2026 17:00:00 GMT</pubDate>
       <description>Available now · Paid — Just Chatting, DJs (+18 categories) — Watch 20m in Just Chatting, DJs (+18 categories) — Ends Jan 30, 2027 (UTC)</description>
       <enclosure url="https://static-cdn.jtvnw.net/badges/v1/ac097350-add0-44c4-b405-e70aa746389b/3" type="image/png" length="0"/>
+    </item>
+    <item>
+      <title>Blastoise (Paid Twitch Badge)</title>
+      <link>https://badgestatus.net/badge/blastoise/</link>
+      <guid isPermaLink="false">blastoise-20261016</guid>
+      <pubDate>Fri, 16 Oct 2026 17:00:00 GMT</pubDate>
+      <description>Available now · Paid — Just Chatting, DJs (+18 categories) — Watch 20m in Just Chatting, DJs (+18 categories) — Ends Jan 30, 2027 (UTC)</description>
+      <enclosure url="https://static-cdn.jtvnw.net/badges/v1/2b975e12-fd49-4e54-85c4-6cc042453dbb/3" type="image/png" length="0"/>
     </item>
   </channel>
 </rss>
