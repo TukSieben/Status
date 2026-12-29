@@ -107,27 +107,6 @@ DESCRIPTION:Just Chatting\, DJs (+18 categories) — Watch 20m in Just Chat
 URL:https://badgestatus.net/badge/wartortle/
 END:VEVENT
 BEGIN:VEVENT
-UID:two-point-dino-20261201@badgestatus.net
-DTSTAMP:20261201T102845Z
-DTSTART:20261201T150000Z
-DTEND:20261229T145800Z
-SUMMARY:Two Point Dino (Paid Twitch Badge)
-DESCRIPTION:Two Point Museum — Subscribe (Tier 1) or Gift 1 Tier 1 Sub in
-  Two Point Museum\n\nDetails: https://badgestatus.net/badge/two-point-dino
- /
-URL:https://badgestatus.net/badge/two-point-dino/
-END:VEVENT
-BEGIN:VEVENT
-UID:two-point-pet-rock-20261201@badgestatus.net
-DTSTAMP:20261201T102845Z
-DTSTART:20261201T150000Z
-DTEND:20261229T145800Z
-SUMMARY:Two Point Pet Rock (Free Twitch Badge)
-DESCRIPTION:Two Point Museum — Watch 30m in Two Point Museum\n\nDetails: 
- https://badgestatus.net/badge/two-point-pet-rock/
-URL:https://badgestatus.net/badge/two-point-pet-rock/
-END:VEVENT
-BEGIN:VEVENT
 UID:ace-combat-8-tasha-20261203@badgestatus.net
 DTSTAMP:20261202T012230Z
 DTSTART:20261203T080000Z
