@@ -310,26 +310,6 @@ DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories)
 URL:https://badgestatus.net/badge/snorlax/
 END:VEVENT
 BEGIN:VEVENT
-UID:festive-gift-20261211@badgestatus.net
-DTSTAMP:20261201T124346Z
-DTSTART:20261211T100000Z
-DTEND:20261230T095900Z
-SUMMARY:Festive Gift (Paid Twitch Badge)
-DESCRIPTION:Sea of Thieves — 2x Tier 1 Subs or Gift 2 Tier 1 Subs in Sea 
- of Thieves\n\nDetails: https://badgestatus.net/badge/festive-gift/
-URL:https://badgestatus.net/badge/festive-gift/
-END:VEVENT
-BEGIN:VEVENT
-UID:festive-skull-20261211@badgestatus.net
-DTSTAMP:20261201T124346Z
-DTSTART:20261211T100000Z
-DTEND:20261230T095900Z
-SUMMARY:Festive Skull (Paid Twitch Badge)
-DESCRIPTION:Sea of Thieves — 3x Tier 1 Subs or Gift 3 Tier 1 Subs in Sea 
- of Thieves\n\nDetails: https://badgestatus.net/badge/festive-skull/
-URL:https://badgestatus.net/badge/festive-skull/
-END:VEVENT
-BEGIN:VEVENT
 UID:merlies-20261214@badgestatus.net
 DTSTAMP:20261203T162237Z
 DTSTART:20261214T010000Z
