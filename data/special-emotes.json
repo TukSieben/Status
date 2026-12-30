@@ -1,6 +1,6 @@
 {
  "note": "Emotes outside Twitch's global set that viewers can earn. 'groups' is kept by hand (emote set IDs per group, since = when the group started, YYYY-MM or YYYY-MM-DD); 'emotes' is filled by scripts/sync_badges.py from those sets.",
- "syncedAt": "2026-12-15T02:38:03Z",
+ "syncedAt": "2026-12-30T17:27:54Z",
  "groups": [
   {
    "key": "legendary",
@@ -295,38 +295,6 @@
    "id": "emotesv2_b4a08d6c12a74388a213d454eacd3626",
    "name": "KappaDivine",
    "animated": false,
-   "group": "legendary",
-   "firstSeen": "2026-12-15T02:38:03Z",
-   "seed": true
-  },
-  {
-   "id": "emotesv2_88330fc1631548629a01c60ee0446963",
-   "name": "LULUncommon",
-   "animated": true,
-   "group": "legendary",
-   "firstSeen": "2026-12-15T02:38:03Z",
-   "seed": true
-  },
-  {
-   "id": "emotesv2_fafc35a31a234c49afa9f366cbc2832b",
-   "name": "LULRare",
-   "animated": false,
-   "group": "legendary",
-   "firstSeen": "2026-12-15T02:38:03Z",
-   "seed": true
-  },
-  {
-   "id": "emotesv2_ee8bbd6cde674bb7add3a7cd1366419b",
-   "name": "LULEpic",
-   "animated": true,
-   "group": "legendary",
-   "firstSeen": "2026-12-15T02:38:03Z",
-   "seed": true
-  },
-  {
-   "id": "emotesv2_32664d3b16e543d8a2c8fe2cb7011503",
-   "name": "LULDivine",
-   "animated": true,
    "group": "legendary",
    "firstSeen": "2026-12-15T02:38:03Z",
    "seed": true
@@ -2610,6 +2578,42 @@
    "group": "ht-creatures",
    "firstSeen": "2026-12-15T02:38:03Z",
    "seed": true
+  },
+  {
+   "id": "emotesv2_88330fc1631548629a01c60ee0446963",
+   "name": "LULUncommon",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true,
+   "goneAt": "2026-12-30T17:27:54Z"
+  },
+  {
+   "id": "emotesv2_fafc35a31a234c49afa9f366cbc2832b",
+   "name": "LULRare",
+   "animated": false,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true,
+   "goneAt": "2026-12-30T17:27:54Z"
+  },
+  {
+   "id": "emotesv2_ee8bbd6cde674bb7add3a7cd1366419b",
+   "name": "LULEpic",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true,
+   "goneAt": "2026-12-30T17:27:54Z"
+  },
+  {
+   "id": "emotesv2_32664d3b16e543d8a2c8fe2cb7011503",
+   "name": "LULDivine",
+   "animated": true,
+   "group": "legendary",
+   "firstSeen": "2026-12-15T02:38:03Z",
+   "seed": true,
+   "goneAt": "2026-12-30T17:27:54Z"
   }
  ]
 }
