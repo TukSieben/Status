@@ -29,6 +29,10 @@ const PARTNERS = {
     game: "Nioh 3", short: "Nioh 3", cmd: "NIOH", tone: "#d6402b", tone2: "#f0634b", rounded: true,
     badge: { setID: "chijiko", version: "1", title: "Chijiko", startAt: "2026-12-17T05:00:00Z", endAt: "2026-12-31T07:58:00Z", ...cdnOf("ec4cdf6c-b33a-4add-b3a5-3300793ea43f") },
   },
+  arc: {
+    game: "ARC Raiders", short: "ARC Raiders", cmd: "ARC", tone: "#f59e0b", tone2: "#fbbf24", rounded: true,
+    badge: { setID: "arc-duck", version: "1", title: "ARC Duck", startAt: "2026-12-08T11:00:00Z", endAt: "2027-01-05T10:59:00Z", ...cdnOf("b8bfa57c-71ca-42d8-bad9-67f43285fb93") },
+  },
 };
 const PARTNER = PARTNERS[(params.get("with") || "").toLowerCase()] || null;
 const MEME_KEY = PARTNER ? PARTNER.cmd : CMD; // the game's stream keeps its meme (MEME_WOT, MEME_NIOH)
