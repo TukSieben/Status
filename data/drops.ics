@@ -107,17 +107,6 @@ DESCRIPTION:Just Chatting\, DJs (+18 categories) — Watch 20m in Just Chat
 URL:https://badgestatus.net/badge/wartortle/
 END:VEVENT
 BEGIN:VEVENT
-UID:ace-combat-8-tasha-20261203@badgestatus.net
-DTSTAMP:20261202T012230Z
-DTSTART:20261203T080000Z
-DTEND:20261231T075900Z
-SUMMARY:ACE COMBAT 8 Tasha (Paid Twitch Badge)
-DESCRIPTION:ACE COMBAT 8: WINGS OF THEVE — Subscribe (Tier 1) or Gift 1 T
- ier 1 Sub in ACE COMBAT 8: WINGS OF THEVE\n\nDetails: https://badgestatus.
- net/badge/ace-combat-8-tasha/
-URL:https://badgestatus.net/badge/ace-combat-8-tasha/
-END:VEVENT
-BEGIN:VEVENT
 UID:st-trina-20261204@badgestatus.net
 DTSTAMP:20261202T003730Z
 DTSTART:20261204T080000Z
@@ -186,26 +175,6 @@ SUMMARY:Rustmas 2026 (Paid Twitch Badge)
 DESCRIPTION:Rust — Subscribe (Tier 1) or Gift 1 Tier 1 Sub in Rust\n\nDet
  ails: https://badgestatus.net/badge/rustmas-2026/
 URL:https://badgestatus.net/badge/rustmas-2026/
-END:VEVENT
-BEGIN:VEVENT
-UID:dnd-mimic-20261209@badgestatus.net
-DTSTAMP:20261204T201551Z
-DTSTART:20261209T200000Z
-DTEND:20261231T075800Z
-SUMMARY:D&D Mimic (Paid Twitch Badge)
-DESCRIPTION:Dungeons & Dragons — Subscribe (Tier 1) or Gift 1 Tier 1 Sub 
- in Dungeons & Dragons\n\nDetails: https://badgestatus.net/badge/dnd-mimic/
-URL:https://badgestatus.net/badge/dnd-mimic/
-END:VEVENT
-BEGIN:VEVENT
-UID:dnd-red-dragon-20261209@badgestatus.net
-DTSTAMP:20261204T201551Z
-DTSTART:20261209T200000Z
-DTEND:20261231T075800Z
-SUMMARY:D&D Red Dragon (Free Twitch Badge)
-DESCRIPTION:Dungeons & Dragons — Watch 30m in Dungeons & Dragons (1 eligi
- ble channels)\n\nDetails: https://badgestatus.net/badge/dnd-red-dragon/
-URL:https://badgestatus.net/badge/dnd-red-dragon/
 END:VEVENT
 BEGIN:VEVENT
 UID:piplup-20261210@badgestatus.net
@@ -318,16 +287,6 @@ SUMMARY:Merlies (Free Twitch Badge)
 DESCRIPTION:The Merlies — Watch 30m in The Merlies\n\nDetails: https://ba
  dgestatus.net/badge/merlies/
 URL:https://badgestatus.net/badge/merlies/
-END:VEVENT
-BEGIN:VEVENT
-UID:chijiko-20261217@badgestatus.net
-DTSTAMP:20261203T022230Z
-DTSTART:20261217T050000Z
-DTEND:20261231T075800Z
-SUMMARY:Chijiko (Paid Twitch Badge)
-DESCRIPTION:Nioh 3 — Subscribe (Tier 1) or Gift 1 Tier 1 Sub in Nioh 3\n\
- nDetails: https://badgestatus.net/badge/chijiko/
-URL:https://badgestatus.net/badge/chijiko/
 END:VEVENT
 BEGIN:VEVENT
 UID:marvel-rivals-frogjolnir-20261218@badgestatus.net
