@@ -107,7 +107,7 @@ function render() {
   const partnerFirst = partner && !before && !Number.isNaN(partnerEnd) && partnerEnd < end;
   const target = before ? PROMO_START : partnerFirst ? partnerEnd : end;
 
-  $("gfClockLabel").textContent = over ? "Over" : before ? (partner ? "Bonus Round in" : "Starts in") : partnerFirst ? `${PARTNER.short} badge ends in` : "Ends in";
+  $("gfClockLabel").textContent = over ? "Over" : before ? (partner ? "Bonus Round in" : "Starts in") : partnerFirst ? `${PARTNER.short} badge ends in` : partner ? "Bonus Round ends in" : "Ends in";
   const clock = $("gfClock");
   const text = over ? "—" : rel(target);
   if (clock.dataset.text !== text) {
@@ -122,7 +122,7 @@ function render() {
       }));
     } else clock.textContent = text;
   }
-  $("gfDate").textContent = over ? "Bonus Round is over" : cet(target);
+  $("gfDate").textContent = over ? "Bonus Round is over" : partner && !partnerFirst && !Number.isNaN(partnerEnd) ? `${cet(target)} · ${PARTNER.cmd}: ${day(partnerEnd)}` : cet(target);
   $("gfState").textContent = over ? "Over" : before ? "Coming soon" : "Live now";
   $("stage").classList.toggle("is-standby", before || over);
   $("stage").classList.toggle("is-combo", Boolean(partner));

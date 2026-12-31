@@ -141,19 +141,19 @@
 .ar-stage.has-meme .ar-title { margin-top: 12px; font-size: 66px; }
 .ar-stage.has-meme .ar-sub { margin: 0; font-size: 18px; }
 
-.ar-stage.has-meme .ar-panel.ar-clock { position: absolute; left: 1560px; top: 116px; width: 280px; min-width: 0; height: 120px; padding: 12px 14px; text-align: left; }
-.ar-stage.has-meme .ar-label { font-size: 11px; }
-.ar-stage.has-meme .ar-clock-time { justify-content: flex-start; gap: 6px; margin: 8px 0 6px; }
-.ar-stage.has-meme .ar-cell { flex: 1; min-width: 0; padding: 4px; }
-.ar-stage.has-meme .ar-cell b { font-size: 34px; }
-.ar-stage.has-meme .ar-cell small { font-size: 9px; letter-spacing: .14em; margin-top: 2px; }
+.ar-stage.has-meme .ar-panel.ar-clock { position: absolute; left: 1560px; top: 116px; width: 280px; min-width: 0; height: 132px; padding: 10px 14px; text-align: left; }
+.ar-stage.has-meme .ar-label { font-size: 12.5px; font-weight: 700; }
+.ar-stage.has-meme .ar-clock-time { justify-content: flex-start; gap: 6px; margin: 7px 0 6px; }
+.ar-stage.has-meme .ar-cell { flex: 1; min-width: 0; padding: 6px 4px 5px; }
+.ar-stage.has-meme .ar-cell b { font-size: 38px; line-height: 1; }
+.ar-stage.has-meme .ar-cell small { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--cream); margin-top: 3px; }
 .ar-stage.has-meme .ar-word { font-size: 44px; }
-.ar-stage.has-meme .ar-clock-date { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ar-stage.has-meme .ar-clock-date { font-size: 13.5px; font-weight: 600; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .ar-stage.has-meme .ar-main { padding: 0; }
 .ar-stage.has-meme .ar-meme { display: block; position: absolute; left: 0; top: 0; width: 1536px; height: 864px; background: #000; border-radius: 4px; box-shadow: 0 0 0 1px var(--line-2); }
 .ar-stage.has-meme .ar-cards { display: none; }
-.ar-stage.has-meme .ar-side { display: flex; flex-direction: column; gap: 14px; position: absolute; left: 1560px; top: 136px; width: 280px; }
+.ar-stage.has-meme .ar-side { display: flex; flex-direction: column; gap: 14px; position: absolute; left: 1560px; top: 148px; width: 280px; }
 .ar-mini { --acc: var(--cyan); display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 12px 16px; text-align: center; }
 .ar-mini.is-sub { --acc: var(--yellow); }
 .ar-mini::before { content: ""; position: absolute; left: 22px; right: 22px; top: -1px; height: 3px; border-radius: 0 0 3px 3px; background: var(--acc); }

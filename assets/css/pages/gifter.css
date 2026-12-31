@@ -208,18 +208,18 @@
 .gf-stage.has-meme .gf-title { margin-top: 8px; font-size: 64px; }
 .gf-stage.has-meme .gf-sub { margin: 0; font-size: 20px; }
 
-.gf-stage.has-meme .gf-clock { position: absolute; left: 1560px; top: 116px; width: 280px; height: 116px; padding: 12px 14px; text-align: left; border-radius: 12px; }
-.gf-stage.has-meme .gf-label { font-size: 11px; }
-.gf-stage.has-meme .gf-clock-time { justify-content: flex-start; gap: 6px; margin: 8px 0 6px; }
-.gf-stage.has-meme .gf-cell { flex: 1; min-width: 0; padding: 4px; border-radius: 6px; }
-.gf-stage.has-meme .gf-cell b { font-size: 32px; }
-.gf-stage.has-meme .gf-cell small { font-size: 8px; letter-spacing: .08em; margin-top: 2px; }
-.gf-stage.has-meme .gf-clock-date { font-size: 12px; }
+.gf-stage.has-meme .gf-clock { position: absolute; left: 1560px; top: 116px; width: 280px; height: 132px; padding: 10px 14px; text-align: left; border-radius: 12px; }
+.gf-stage.has-meme .gf-label { font-family: var(--text); font-weight: 800; font-size: 13px; letter-spacing: .08em; }
+.gf-stage.has-meme .gf-clock-time { justify-content: flex-start; gap: 6px; margin: 7px 0 6px; }
+.gf-stage.has-meme .gf-cell { flex: 1; min-width: 0; padding: 6px 4px 5px; border-radius: 6px; }
+.gf-stage.has-meme .gf-cell b { font-size: 38px; line-height: 1; }
+.gf-stage.has-meme .gf-cell small { font-family: var(--text); font-weight: 700; font-size: 12px; letter-spacing: .1em; color: var(--soft); margin-top: 3px; }
+.gf-stage.has-meme .gf-clock-date { font-size: 13px; font-weight: 700; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .gf-stage.has-meme .gf-main { grid-template-columns: 1536px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 16px 24px; padding: 0 0 8px; }
 .gf-stage.has-meme .gf-meme { display: block; position: absolute; left: 0; top: 0; width: 1536px; height: 864px; background: #000; border-radius: 6px; box-shadow: 0 0 0 2px var(--line-2), 0 0 0 6px rgba(0, 0, 0, .35); }
 
-.gf-stage.has-meme .gf-counter { grid-column: 2; grid-row: 1; margin-top: 132px; padding: 16px 14px 14px; border-radius: 12px; }
+.gf-stage.has-meme .gf-counter { grid-column: 2; grid-row: 1; margin-top: 146px; padding: 16px 14px 14px; border-radius: 12px; }
 .gf-stage.has-meme .gf-counter::before { height: 5px; }
 .gf-stage.has-meme .gf-counter > :not(.gf-mini) { display: none; }
 .gf-stage.has-meme .gf-mini { display: flex; flex-direction: column; gap: 8px; }
