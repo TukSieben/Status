@@ -177,17 +177,6 @@ DESCRIPTION:Rust — Subscribe (Tier 1) or Gift 1 Tier 1 Sub in Rust\n\nDet
 URL:https://badgestatus.net/badge/rustmas-2026/
 END:VEVENT
 BEGIN:VEVENT
-UID:piplup-20261210@badgestatus.net
-DTSTAMP:20261202T002230Z
-DTSTART:20261210T180000Z
-DTEND:20270101T060000Z
-SUMMARY:Piplup (Free Twitch Badge)
-DESCRIPTION:Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 categories) 
- — Watch 20m in Pokémon FireRed/LeafGreen\, Pokémon Pokopia (+20 catego
- ries)\n\nDetails: https://badgestatus.net/badge/piplup/
-URL:https://badgestatus.net/badge/piplup/
-END:VEVENT
-BEGIN:VEVENT
 UID:munchlax-20261210@badgestatus.net
 DTSTAMP:20261202T002230Z
 DTSTART:20261210T180000Z
