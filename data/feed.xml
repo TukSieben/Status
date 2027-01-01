@@ -6,39 +6,7 @@
     <description>Active and upcoming Twitch global badge drops, how to earn them, and when they end.</description>
     <language>en</language>
     <atom:link href="https://badgestatus.net/data/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 18 Dec 2026 18:00:00 GMT</lastBuildDate>
-    <item>
-      <title>Ultra Gifter 2026 (Paid Twitch Badge)</title>
-      <link>https://badgestatus.net/badge/ultra-gifter-2026/</link>
-      <guid isPermaLink="false">ultra-gifter-2026-20261218</guid>
-      <pubDate>Fri, 18 Dec 2026 18:00:00 GMT</pubDate>
-      <description>Available now · Paid — Any — This badge was earned by reaching Level 6 on a streamer’s Gifting Counter during Bonus Round 2026. — Ends Jan 1, 2027 (UTC)</description>
-      <enclosure url="https://static-cdn.jtvnw.net/badges/v1/dab312e2-783a-4683-831b-59eb15cfe491/3" type="image/png" length="0"/>
-    </item>
-    <item>
-      <title>Ultimate Gifter 2026 (Paid Twitch Badge)</title>
-      <link>https://badgestatus.net/badge/ultimate-gifter-2026/</link>
-      <guid isPermaLink="false">ultimate-gifter-2026-20261218</guid>
-      <pubDate>Fri, 18 Dec 2026 18:00:00 GMT</pubDate>
-      <description>Available now · Paid — Any — This badge was earned by reaching Level 9 on a streamer’s Gifting Counter during Bonus Round 2026. — Ends Jan 1, 2027 (UTC)</description>
-      <enclosure url="https://static-cdn.jtvnw.net/badges/v1/d56e765a-9c0c-47ef-a8aa-fc375fbc1da0/3" type="image/png" length="0"/>
-    </item>
-    <item>
-      <title>Marvel Rivals Frogjolnir (Free Twitch Badge)</title>
-      <link>https://badgestatus.net/badge/marvel-rivals-frogjolnir/</link>
-      <guid isPermaLink="false">marvel-rivals-frogjolnir-20261218</guid>
-      <pubDate>Fri, 18 Dec 2026 18:00:00 GMT</pubDate>
-      <description>Available now · Free — Marvel Rivals — Watch 2h in Marvel Rivals — Ends Jan 1, 2027 (UTC)</description>
-      <enclosure url="https://static-cdn.jtvnw.net/badges/v1/4a958ac7-bf67-4c5a-8353-af82a03a5e70/3" type="image/png" length="0"/>
-    </item>
-    <item>
-      <title>Epic Gifter 2026 (Paid Twitch Badge)</title>
-      <link>https://badgestatus.net/badge/epic-gifter-2026/</link>
-      <guid isPermaLink="false">epic-gifter-2026-20261218</guid>
-      <pubDate>Fri, 18 Dec 2026 18:00:00 GMT</pubDate>
-      <description>Available now · Paid — Any — This badge was earned by reaching Level 1 on a streamer’s Gifting Counter during Bonus Round 2026. — Ends Jan 1, 2027 (UTC)</description>
-      <enclosure url="https://static-cdn.jtvnw.net/badges/v1/de5627e4-3d89-4b46-99c0-3109374027be/3" type="image/png" length="0"/>
-    </item>
+    <lastBuildDate>Mon, 14 Dec 2026 01:00:00 GMT</lastBuildDate>
     <item>
       <title>Merlies (Free Twitch Badge)</title>
       <link>https://badgestatus.net/badge/merlies/</link>
@@ -158,14 +126,6 @@
       <pubDate>Tue, 08 Dec 2026 11:00:00 GMT</pubDate>
       <description>Available now · Paid — ARC Raiders — Subscribe (Tier 1) or Gift 1 Tier 1 Sub in ARC Raiders — Ends Jan 5, 2027 (UTC)</description>
       <enclosure url="https://static-cdn.jtvnw.net/badges/v1/b8bfa57c-71ca-42d8-bad9-67f43285fb93/3" type="image/png" length="0"/>
-    </item>
-    <item>
-      <title>St Trina (Paid Twitch Badge)</title>
-      <link>https://badgestatus.net/badge/st-trina/</link>
-      <guid isPermaLink="false">st-trina-20261204</guid>
-      <pubDate>Fri, 04 Dec 2026 08:00:00 GMT</pubDate>
-      <description>Available now · Paid — ELDEN RING — Subscribe (Tier 1) or Gift 1 Tier 1 Sub in ELDEN RING — Ends Jan 1, 2027 (UTC)</description>
-      <enclosure url="https://static-cdn.jtvnw.net/badges/v1/b7fd4adc-12f3-4813-b65d-fb5c22f820a9/3" type="image/png" length="0"/>
     </item>
     <item>
       <title>Wartortle (Paid Twitch Badge)</title>

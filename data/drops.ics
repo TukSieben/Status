@@ -107,16 +107,6 @@ DESCRIPTION:Just Chatting\, DJs (+18 categories) — Watch 20m in Just Chat
 URL:https://badgestatus.net/badge/wartortle/
 END:VEVENT
 BEGIN:VEVENT
-UID:st-trina-20261204@badgestatus.net
-DTSTAMP:20261202T003730Z
-DTSTART:20261204T080000Z
-DTEND:20270101T075900Z
-SUMMARY:St Trina (Paid Twitch Badge)
-DESCRIPTION:ELDEN RING — Subscribe (Tier 1) or Gift 1 Tier 1 Sub in ELDEN
-  RING\n\nDetails: https://badgestatus.net/badge/st-trina/
-URL:https://badgestatus.net/badge/st-trina/
-END:VEVENT
-BEGIN:VEVENT
 UID:arc-duck-20261208@badgestatus.net
 DTSTAMP:20261207T151703Z
 DTSTART:20261208T110000Z
@@ -276,48 +266,5 @@ SUMMARY:Merlies (Free Twitch Badge)
 DESCRIPTION:The Merlies — Watch 30m in The Merlies\n\nDetails: https://ba
  dgestatus.net/badge/merlies/
 URL:https://badgestatus.net/badge/merlies/
-END:VEVENT
-BEGIN:VEVENT
-UID:marvel-rivals-frogjolnir-20261218@badgestatus.net
-DTSTAMP:20261217T013712Z
-DTSTART:20261218T180000Z
-DTEND:20270101T075800Z
-SUMMARY:Marvel Rivals Frogjolnir (Free Twitch Badge)
-DESCRIPTION:Marvel Rivals — Watch 2h in Marvel Rivals\n\nDetails: https:/
- /badgestatus.net/badge/marvel-rivals-frogjolnir/
-URL:https://badgestatus.net/badge/marvel-rivals-frogjolnir/
-END:VEVENT
-BEGIN:VEVENT
-UID:epic-gifter-2026-20261218@badgestatus.net
-DTSTAMP:20261210T192418Z
-DTSTART:20261218T180000Z
-DTEND:20270101T075900Z
-SUMMARY:Epic Gifter 2026 (Paid Twitch Badge)
-DESCRIPTION:Any — This badge was earned by reaching Level 1 on a streamer
- ’s Gifting Counter during Bonus Round 2026.\n\nDetails: https://badgesta
- tus.net/badge/epic-gifter-2026/
-URL:https://badgestatus.net/badge/epic-gifter-2026/
-END:VEVENT
-BEGIN:VEVENT
-UID:ultimate-gifter-2026-20261218@badgestatus.net
-DTSTAMP:20261210T193917Z
-DTSTART:20261218T180000Z
-DTEND:20270101T075900Z
-SUMMARY:Ultimate Gifter 2026 (Paid Twitch Badge)
-DESCRIPTION:Any — This badge was earned by reaching Level 9 on a streamer
- ’s Gifting Counter during Bonus Round 2026.\n\nDetails: https://badgesta
- tus.net/badge/ultimate-gifter-2026/
-URL:https://badgestatus.net/badge/ultimate-gifter-2026/
-END:VEVENT
-BEGIN:VEVENT
-UID:ultra-gifter-2026-20261218@badgestatus.net
-DTSTAMP:20261210T215009Z
-DTSTART:20261218T180000Z
-DTEND:20270101T075900Z
-SUMMARY:Ultra Gifter 2026 (Paid Twitch Badge)
-DESCRIPTION:Any — This badge was earned by reaching Level 6 on a streamer
- ’s Gifting Counter during Bonus Round 2026.\n\nDetails: https://badgesta
- tus.net/badge/ultra-gifter-2026/
-URL:https://badgestatus.net/badge/ultra-gifter-2026/
 END:VEVENT
 END:VCALENDAR
